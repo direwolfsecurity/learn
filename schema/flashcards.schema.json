@@ -27,7 +27,7 @@
           "hint": { "type": "string", "minLength": 1, "maxLength": 300 },
           "image": {
             "type": "string",
-            "pattern": "^images/[a-z0-9]+([-_][a-z0-9]+)*\\.(png|jpg|jpeg|svg|webp)$",
+            "pattern": "^images/[a-z0-9]+([-_][a-z0-9]+)*\\.(png|jpg|jpeg|webp)$",
             "description": "A picture shown on the front, from this pack's images folder."
           },
           "image_alt": { "type": "string", "minLength": 1, "maxLength": 200, "description": "What the picture shows, for screen readers." },

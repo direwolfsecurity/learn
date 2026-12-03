@@ -23,6 +23,10 @@ TYPE_FILES = {
 
 MAX_IMAGE_BYTES = 1_000_000
 
+# Pictures must really be what their name says (ForgeRange checks this too).
+# No SVG: it can carry scripts.
+MAGIC = {"png": b"\x89PNG\r\n\x1a\n", "jpg": b"\xff\xd8\xff", "jpeg": b"\xff\xd8\xff", "webp": b"RIFF"}
+
 # Text is shown as plain text. HTML tags are refused so nobody thinks
 # they work (and so nothing can sneak a script in). "a < b" is fine.
 HTML_TAG = re.compile(r"<\s*[A-Za-z!/]")
@@ -109,6 +113,8 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
                 errors.append(f"{where}/{items_name}: card {item['id']}: missing picture {image}")
             elif image_path.stat().st_size > MAX_IMAGE_BYTES:
                 errors.append(f"{where}/{items_name}: card {item['id']}: {image} is over 1 MB")
+            elif not image_path.read_bytes().startswith(MAGIC[image.rsplit(".", 1)[-1]]):
+                errors.append(f"{where}/{items_name}: card {item['id']}: {image} is not a real picture of that type")
     errors += text_errors(items, f"{where}/{items_name}")
 
     summary = {
