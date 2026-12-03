@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/direwolfsecurity/learn/schema/catalog.schema.json",
+  "title": "Catalog",
+  "description": "catalog.json: the list of every pack in this repo. Made by tools/build_catalog.py, never by hand. ForgeRange reads it to show teachers what they can load.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "packs"],
+  "properties": {
+    "schema": { "const": 1 },
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "title", "summary", "version", "level", "minutes", "frameworks", "tags", "path", "items"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "version": { "type": "string" },
+          "level": { "type": "string" },
+          "minutes": { "type": "integer" },
+          "frameworks": { "type": "array", "items": { "type": "string" } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "path": { "type": "string", "description": "Folder of the pack, from the repo root." },
+          "items": { "type": "integer", "description": "How many cards (or questions) the pack has." }
+        }
+      }
+    }
+  }
+}
