@@ -7,7 +7,7 @@ packs/
   ports-and-services/
     pack.json      what the pack is (schema/pack.schema.json)
     cards.json     the cards (schema/flashcards.schema.json)
-    images/        pictures the cards use (optional, 1 MB each at most)
+    images/        pictures the cards use (optional: PNG, JPEG or WebP, 1 MB each at most)
 ```
 
 ## Add a flash card pack

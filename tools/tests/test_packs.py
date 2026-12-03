@@ -112,3 +112,22 @@ def test_unknown_field_refused(tmp_path):
     pack["grade"] = 100
     _, errors = check_all(make_repo(tmp_path, pack, good_cards()))
     assert errors
+
+
+def test_pictures_must_be_real(tmp_path):
+    cards = {"cards": [{"id": "x", "front": "a", "back": "b", "image": "images/net.png", "image_alt": "A net"}]}
+    repo = make_repo(tmp_path, good_pack(), cards)
+    picture = repo / "packs" / "test-deck" / "images" / "net.png"
+    picture.parent.mkdir()
+    picture.write_bytes(b"<html>not a picture</html>")
+    _, errors = check_all(repo)
+    assert any("not a real picture" in e for e in errors)
+    picture.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 10)
+    _, errors = check_all(repo)
+    assert errors == []
+
+
+def test_svg_refused(tmp_path):
+    cards = {"cards": [{"id": "x", "front": "a", "back": "b", "image": "images/net.svg", "image_alt": "A net"}]}
+    _, errors = check_all(make_repo(tmp_path, good_pack(), cards))
+    assert errors
