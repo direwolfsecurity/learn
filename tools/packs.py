@@ -1,0 +1,149 @@
+"""Read and check the learning packs in this repo.
+
+Used by validate.py, build_catalog.py and the tests. Needs Python 3.10+
+and the jsonschema package (pip install -r tools/requirements.txt).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+ROOT = Path(__file__).resolve().parent.parent
+SCHEMA_DIR = ROOT / "schema"
+
+# What each pack type keeps its items in, and the schema for that file.
+TYPE_FILES = {
+    "flashcards": ("cards.json", "flashcards.schema.json", "cards"),
+}
+
+MAX_IMAGE_BYTES = 1_000_000
+
+# Text is shown as plain text. HTML tags are refused so nobody thinks
+# they work (and so nothing can sneak a script in). "a < b" is fine.
+HTML_TAG = re.compile(r"<\s*[A-Za-z!/]")
+
+
+def load_json(path: Path) -> object:
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def schema_registry() -> Registry:
+    """All schemas, so one can point at another ($ref)."""
+    registry = Registry()
+    for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
+        schema = load_json(path)
+        resource = Resource.from_contents(schema)
+        registry = registry.with_resource(schema["$id"], resource)
+    return registry
+
+
+def validator(name: str) -> Draft202012Validator:
+    schema = load_json(SCHEMA_DIR / name)
+    return Draft202012Validator(schema, registry=schema_registry())
+
+
+def schema_errors(data: object, schema_name: str, where: str) -> list[str]:
+    errors = []
+    for error in validator(schema_name).iter_errors(data):
+        spot = "/".join(str(part) for part in error.absolute_path) or "(top)"
+        errors.append(f"{where}: {spot}: {error.message}")
+    return errors
+
+
+def text_errors(cards: list[dict], where: str) -> list[str]:
+    errors = []
+    for card in cards:
+        for field in ("front", "back", "hint", "image_alt"):
+            value = card.get(field)
+            if isinstance(value, str) and HTML_TAG.search(value):
+                errors.append(f"{where}: card {card.get('id')}: {field} has an HTML tag. Use plain text.")
+    return errors
+
+
+def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
+    """Check one pack folder. Returns (summary for the catalog, errors)."""
+    where = pack_dir.name
+    pack_file = pack_dir / "pack.json"
+    if not pack_file.is_file():
+        return None, [f"{where}: no pack.json"]
+    try:
+        pack = load_json(pack_file)
+    except json.JSONDecodeError as error:
+        return None, [f"{where}/pack.json: not valid JSON: {error}"]
+
+    errors = schema_errors(pack, "pack.schema.json", f"{where}/pack.json")
+    if errors:
+        return None, errors
+    if pack["id"] != pack_dir.name:
+        errors.append(f"{where}/pack.json: id is {pack['id']!r} but the folder is {pack_dir.name!r}. They must match.")
+
+    items_name, items_schema, items_key = TYPE_FILES[pack["type"]]
+    items_file = pack_dir / items_name
+    if not items_file.is_file():
+        return None, errors + [f"{where}: a {pack['type']} pack needs {items_name}"]
+    try:
+        items_doc = load_json(items_file)
+    except json.JSONDecodeError as error:
+        return None, errors + [f"{where}/{items_name}: not valid JSON: {error}"]
+
+    item_errors = schema_errors(items_doc, items_schema, f"{where}/{items_name}")
+    if item_errors:
+        return None, errors + item_errors
+    items = items_doc[items_key]
+
+    seen: set[str] = set()
+    for item in items:
+        if item["id"] in seen:
+            errors.append(f"{where}/{items_name}: card id {item['id']!r} is used twice")
+        seen.add(item["id"])
+        image = item.get("image")
+        if image:
+            image_path = pack_dir / image
+            if not image_path.is_file():
+                errors.append(f"{where}/{items_name}: card {item['id']}: missing picture {image}")
+            elif image_path.stat().st_size > MAX_IMAGE_BYTES:
+                errors.append(f"{where}/{items_name}: card {item['id']}: {image} is over 1 MB")
+    errors += text_errors(items, f"{where}/{items_name}")
+
+    summary = {
+        "id": pack["id"],
+        "type": pack["type"],
+        "title": pack["title"],
+        "summary": pack["summary"],
+        "version": pack["version"],
+        "level": pack["level"],
+        "minutes": pack["minutes"],
+        "frameworks": pack.get("frameworks", []),
+        "tags": pack.get("tags", []),
+        "path": f"packs/{pack_dir.name}",
+        "items": len(items),
+    }
+    return summary, errors
+
+
+def pack_dirs(packs_dir: Path) -> list[Path]:
+    return sorted(p for p in packs_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+
+def check_all(root: Path = ROOT) -> tuple[dict, list[str]]:
+    """Check every pack. Returns (the catalog it makes, all errors)."""
+    packs = []
+    errors: list[str] = []
+    for pack_dir in pack_dirs(root / "packs"):
+        summary, pack_errors = check_pack(pack_dir)
+        errors += pack_errors
+        if summary and not pack_errors:
+            packs.append(summary)
+    catalog = {"schema": 1, "packs": packs}
+    errors += schema_errors(catalog, "catalog.schema.json", "catalog")
+    return catalog, errors
+
+
+def catalog_text(catalog: dict) -> str:
+    return json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"

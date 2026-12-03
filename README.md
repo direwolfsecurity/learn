@@ -1,3 +1,80 @@
 # learn
 
-Learning activities for ForgeRange. Content CC BY-SA 4.0, code GPL-3.0.
+Learning activities for [ForgeRange](https://github.com/direwolfsecurity/forgerange):
+flash cards first, later quizzes and a packet builder. This repo holds the **content only**.
+ForgeRange holds the players that show it.
+
+In ForgeRange, students see **Learn / Practice / Compete**:
+
+- **Learn**: activities in the browser, from this repo.
+- **Practice**: hands-on labs on range VMs, from [labs](https://github.com/direwolfsecurity/labs).
+- **Compete**: events and teams.
+
+There are no packs yet. The format, checks and catalog are ready for them.
+
+## How a teacher gets the content
+
+A ForgeRange admin opens **Content library**, which reads this repo's `catalog.json`
+from a release, and picks the packs to load. Content is for the whole server.
+
+No internet on the range? Download a release's `.zip` from the Releases page
+(or **Code → Download ZIP**), carry it over, and upload it in the Content library.
+
+**Releases** are git tags (`v0.1.0`, `v0.2.0`, ...). ForgeRange shows when a loaded pack
+has a newer version and updates it only when the teacher says so.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `catalog.json` | Every pack, made by `tools/validate.py --write`. Don't edit by hand. |
+| `packs/<id>/` | One pack. See [packs/README.md](packs/README.md) to write one. |
+| `schema/` | JSON Schemas: `pack`, `flashcards`, `catalog`. |
+| `tools/` | The checker and its tests. CI runs it on every pull request. |
+
+## Framework IDs
+
+Each pack, and each card if you like, can list the framework items it teaches.
+ForgeRange uses these for reports ("which ATT&CK techniques has this class practiced?").
+Write them as `framework:ID`, using MITRE's own ID:
+
+| Prefix | Framework | Examples |
+|---|---|---|
+| `attack:` | ATT&CK (Enterprise, Mobile, ICS) | `attack:T1046`, `attack:T1059.001`, `attack:TA0007` (tactic), `attack:M1031` (mitigation), `attack:DS0029`, `attack:DET0001` (detection) |
+| `d3fend:` | D3FEND | `d3fend:D3-NTA` |
+| `car:` | Cyber Analytics Repository | `car:CAR-2013-05-004` |
+| `engage:` | Engage | `engage:EAC0001` |
+| `atlas:` | ATLAS (AI systems) | `atlas:AML.T0043`, `atlas:AML.TA0002` |
+| `capec:` | CAPEC | `capec:CAPEC-66` |
+| `cwe:` | CWE | `cwe:CWE-79` |
+
+The checker tests the format. ForgeRange checks each ID against the MITRE catalogs it has loaded
+and flags any it does not know.
+
+## Check your work
+
+```
+pip install -r tools/requirements.txt
+python -m pytest -q tools/tests
+python tools/validate.py
+```
+
+## License
+
+- **Content** (packs, cards, pictures, docs): [CC BY-SA 4.0](LICENSE).
+- **Code** (tools, schemas): [GPL-3.0](LICENSE-CODE).
+
+Use it in your class, change it, share it, even in something you sell. Two conditions: credit "Dire Wolf Security / Tim Rosenberg",
+and release your changed version under the same license so it stays free for the next person.
+
+MITRE ATT&CK, D3FEND, CAR, Engage, ATLAS, CAPEC and CWE are MITRE's. This repo uses only their IDs.
+
+## About Dire Wolf Security
+
+Dire Wolf Security is a **fictional company**, made up for teaching. It is not a registered business.
+It sells nothing, offers no services and is not tied to any school, employer or real company.
+Any resemblance to a real organization is a coincidence.
+
+The content is real, though: written by Tim Rosenberg, free to use, copy and change.
+
+Views are my own (Tim Rosenberg), not those of any school, employer or other organization.
