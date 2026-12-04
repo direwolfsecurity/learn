@@ -7,7 +7,11 @@ just type in last time's answers.
 
 You don't write the capture and you don't write the answers. You write:
 
-1. which **scenario** to use (the kind of traffic, like `arp`) and its **options** (how much noise, an attack or not),
+1. **the traffic**, one of two ways:
+   - pick a built-in **scenario** (like `arp`) and its **options**, or
+   - write a **recipe** (`traffic`): the hosts, some random values, and the steps, like "look up this name,
+     then log in over HTTP". Any mix of ARP, ping, traceroute, UDP, TCP, DNS, DHCP, HTTP and TLS.
+     This is how you make traffic nobody has made yet, with no code. See [Recipes](#recipes-your-own-traffic).
 2. **questions** as templates, where `{target_ip}` is filled in from the student's own capture,
 3. for each question, which **fact** is the answer, a **hint**, and an **explanation**.
 
@@ -34,7 +38,7 @@ The rest of the voice and reading level rules are the same as for flash cards: r
 ```
 packs/pcap/pcap-arp-basics/
   pack.json       "type": "pcap" (everything else as for flash cards)
-  exercise.json   scenario, options, intro, questions
+  exercise.json   scenario + options (or traffic), intro, questions
 ```
 
 `exercise.json`:
@@ -60,8 +64,9 @@ packs/pcap/pcap-arp-basics/
 
 | Field | What | Rules |
 |---|---|---|
-| `scenario` | The kind of traffic. | A key from `schema/pcap-scenarios.json`. |
+| `scenario` | A built-in kind of traffic. | A key from `schema/pcap-scenarios.json`. Or use `traffic` instead. |
 | `options` | The scenario's settings. | A number, or `{"min": a, "max": b}` for a new random number every try. true or false for on/off options. Left out = the default. |
+| `traffic` | Your own traffic: a recipe. | Instead of `scenario` and `options`. See [Recipes](#recipes-your-own-traffic). |
 | `intro` | Shown above the download button. | Plain text, up to 1000 characters. Say what the capture is. |
 | `id` | The question's name. | Lowercase words and dashes. **Never change it** after release: student answers are kept under it. |
 | `ask` | The question. | 5 to 400 characters. May use `{fact}` names, **never the answer's own fact**. |
@@ -110,10 +115,147 @@ Facts (see the JSON for every description and example):
 
 ### Need traffic that isn't here?
 
-TCP handshakes, UDP, DNS, ICMP and HTTP are planned. A new scenario (or a new fact for an old one) is
-code in ForgeRange, not in this repo, so nothing from a content pack ever runs on a server.
-Ask for it in an issue on this repo: say what traffic, and what you want students to find in it.
-Once ForgeRange has it, its facts show up in `schema/pcap-scenarios.json`.
+Write a recipe (next section). Built-in scenarios are for traffic a recipe can't describe; ask for one
+in an issue on this repo: say what traffic, and what you want students to find in it.
+
+## Recipes: your own traffic
+
+A recipe is the `traffic` part of `exercise.json`. It describes traffic as **data**: who is on the network,
+what random values to pick, and what happens, step by step. ForgeRange runs it again for every try, with
+a new network, new addresses and new values. Nothing in it is code, so it is safe to load from anyone.
+
+The examples to copy from:
+
+| Pack | Shows |
+|---|---|
+| `pcap-tcp-handshake` | One TCP connection: SYN, SYN-ACK, ACK, data, FIN. |
+| `pcap-dns-lookups` | DNS queries, answers, a name that does not exist. |
+| `pcap-http-cleartext-login` | An HTTP login form, a redirect, a session cookie. |
+| `pcap-ftp-login` | Raw TCP with your own text (FTP commands) and `marks` for Wireshark's FTP fields. |
+| `pcap-ping-traceroute` | Ping, TTL, and a traceroute to an internet host. |
+| `pcap-dhcp` | Discover, Offer, Request, ACK. |
+| `pcap-port-scan` | A step repeated a random number of times (`repeat`, `{n}`), counting frames. |
+
+A small one:
+
+```json
+"traffic": {
+  "hosts": {
+    "pc":  { "os": "windows" },
+    "web": { "os": "linux", "name": "{site}" }
+  },
+  "values": {
+    "site": { "pick": ["intranet.northwind.example", "portal.contoso.example"] },
+    "user": { "words": "usernames" },
+    "pass": { "words": "passwords" }
+  },
+  "steps": [
+    { "do": "noise", "count": [4, 8] },
+    { "do": "dns",  "name": "lookup", "from": "pc", "query": "{site}" },
+    { "do": "http", "name": "login",  "from": "pc", "to": "web", "method": "POST", "path": "/login",
+      "headers": { "Content-Type": "application/x-www-form-urlencoded" },
+      "body": "username={user}&password={pass}", "status": 302 }
+  ],
+  "facts": {
+    "web_ip":      { "kind": "ip", "frame": "lookup.response", "field": "dns.a" },
+    "password":    { "value": "{pass}", "frame": "login.request", "field": "urlencoded-form.value",
+                     "filter": "http.request.method == \"POST\"" },
+    "login_frame": { "frame_number": "login.request" },
+    "dns_count":   { "count": { "protocol": "DNS" } }
+  }
+}
+```
+
+### Hosts
+
+`"hosts"` names the computers. Every host gets a new IP and MAC address every try.
+
+| Key | What |
+|---|---|
+| `os` | `windows` (TTL 128), `linux` or `macos` (TTL 64), `cisco` (TTL 255). Changes TTLs and ping data. |
+| `vendor` | Who made the network card: Apple, Cisco, Dell, Google, Raspberry Pi, VMware. Left out = random. |
+| `name` | Its DNS name. May use values: `"{site}"`. Needed for `{web.name}`. |
+| `internet` | `true` = a server on the internet. It gets a public test address (192.0.2.x or 203.0.113.x), its frames go through the gateway, and its TTL drops on the way. |
+| `hops` | Internet hosts only: how many routers are on the way (1 to 15). Left out = 5 to 11. |
+| `ip`, `mac` | Fixed addresses. Leave them out: answers should change every try. |
+
+There is always a `gateway` (a Cisco router, `.1` or `.254`). It is also the DNS and DHCP server unless
+a step names another host. Use a host's parts anywhere: `{web.ip}`, `{web.mac}`, `{web.vendor}`,
+`{web.name}`, `{web.os}`, `{web.ttl}`, `{web.hops}`.
+
+### Values
+
+`"values"` are picked again for every try. Use them as `{name}` anywhere: in other values, steps and facts.
+
+| Value | Gives |
+|---|---|
+| `{"pick": ["a", "b"]}` | One of your list. |
+| `{"words": "usernames"}` | One from a built-in list: `first_names`, `last_names`, `usernames`, `passwords`, `domains`, `hostnames`, `paths`, `user_agents`, `web_servers`, `words`. See `schema/pcap-scenarios.json`. |
+| `{"number": [1, 9]}` | A whole number, low to high. |
+| `{"text": "{user}@{site}"}` | Text made of other values. |
+| `{"base64": "{user}:{pass}"}` | That text in Base64 (for HTTP Basic auth). |
+| `{"hex": 8}` | That many random bytes, as hex (session IDs). |
+
+Write `{{` and `}}` for a real brace.
+
+### Steps
+
+Each step has `"do"` (the block) and a `"name"`. Steps happen in order, a short random gap apart.
+
+| Key | For every step |
+|---|---|
+| `name` | Lowercase, `-` and `_`. Frame labels start with it: `login.request`. |
+| `gap_ms` | Wait before the step, in milliseconds, or `[low, high]`. |
+| `repeat` | Do the step this many times (up to 30), or `[low, high]`. Inside it, `{n}` is 1, 2, 3 ... Labels of repeat 2 and on are `scan#2.syn`, `scan#3.syn` ... |
+
+| Block | Keys (required in **bold**) | Frame labels |
+|---|---|---|
+| `arp` | **from**, **to**, answered | `request`, `reply` |
+| `ping` | **from**, **to**, count (1 to 30, default 4), answered | `request1`, `reply1`, `request2` ... |
+| `traceroute` | **from**, **to**, probes (1 to 3, default 3) | `probe<hop>-<n>`, `hop<hop>-<n>` (the answer to that probe: a router's Time-to-live exceeded, or the last hop's echo reply). Hop 1 is the gateway. |
+| `dns` | **from**, **query**, server, answer, ttl, nxdomain | `query`, `response` |
+| `dhcp` | **client**, server, lease | `discover`, `offer`, `request`, `ack` |
+| `tcp` | **from**, **to**, **port**, sport, messages, protocol, open (`handshake`, `refused`, `filtered`), close (`fin`, `server-fin`, `rst`, `none`) | `syn`, `syn-ack`, `ack`, each message (its `name`, or `data1`, `data2` ...), `ack1` ... (a bare ACK after message 1), `fin`, `fin-ack`, `last-ack`, `rst`, `syn-retry` |
+| `udp` | **from**, **to**, **port**, **messages**, sport, protocol | each message (its `name`, or `data1` ...) |
+| `http` | **from**, **to**, port (80), method, path, host, headers, body, marks, status, reason, response_headers, response_body, response_marks, close | the TCP labels, plus `request`, `response` |
+| `tls` | **from**, **to**, port (443), sni, records, close | the TCP labels, plus `client-hello`, `server-hello`, `client-finish`, `server-finish`, `data1` ... |
+| `noise` | **count** (or `[low, high]`), kinds (`arp`, `dns`, `ping`) | none: other hosts chatting, spread over the whole capture |
+
+A **message** (in `tcp` and `udp`) is `{"from": "client" or "server", "data": "text"}`, or `"hex"` instead of
+`"data"` for bytes. Optional: `name` (its label), `info` (the Info column), and `marks`.
+`"\r\n"` in JSON is a real line end. A message holds up to 1400 bytes.
+
+**marks** name pieces of your text with Wireshark field names, so a fact can point at them:
+`"marks": {"ftp.request.command": "PASS", "ftp.request.arg": "{pass}"}`. Each piece must be in the message.
+That is how any text protocol (FTP, Telnet, SMTP, POP3, IRC, a made-up one) gets fields.
+Use the field name Wireshark really uses (look it up in Wireshark: select the field, the status bar shows it),
+and set `"protocol"` to what Wireshark's Protocol column would say.
+
+The fields each block fills in on its own (like `dns.a`, `tcp.flags`, `http.authorization`) are listed
+per block in `schema/pcap-scenarios.json` under `recipe`. Each one has been checked against Wireshark.
+
+### Facts
+
+`"facts"` are what questions use. Name them the way you'll use them: `{password}`, `{web_ip}`.
+
+| Fact | Means |
+|---|---|
+| `{"frame": "login.request", "field": "http.host"}` | What that field shows in that frame. |
+| `{"value": "{pass}", "frame": "login.request", "field": "urlencoded-form.value"}` | The value, and where it is. **ForgeRange checks that it really is there** (also inside Base64, for Basic auth). |
+| `{"value": "3"}` or `{"value": "{far.hops}"}` | Just a value. It points at no frame. |
+| `{"frame_number": "login.request"}` | That frame's number. |
+| `{"count": {"protocol": "DNS"}}` | How many frames. Narrow it with `step`, `label` (`"syn"`, or `"request*"` for request1, request2 ...) and/or `protocol` (the Protocol column). `{}` counts every frame. |
+
+Also: `kind` (`text` unless you say `ip`, `mac` or `number`; counts and frame numbers are numbers),
+`filter` (a display filter shown with the answer; may use values), `choices` (for a text fact: 2 to 12
+answers shown as buttons), and `about` (a note for other authors).
+
+A fact must exist in **every** try. If a step runs a random number of times, point facts at its first run.
+
+### Limits
+
+Up to 40 hosts, 60 values, 80 steps, 80 facts and 3000 frames. A message holds 1400 bytes.
+The checker says which step or fact is wrong, and why.
 
 ## Writing good questions
 
@@ -139,21 +281,23 @@ Once ForgeRange has it, its facts show up in `schema/pcap-scenarios.json`.
 
 ```
 pip install -r tools/requirements.txt
-python tools/validate.py --write              # format, scenarios, facts, options, catalog
-python tools/validate.py --show <pack-id>     # read the questions with example values filled in
+python tools/validate.py --write              # every check ForgeRange does, and the catalog
+python tools/validate.py --show <pack-id>     # one real try: the frames, each question, its answer and where it is
+python tools/validate.py --show <pack-id> --seed 7 --out try7.pcap
+                                              # another try; open try7.pcap in Wireshark
 python -m pytest -q tools/tests
 python tools/check_attack.py                  # if you used attack: IDs
 ```
 
-Read the `--show` output out loud, like a student would. If a question could mean two things, rewrite it.
+`tools/pcapkit/` is a copy of ForgeRange's own capture engine, so these are the checks ForgeRange runs
+when a teacher loads the pack, and `--show` makes the same kind of capture a student gets. The checks
+make 8 sample captures: every recipe step must work and every fact must really be where it says.
 
-Have a ForgeRange checkout? Make a real capture with its answers (a different one for each seed):
+Read the `--show` output out loud, like a student would, for a few seeds. If a question could mean two
+things in any of them, rewrite it. If you have Wireshark, open a try with `--out` and find each answer
+yourself.
 
-```
-python scripts/pcap_exercise.py try ../learn/packs/pcap/<pack-id> --seed 7 --out /tmp/try.pcap
-```
-
-Or load the pack from `main` in ForgeRange's Content library and play it as a student.
+Then load the pack from `main` in ForgeRange's Content library and play it as a student.
 
 ## Changing an exercise
 

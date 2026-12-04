@@ -1,0 +1,219 @@
+{
+  "intro": "Download your capture and open it in Wireshark. Someone opens a staff web site and logs in. The site uses plain HTTP, not HTTPS. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "traffic": {
+    "hosts": {
+      "pc": {
+        "os": "windows"
+      },
+      "web": {
+        "os": "linux",
+        "name": "{site}"
+      }
+    },
+    "values": {
+      "site": {
+        "pick": [
+          "intranet.northwind.example",
+          "portal.contoso.example",
+          "staff.fabrikam.example"
+        ]
+      },
+      "user": {
+        "words": "usernames"
+      },
+      "pass": {
+        "words": "passwords"
+      },
+      "sid": {
+        "hex": 8
+      }
+    },
+    "steps": [
+      {
+        "do": "noise",
+        "count": [
+          4,
+          8
+        ],
+        "kinds": [
+          "arp",
+          "dns"
+        ]
+      },
+      {
+        "do": "dns",
+        "name": "lookup",
+        "from": "pc",
+        "query": "{site}",
+        "gap_ms": [
+          500,
+          2000
+        ]
+      },
+      {
+        "do": "http",
+        "name": "home",
+        "from": "pc",
+        "to": "web",
+        "path": "/login"
+      },
+      {
+        "do": "http",
+        "name": "login",
+        "from": "pc",
+        "to": "web",
+        "method": "POST",
+        "path": "/login",
+        "gap_ms": [
+          4000,
+          9000
+        ],
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Referer": "http://{site}/login"
+        },
+        "body": "username={user}&password={pass}",
+        "status": 302,
+        "response_headers": {
+          "Location": "/dashboard",
+          "Set-Cookie": "session={sid}; Path=/"
+        }
+      },
+      {
+        "do": "http",
+        "name": "dash",
+        "from": "pc",
+        "to": "web",
+        "path": "/dashboard",
+        "headers": {
+          "Cookie": "session={sid}"
+        }
+      }
+    ],
+    "facts": {
+      "web_ip": {
+        "kind": "ip",
+        "frame": "lookup.response",
+        "field": "dns.a",
+        "filter": "dns"
+      },
+      "username": {
+        "value": "{user}",
+        "frame": "login.request",
+        "field": "urlencoded-form.value",
+        "filter": "http.request.method == \"POST\""
+      },
+      "password": {
+        "value": "{pass}",
+        "frame": "login.request",
+        "field": "urlencoded-form.value",
+        "filter": "http.request.method == \"POST\""
+      },
+      "login_frame": {
+        "frame_number": "login.request",
+        "filter": "http.request.method == \"POST\""
+      },
+      "method": {
+        "frame": "login.request",
+        "field": "http.request.method"
+      },
+      "status": {
+        "kind": "number",
+        "frame": "login.response",
+        "field": "http.response.code",
+        "filter": "http.response.code == 302"
+      },
+      "cookie": {
+        "value": "{sid}",
+        "frame": "login.response",
+        "field": "http.set_cookie",
+        "filter": "http.set_cookie"
+      },
+      "server": {
+        "frame": "home.response",
+        "field": "http.server",
+        "choices": [
+          "Apache/2.4.58 (Ubuntu)",
+          "nginx/1.24.0",
+          "Microsoft-IIS/10.0",
+          "lighttpd/1.4.73",
+          "Caddy"
+        ],
+        "filter": "http.server"
+      },
+      "port": {
+        "kind": "number",
+        "frame": "login.syn",
+        "field": "tcp.dstport"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "web-ip",
+      "ask": "What IP address does the staff site have?",
+      "answer": "web_ip",
+      "hint": "Look at the DNS response first.",
+      "explain": "The DNS response gives {web_ip}. All the HTTP traffic goes there."
+    },
+    {
+      "id": "port",
+      "ask": "Which TCP port does the web server use?",
+      "answer": "port",
+      "explain": "Plain HTTP uses port {port}. HTTPS would use 443 and encrypt everything.",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "method",
+      "ask": "Which HTTP method sends the login form to the server?",
+      "answer": "method",
+      "hint": "Look at the requests to /login.",
+      "explain": "The form goes in a {method} request (frame {login_frame}). The form fields are in its body."
+    },
+    {
+      "id": "username",
+      "ask": "What user name did the person log in with?",
+      "answer": "username",
+      "hint": "Use the filter http.request.method == \"POST\" and open HTML Form URL Encoded.",
+      "explain": "Frame {login_frame} carries the form: username={username}.",
+      "points": 2
+    },
+    {
+      "id": "password",
+      "ask": "What password did the person type?",
+      "answer": "password",
+      "hint": "Same frame as the user name.",
+      "explain": "It is right there in frame {login_frame}: password={password}. Anyone who can see the traffic can read it. That is why logins must use HTTPS.",
+      "points": 2,
+      "frameworks": [
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "status",
+      "ask": "What status code did the server answer the login with?",
+      "answer": "status",
+      "hint": "Look at the response right after the POST.",
+      "explain": "{status} Found: a redirect. The server sends the browser to /dashboard and sets a session cookie."
+    },
+    {
+      "id": "cookie",
+      "ask": "The server gives the browser a session cookie named session. What is its value?",
+      "answer": "cookie",
+      "hint": "Look for Set-Cookie in the response to the POST.",
+      "explain": "The Set-Cookie header says session={cookie}. With that value, anyone could act as the logged-in user (session hijacking).",
+      "frameworks": [
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "server",
+      "ask": "Which web server software runs the site?",
+      "answer": "server",
+      "hint": "Look at the Server header of any response.",
+      "explain": "The Server header says {server}. Servers often tell visitors their name and version, which helps attackers."
+    }
+  ]
+}

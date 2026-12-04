@@ -1,0 +1,192 @@
+{
+  "intro": "Download your capture and open it in Wireshark. A computer opens one TCP connection to a server, sends a little data, and closes it. There is other traffic around it. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "traffic": {
+    "hosts": {
+      "pc": {
+        "os": "windows"
+      },
+      "srv": {
+        "os": "linux",
+        "vendor": "VMware"
+      }
+    },
+    "values": {
+      "port": {
+        "pick": [
+          "2049",
+          "3306",
+          "5432",
+          "6379",
+          "8080",
+          "9100"
+        ]
+      },
+      "word": {
+        "words": "words"
+      }
+    },
+    "steps": [
+      {
+        "do": "noise",
+        "count": [
+          4,
+          8
+        ],
+        "kinds": [
+          "arp",
+          "dns"
+        ]
+      },
+      {
+        "do": "tcp",
+        "name": "chat",
+        "from": "pc",
+        "to": "srv",
+        "port": "{port}",
+        "gap_ms": [
+          800,
+          3000
+        ],
+        "messages": [
+          {
+            "from": "client",
+            "data": "HELLO {word}\r\n"
+          },
+          {
+            "from": "server",
+            "data": "OK\r\n"
+          }
+        ],
+        "close": "fin"
+      }
+    ],
+    "facts": {
+      "client_ip": {
+        "kind": "ip",
+        "frame": "chat.syn",
+        "field": "ip.src",
+        "about": "The computer that opens the connection.",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 0"
+      },
+      "server_ip": {
+        "kind": "ip",
+        "frame": "chat.syn",
+        "field": "ip.dst",
+        "about": "The server.",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 0"
+      },
+      "server_port": {
+        "kind": "number",
+        "frame": "chat.syn",
+        "field": "tcp.dstport",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 0"
+      },
+      "client_port": {
+        "kind": "number",
+        "frame": "chat.syn",
+        "field": "tcp.srcport",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 0"
+      },
+      "syn_frame": {
+        "frame_number": "chat.syn"
+      },
+      "synack_frame": {
+        "frame_number": "chat.syn-ack",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 1"
+      },
+      "ack_frame": {
+        "frame_number": "chat.ack"
+      },
+      "synack_flags": {
+        "kind": "text",
+        "frame": "chat.syn-ack",
+        "field": "tcp.flags",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 1"
+      },
+      "client_isn": {
+        "kind": "number",
+        "frame": "chat.syn",
+        "field": "tcp.seq_raw"
+      },
+      "synack_ack": {
+        "kind": "number",
+        "frame": "chat.syn-ack",
+        "field": "tcp.ack_raw"
+      },
+      "fin_frame": {
+        "frame_number": "chat.fin",
+        "filter": "tcp.flags.fin == 1"
+      },
+      "closer_ip": {
+        "kind": "ip",
+        "frame": "chat.fin",
+        "field": "ip.src",
+        "filter": "tcp.flags.fin == 1"
+      },
+      "handshake_frames": {
+        "kind": "number",
+        "value": "3"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "server-port",
+      "ask": "A computer opens a TCP connection to {server_ip}. Which port on the server does it connect to?",
+      "answer": "server_port",
+      "hint": "The filter tcp.flags.syn == 1 && tcp.flags.ack == 0 shows only the first frame of each connection.",
+      "explain": "The first frame of the connection (the SYN, frame {syn_frame}) goes to port {server_port}. That is the server's port. In Wireshark it is the Destination Port in the TCP layer.",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "client-port",
+      "ask": "Which source port did the client use for this connection?",
+      "answer": "client_port",
+      "hint": "Look at the Source Port of the SYN.",
+      "explain": "The client picked port {client_port}. Clients use a random high port (49152 or more on most systems); the server's port is the fixed one."
+    },
+    {
+      "id": "handshake-size",
+      "ask": "How many frames does a TCP three-way handshake take?",
+      "answer": "handshake_frames",
+      "explain": "Three: SYN (frame {syn_frame}), SYN-ACK (frame {synack_frame}) and ACK (frame {ack_frame}).",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "synack-frame",
+      "ask": "What is the frame number of the server's SYN-ACK?",
+      "answer": "synack_frame",
+      "hint": "Try the filter tcp.flags.syn == 1 && tcp.flags.ack == 1",
+      "explain": "Frame {synack_frame} has both the SYN and ACK flags set. It is the server saying yes."
+    },
+    {
+      "id": "synack-flags",
+      "ask": "What is the tcp.flags value of the SYN-ACK? Answer the way Wireshark shows it, like 0x0002.",
+      "answer": "synack_flags",
+      "hint": "Open the TCP layer of the SYN-ACK and look at Flags.",
+      "explain": "SYN is 0x0002 and ACK is 0x0010. Together they make {synack_flags}."
+    },
+    {
+      "id": "ack-number",
+      "ask": "The SYN in frame {syn_frame} has a raw sequence number (tcp.seq_raw). What raw acknowledgment number (tcp.ack_raw) does the server send back in its SYN-ACK?",
+      "answer": "synack_ack",
+      "hint": "It is the client's sequence number plus one.",
+      "explain": "The server acknowledges the client's sequence number plus one: {client_isn} + 1 = {synack_ack}. Wireshark shows relative numbers (0 and 1) unless you look at the raw fields.",
+      "points": 2,
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "closer",
+      "ask": "Which IP address started closing the connection (sent the first FIN)?",
+      "answer": "closer_ip",
+      "hint": "The filter tcp.flags.fin == 1 shows the FIN frames.",
+      "explain": "Frame {fin_frame} is the first FIN, from {closer_ip}. The other side answers with its own FIN, then a last ACK."
+    }
+  ]
+}

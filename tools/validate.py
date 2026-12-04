@@ -3,7 +3,9 @@
     python tools/validate.py            # check (CI runs this)
     python tools/validate.py --write    # also rewrite catalog.json
     python tools/validate.py --show pcap-arp-basics
-                                        # read a PCAP exercise's questions with example values
+                                        # one real try of a PCAP exercise: frames, questions, answers
+    python tools/validate.py --show pcap-arp-basics --seed 7 --out try7.pcap
+                                        # another try, and save its capture for Wireshark
 
 Exit code 0 = all good, 1 = something to fix (listed).
 """
@@ -24,13 +26,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help="rewrite catalog.json from the packs")
     parser.add_argument("--root", type=Path, default=ROOT, help="repo folder (for tests)")
-    parser.add_argument("--show", metavar="PACK", help="print a PCAP exercise's questions with example values")
+    parser.add_argument("--show", metavar="PACK", help="make one try of a PCAP exercise and print it")
+    parser.add_argument("--seed", type=int, default=1, help="with --show: which try (any number)")
+    parser.add_argument("--out", type=Path, help="with --show: also write the capture (.pcap) here")
     args = parser.parse_args()
 
     if args.show:
-        doc = load_json(args.root / "packs" / args.show / "exercise.json")
-        print(sample(doc))
-        return 0
+        found = sorted((args.root / "packs").glob(f"*/{args.show}/exercise.json"))
+        if not found:
+            print(f"ERROR no PCAP pack {args.show!r} (looked for packs/*/{args.show}/exercise.json)")
+            return 1
+        text = sample(load_json(found[0]), args.seed, args.out)
+        print(text)
+        return 1 if text.startswith("ERROR") else 0
 
     catalog, errors = check_all(args.root)
     for error in errors:

@@ -52,19 +52,24 @@ Ask the teacher, if you can't tell from `git remote -v`, and remember the answer
 ## Making a PCAP exercise
 
 A PCAP exercise is a pack of type `pcap`. ForgeRange makes a new capture for every student and every try;
-you write the questions as templates. Read [PCAP-AUTHORING.md](PCAP-AUTHORING.md) and the example
-`packs/pcap/pcap-arp-basics/`, then:
+you write the traffic and the questions as templates. Read [PCAP-AUTHORING.md](PCAP-AUTHORING.md) and an
+example in `packs/pcap/` that is close to what the teacher wants, then:
 
-1. **Pick a scenario** from `schema/pcap-scenarios.json` (the kinds of traffic ForgeRange can make).
-   If the traffic the teacher wants isn't there, stop and tell the teacher: a new scenario is ForgeRange code,
-   not something you can add here. Don't fake it with a flash card pack.
+1. **Choose the traffic.** If a built-in scenario in `schema/pcap-scenarios.json` fits (like `arp`), use
+   `"scenario"` and `"options"`. Otherwise write a **recipe** (`"traffic"`): hosts, values, steps and facts,
+   from the blocks listed under `recipe` in `schema/pcap-scenarios.json` (arp, ping, traceroute, udp, tcp,
+   http, dns, dhcp, tls, noise). Any text protocol (FTP, Telnet, SMTP ...) is a `tcp` or `udp` step with
+   your own `data` and `marks` that name its Wireshark fields. Don't fake traffic with a flash card pack.
+   Only if no block can make it, stop and tell the teacher what is missing.
 2. **Make the folder** `packs/pcap/<id>/` with `pack.json` (`"type": "pcap"`) and `exercise.json`.
-3. **Set options**: turn on the options whose facts you need (`"spoof": true`); use `{"min": a, "max": b}`
-   for numbers so every try looks different.
-4. **Write the questions**: `answer` is a fact NAME from that scenario. The `ask` must point at exactly one thing
-   in the capture, using other facts (`{target_ip}`), and must never show the answer. Every question gets
-   an `explain`; most get a `hint` that says where to look or what to filter.
-5. **Run the checks** (below) and `python tools/validate.py --show <id>`. Read every question as a student would.
+3. **Make every try different**: random values (`pick`, `words`, `number`), no fixed addresses, a `noise`
+   step, ranges for counts. Every fact must exist in every try.
+4. **Write the questions**: `answer` is a fact NAME. The `ask` must point at exactly one thing in the capture,
+   using other facts (`{site}`), and must never show the answer. Every question gets an `explain`; most get
+   a `hint` that says where to look or what to filter.
+5. **Run the checks** (below), then `python tools/validate.py --show <id> --seed N` for a few seeds. That is a
+   real try made by ForgeRange's own engine (`tools/pcapkit/`). Read every question as a student would,
+   in every seed. Fix anything that could mean two things.
 6. **Add the pack** to the "Packet capture exercises" table in README.md.
 
 ## Changing an existing pack
@@ -82,4 +87,4 @@ you write the questions as templates. Read [PCAP-AUTHORING.md](PCAP-AUTHORING.md
 - Don't add SVG pictures, HTML, or links in card text.
 - Don't add real names, school names, student data, passwords or real internal addresses.
 - Don't change `schema/` or `tools/` unless the teacher asks: ForgeRange reads the same format.
-  `schema/pcap-scenarios.json` is made by ForgeRange; never edit it.
+  `schema/pcap-scenarios.json` and `tools/pcapkit/` are made by ForgeRange; never edit them.

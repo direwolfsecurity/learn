@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "pcap-tcp-handshake",
+  "type": "pcap",
+  "title": "Read a capture: the TCP handshake",
+  "summary": "Find a TCP connection in a capture: the three-way handshake (SYN, SYN-ACK, ACK), the ports, the sequence numbers, and the FIN that closes it. A new capture every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "intro",
+  "minutes": 20,
+  "frameworks": [
+    "cte:501",
+    "cte:502",
+    "cte:801",
+    "cte:902"
+  ],
+  "tags": [
+    "networking",
+    "pcap",
+    "wireshark",
+    "tcp"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

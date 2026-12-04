@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "pcap-http-cleartext-login",
+  "type": "pcap",
+  "title": "Read a capture: a password over plain HTTP",
+  "summary": "Someone logs in to a web site over plain HTTP. Find the user name, the password, the session cookie and the web server software, and see why HTTPS matters. A new capture every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "intro",
+  "minutes": 25,
+  "frameworks": [
+    "cte:501",
+    "cte:502",
+    "cte:902",
+    "cte:1006"
+  ],
+  "tags": [
+    "networking",
+    "pcap",
+    "wireshark",
+    "http",
+    "passwords"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "pcap-ping-traceroute",
+  "type": "pcap",
+  "title": "Read a capture: ping and traceroute",
+  "summary": "Ping the gateway, ping a server on the internet, then trace the route to it. Read ICMP types, TTLs and the routers on the way. A new capture every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "intro",
+  "minutes": 25,
+  "frameworks": [
+    "cte:801",
+    "cte:901",
+    "cte:902"
+  ],
+  "tags": [
+    "networking",
+    "pcap",
+    "wireshark",
+    "icmp",
+    "ping",
+    "traceroute"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}
