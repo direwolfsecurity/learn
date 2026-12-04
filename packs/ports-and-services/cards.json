@@ -1,0 +1,208 @@
+{
+  "cards": [
+    {
+      "id": "ftp",
+      "front": "Port 21/tcp",
+      "back": "FTP (File Transfer Protocol)\n\nMoves files. Sends the password in plain text, so anyone sniffing the network can read it.",
+      "hint": "Old way to upload files",
+      "frameworks": [
+        "attack:T1071.002"
+      ]
+    },
+    {
+      "id": "ssh",
+      "front": "Port 22/tcp",
+      "back": "SSH (Secure Shell)\n\nAn encrypted command line on another computer. A top target for password guessing.",
+      "hint": "Remote shell, encrypted",
+      "frameworks": [
+        "attack:T1021.004"
+      ]
+    },
+    {
+      "id": "telnet",
+      "front": "Port 23/tcp",
+      "back": "Telnet\n\nA remote command line with NO encryption. Still found on old routers, cameras and IoT devices.",
+      "hint": "SSH's unsafe grandparent"
+    },
+    {
+      "id": "smtp",
+      "front": "Port 25/tcp",
+      "back": "SMTP (Simple Mail Transfer Protocol)\n\nSends email between mail servers.",
+      "hint": "Sending mail",
+      "frameworks": [
+        "attack:T1071.003"
+      ]
+    },
+    {
+      "id": "dns",
+      "front": "Port 53 (udp and tcp)",
+      "back": "DNS (Domain Name System)\n\nTurns names like example.com into IP addresses. Uses UDP for most lookups, TCP for big answers.",
+      "hint": "The internet's phone book",
+      "frameworks": [
+        "attack:T1071.004"
+      ]
+    },
+    {
+      "id": "dhcp",
+      "front": "Ports 67 and 68/udp",
+      "back": "DHCP (Dynamic Host Configuration Protocol)\n\nHands out IP addresses. 67 is the server, 68 is the client. A fake DHCP server can send victims to the wrong gateway.",
+      "hint": "How a new device gets its IP address"
+    },
+    {
+      "id": "tftp",
+      "front": "Port 69/udp",
+      "back": "TFTP (Trivial File Transfer Protocol)\n\nFile transfer with no login at all. Network gear uses it to load configs and firmware.",
+      "hint": "FTP with no password",
+      "frameworks": [
+        "attack:T1071.002"
+      ]
+    },
+    {
+      "id": "http",
+      "front": "Port 80/tcp",
+      "back": "HTTP (web)\n\nWeb pages with no encryption. Anyone on the path can read or change them.",
+      "hint": "The web, unlocked",
+      "frameworks": [
+        "attack:T1071.001"
+      ]
+    },
+    {
+      "id": "pop3",
+      "front": "Port 110/tcp",
+      "back": "POP3 (Post Office Protocol 3)\n\nDownloads email from a mail server to one device. Plain text unless it uses TLS (port 995).",
+      "hint": "Picking up mail"
+    },
+    {
+      "id": "ntp",
+      "front": "Port 123/udp",
+      "back": "NTP (Network Time Protocol)\n\nKeeps clocks in sync. Logs from different machines only line up if their clocks agree.",
+      "hint": "What time is it?"
+    },
+    {
+      "id": "imap",
+      "front": "Port 143/tcp",
+      "back": "IMAP (Internet Message Access Protocol)\n\nReads email while it stays on the server, so every device sees the same inbox. Encrypted version: port 993.",
+      "hint": "Mail that stays on the server"
+    },
+    {
+      "id": "snmp",
+      "front": "Port 161/udp",
+      "back": "SNMP (Simple Network Management Protocol)\n\nReads and changes settings on routers, switches and printers. Default \"community strings\" like public leak a lot.",
+      "hint": "Managing network gear",
+      "frameworks": [
+        "attack:T1602.001"
+      ]
+    },
+    {
+      "id": "ldap",
+      "front": "Port 389/tcp",
+      "back": "LDAP (Lightweight Directory Access Protocol)\n\nLooks up users, groups and computers in a directory such as Active Directory. Encrypted version: port 636.",
+      "hint": "The company address book"
+    },
+    {
+      "id": "https",
+      "front": "Port 443/tcp",
+      "back": "HTTPS (web with TLS)\n\nEncrypted web traffic. Attackers like it too, because their traffic blends in.",
+      "hint": "The web, locked",
+      "frameworks": [
+        "attack:T1071.001"
+      ]
+    },
+    {
+      "id": "smb",
+      "front": "Port 445/tcp",
+      "back": "SMB (Server Message Block)\n\nWindows file and printer sharing. Behind many famous worms. Never expose it to the internet.",
+      "hint": "Windows file shares",
+      "frameworks": [
+        "attack:T1021.002"
+      ]
+    },
+    {
+      "id": "modbus",
+      "front": "Port 502/tcp",
+      "back": "Modbus/TCP\n\nTalks to PLCs and other control systems in factories, water plants and the power grid. It has no login and no encryption.",
+      "hint": "Industrial control",
+      "frameworks": [
+        "attack:T0869"
+      ]
+    },
+    {
+      "id": "syslog",
+      "front": "Port 514/udp",
+      "back": "Syslog\n\nSends log messages to a central log server. Defenders depend on it.",
+      "hint": "Where the logs go"
+    },
+    {
+      "id": "mqtt",
+      "front": "Port 1883/tcp",
+      "back": "MQTT\n\nA small publish/subscribe protocol for IoT sensors and devices. Plain text. Encrypted version: port 8883.",
+      "hint": "IoT messages"
+    },
+    {
+      "id": "mssql",
+      "front": "Port 1433/tcp",
+      "back": "Microsoft SQL Server\n\nA database. Databases should sit behind a firewall, not face the internet.",
+      "hint": "Microsoft's database"
+    },
+    {
+      "id": "mysql",
+      "front": "Port 3306/tcp",
+      "back": "MySQL / MariaDB\n\nA popular open-source database.",
+      "hint": "Open-source database"
+    },
+    {
+      "id": "rdp",
+      "front": "Port 3389/tcp",
+      "back": "RDP (Remote Desktop Protocol)\n\nThe full Windows desktop over the network. A favorite way in for ransomware gangs when it faces the internet.",
+      "hint": "Windows remote desktop",
+      "frameworks": [
+        "attack:T1021.001"
+      ]
+    },
+    {
+      "id": "postgres",
+      "front": "Port 5432/tcp",
+      "back": "PostgreSQL\n\nAn open-source database.",
+      "hint": "Another database"
+    },
+    {
+      "id": "vnc",
+      "front": "Port 5900/tcp",
+      "back": "VNC (Virtual Network Computing)\n\nShares a screen, keyboard and mouse. Often set up with a weak password or none.",
+      "hint": "Remote screen sharing",
+      "frameworks": [
+        "attack:T1021.005"
+      ]
+    },
+    {
+      "id": "http-alt",
+      "front": "Port 8080/tcp",
+      "back": "HTTP alternate\n\nA second web port, often used for test servers, proxies and admin pages.",
+      "hint": "Web, but not port 80",
+      "frameworks": [
+        "attack:T1071.001"
+      ]
+    },
+    {
+      "id": "tcp-vs-udp",
+      "front": "TCP or UDP: which one checks that data arrived?",
+      "back": "TCP\n\nTCP sets up a connection (the three-way handshake) and resends lost data. UDP just sends and hopes. That makes UDP faster, and good for DNS, time and video.",
+      "hint": "Think handshake"
+    },
+    {
+      "id": "well-known",
+      "front": "What range are the \"well-known\" ports?",
+      "back": "0 to 1023\n\nOn Linux, only root can open a listener on these ports. 1024 to 49151 are registered ports. 49152 to 65535 are temporary (ephemeral) ports.",
+      "hint": "Under 1024"
+    },
+    {
+      "id": "scan-why",
+      "front": "Why do attackers scan for open ports?",
+      "back": "Every open port is a service that might be weak. Scanning tells the attacker what is running and where to try first. Defenders scan their own networks for the same reason.",
+      "hint": "Know what you're facing",
+      "frameworks": [
+        "attack:T1046"
+      ]
+    }
+  ]
+}

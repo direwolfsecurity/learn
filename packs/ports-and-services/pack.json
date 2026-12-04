@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "ports-and-services",
+  "type": "flashcards",
+  "title": "Ports and services",
+  "summary": "Match common port numbers to the services that use them, and learn why each one matters to attackers and defenders.",
+  "version": "1.0.0",
+  "level": "intro",
+  "minutes": 15,
+  "frameworks": ["attack:T1046", "attack:TA0007"],
+  "tags": ["networking", "ports", "recon"],
+  "authors": ["Tim Rosenberg"]
+}
