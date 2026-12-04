@@ -15,7 +15,8 @@ Read these first, in order:
 Ask the teacher, if you can't tell from `git remote -v`, and remember the answer:
 
 - **Writing for Dire Wolf's library** (`direwolfsecurity/learn`): the pack ends in a pull request there.
-  `publisher` is `Dire Wolf Security`, `license` is `CC-BY-SA-4.0`.
+  `publisher` is `Dire Wolf Security`, `license` is `CC-BY-SA-4.0`. `authors` stays the people who wrote it:
+  the teacher (and anyone they name) keeps the credit. Publisher only says whose library it is in.
 - **Writing for the teacher's own classroom** (their fork, or a local copy): nothing goes back to Dire Wolf.
   `publisher` is the teacher's school or their own name (ask which they want students to see).
   When the pack is done, they load it into their ForgeRange (see README.md, "Your own packs").
@@ -27,7 +28,8 @@ Ask the teacher, if you can't tell from `git remote -v`, and remember the answer
 2. **Make the folder** `packs/flashcards/<id>/` with `pack.json` and `cards.json`. The id is lowercase words and dashes.
    `version` starts at `1.0.0`, `released` is today (YYYY-MM-DD), and `changes` has one entry for
    that version: `{"version": "1.0.0", "date": "<today>", "notes": "First release."}`.
-   `publisher`: see "whose repo is this" above. `authors`: whoever the teacher says.
+   `publisher`: see "whose repo is this" above. `authors`: whoever the teacher says. When a teacher's own pack
+   moves to Dire Wolf's library, change only `publisher`; keep `authors`.
    `license`: `CC-BY-SA-4.0` unless the teacher picks another (a pack changed from one of ours must stay `CC-BY-SA-4.0`).
 3. **Write the cards** following AUTHORING.md. Write every card from scratch.
    Check facts that change over time (ATT&CK, OS and tool versions) against the real source.
