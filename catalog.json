@@ -2,6 +2,126 @@
   "schema": 1,
   "packs": [
     {
+      "id": "attack-tactics",
+      "type": "flashcards",
+      "title": "The ATT&CK tactics",
+      "summary": "The 15 tactics of MITRE ATT&CK Enterprise: the attacker's goal at each step, in plain words, with an example of each.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "attack:TA0043",
+        "attack:TA0042",
+        "attack:TA0001",
+        "attack:TA0002",
+        "attack:TA0003",
+        "attack:TA0004",
+        "attack:TA0005",
+        "attack:TA0112",
+        "attack:TA0006",
+        "attack:TA0007",
+        "attack:TA0008",
+        "attack:TA0009",
+        "attack:TA0011",
+        "attack:TA0010",
+        "attack:TA0040",
+        "cte:1006"
+      ],
+      "tags": [
+        "attack",
+        "mitre",
+        "threats"
+      ],
+      "path": "packs/attack-tactics",
+      "items": 20
+    },
+    {
+      "id": "defend-and-detect",
+      "type": "flashcards",
+      "title": "Defend and detect",
+      "summary": "Common attacks, each with how to stop it and how to spot it. Uses ATT&CK techniques and mitigations.",
+      "version": "1.0.0",
+      "level": "core",
+      "minutes": 25,
+      "frameworks": [
+        "attack:TA0001",
+        "attack:TA0006",
+        "attack:TA0040",
+        "cte:1006"
+      ],
+      "tags": [
+        "defense",
+        "detection",
+        "blue-team",
+        "attack"
+      ],
+      "path": "packs/defend-and-detect",
+      "items": 22
+    },
+    {
+      "id": "linux-command-line",
+      "type": "flashcards",
+      "title": "Linux command line basics",
+      "summary": "The everyday Linux commands: moving around, files, permissions, networking, programs and packages, with their most-used options.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:402",
+        "cte:406",
+        "cte:407",
+        "cte:901"
+      ],
+      "tags": [
+        "linux",
+        "command-line"
+      ],
+      "path": "packs/linux-command-line",
+      "items": 39
+    },
+    {
+      "id": "linux-folders",
+      "type": "flashcards",
+      "title": "Linux folders",
+      "summary": "The Linux folder tree: where the system, programs, settings, users, logs and temporary files live, and the files defenders check first.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "cte:406",
+        "cte:1008"
+      ],
+      "tags": [
+        "linux",
+        "file-system"
+      ],
+      "path": "packs/linux-folders",
+      "items": 27
+    },
+    {
+      "id": "linux-for-defenders",
+      "type": "flashcards",
+      "title": "Linux for defenders",
+      "summary": "Commands a defender uses on a Linux box: who is logged in, what is running, what is listening, what changed, and where the logs are.",
+      "version": "1.0.0",
+      "level": "core",
+      "minutes": 20,
+      "frameworks": [
+        "cte:409",
+        "cte:804",
+        "cte:1006",
+        "cte:1008"
+      ],
+      "tags": [
+        "linux",
+        "blue-team",
+        "defense",
+        "logs"
+      ],
+      "path": "packs/linux-for-defenders",
+      "items": 23
+    },
+    {
       "id": "osi-and-tcp-ip",
       "type": "flashcards",
       "title": "OSI and TCP/IP layers",
@@ -45,6 +165,28 @@
       "items": 27
     },
     {
+      "id": "recon-and-scanning",
+      "type": "flashcards",
+      "title": "Recon and scanning",
+      "summary": "Passive and active recon, nmap's most-used options, port states, and how to read a scan. Only scan networks you have permission to scan.",
+      "version": "1.0.0",
+      "level": "core",
+      "minutes": 20,
+      "frameworks": [
+        "attack:TA0043",
+        "attack:T1595",
+        "attack:T1046",
+        "cte:902"
+      ],
+      "tags": [
+        "recon",
+        "nmap",
+        "scanning"
+      ],
+      "path": "packs/recon-and-scanning",
+      "items": 27
+    },
+    {
       "id": "service-ports",
       "type": "flashcards",
       "title": "Service to port",
@@ -63,6 +205,48 @@
       ],
       "path": "packs/service-ports",
       "items": 24
+    },
+    {
+      "id": "windows-command-line",
+      "type": "flashcards",
+      "title": "Windows command line basics",
+      "summary": "ipconfig, ping, tracert, arp, netstat, nslookup, net and friends, with their most-used switches. Many of them are also what attackers run first after getting in.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:901",
+        "cte:407",
+        "cte:409",
+        "cte:907"
+      ],
+      "tags": [
+        "windows",
+        "command-line",
+        "networking"
+      ],
+      "path": "packs/windows-command-line",
+      "items": 39
+    },
+    {
+      "id": "windows-folders",
+      "type": "flashcards",
+      "title": "Windows folders",
+      "summary": "Where Windows keeps the system, programs, user files, settings, logs and evidence, and the shortcuts (%APPDATA%...) that point to them.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "cte:406",
+        "cte:1008"
+      ],
+      "tags": [
+        "windows",
+        "file-system",
+        "forensics"
+      ],
+      "path": "packs/windows-folders",
+      "items": 22
     }
   ]
 }

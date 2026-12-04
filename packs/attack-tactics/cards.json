@@ -1,0 +1,204 @@
+{
+  "cards": [
+    {
+      "id": "recon",
+      "front": "ATT&CK tactic: Reconnaissance",
+      "back": "The attacker is gathering information to plan the attack.\n\nExample: Looking up a company's employees online, or scanning its public IP addresses.",
+      "hint": "Scouting",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0043"
+      ]
+    },
+    {
+      "id": "resource-dev",
+      "front": "ATT&CK tactic: Resource Development",
+      "back": "The attacker is setting up tools and accounts to use in the attack.\n\nExample: Buying a look-alike domain name, renting a server, or writing malware.",
+      "hint": "Getting ready",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0042"
+      ]
+    },
+    {
+      "id": "initial-access",
+      "front": "ATT&CK tactic: Initial Access",
+      "back": "The attacker is trying to get into your network.\n\nExample: A phishing email, a stolen password for the VPN, or a bug in a public web server.",
+      "hint": "The first foothold",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0001"
+      ]
+    },
+    {
+      "id": "execution",
+      "front": "ATT&CK tactic: Execution",
+      "back": "The attacker is trying to run their code.\n\nExample: Running a PowerShell script, or tricking a user into opening a bad file.",
+      "hint": "Making something run",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0002"
+      ]
+    },
+    {
+      "id": "persistence",
+      "front": "ATT&CK tactic: Persistence",
+      "back": "The attacker is trying to keep their access, even after a reboot or a password change.\n\nExample: A new user account, a scheduled task, or a program set to start at login.",
+      "hint": "Staying in",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0003"
+      ]
+    },
+    {
+      "id": "privesc",
+      "front": "ATT&CK tactic: Privilege Escalation",
+      "back": "The attacker is trying to get more power, like admin or root.\n\nExample: Using a bug in the operating system, or finding an admin password in a script.",
+      "hint": "Moving up",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0004"
+      ]
+    },
+    {
+      "id": "stealth",
+      "front": "ATT&CK tactic: Stealth",
+      "back": "The attacker is trying to hide, so what they do looks normal.\n\nExample: Naming malware svchost.exe, or deleting log entries.",
+      "hint": "Hiding in plain sight",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0005"
+      ]
+    },
+    {
+      "id": "defense-impairment",
+      "front": "ATT&CK tactic: Defense Impairment",
+      "back": "The attacker is trying to break security tools, so defenders can't see or trust what is happening.\n\nExample: Turning off antivirus, stopping logging, or changing firewall rules.",
+      "hint": "Breaking the alarms",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0112"
+      ]
+    },
+    {
+      "id": "cred-access",
+      "front": "ATT&CK tactic: Credential Access",
+      "back": "The attacker is trying to steal usernames and passwords.\n\nExample: Guessing passwords, capturing them with a keylogger, or dumping them from memory.",
+      "hint": "Stealing keys",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0006"
+      ]
+    },
+    {
+      "id": "discovery",
+      "front": "ATT&CK tactic: Discovery",
+      "back": "The attacker is trying to learn about your environment from the inside.\n\nExample: Running whoami, ipconfig, net user or a port scan once they are in.",
+      "hint": "Looking around",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0007"
+      ]
+    },
+    {
+      "id": "lateral",
+      "front": "ATT&CK tactic: Lateral Movement",
+      "back": "The attacker is trying to move from one computer to another inside your network.\n\nExample: Logging in to another machine with stolen credentials over RDP or SSH.",
+      "hint": "Moving sideways",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0008"
+      ]
+    },
+    {
+      "id": "collection",
+      "front": "ATT&CK tactic: Collection",
+      "back": "The attacker is gathering the data they came for.\n\nExample: Copying files from shares, taking screenshots, or recording keystrokes.",
+      "hint": "Packing the bag",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0009"
+      ]
+    },
+    {
+      "id": "c2",
+      "front": "ATT&CK tactic: Command and Control",
+      "back": "The attacker is trying to talk to and control the computers they took over.\n\nExample: Malware that checks in with the attacker's server over HTTPS or DNS.",
+      "hint": "Remote control",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0011"
+      ]
+    },
+    {
+      "id": "exfiltration",
+      "front": "ATT&CK tactic: Exfiltration",
+      "back": "The attacker is trying to steal data out of your network.\n\nExample: Uploading files to a cloud storage site, or sending them out through the C2 channel.",
+      "hint": "Getting out with the loot",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0010"
+      ]
+    },
+    {
+      "id": "impact",
+      "front": "ATT&CK tactic: Impact",
+      "back": "The attacker is trying to damage, disrupt or destroy your systems or data.\n\nExample: Ransomware that encrypts files, deleting data, or knocking a website offline.",
+      "hint": "The damage",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0040"
+      ]
+    },
+    {
+      "id": "what-is-attack",
+      "front": "What is MITRE ATT&CK?",
+      "back": "A free, public list of what real attackers do, built from real incidents. Defenders use it to plan, test and talk about defenses using the same words.",
+      "hint": "A shared dictionary of attacks",
+      "frameworks": [
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "tactic-vs-technique",
+      "front": "Tactic vs technique vs procedure",
+      "back": "Tactic = the WHY (the goal, like Credential Access).\nTechnique = the HOW (the method, like Brute Force).\nProcedure = exactly how one group did it.",
+      "hint": "Why, how, exactly how",
+      "frameworks": [
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "ids",
+      "front": "ATT&CK IDs: what do TA, T and M mean?",
+      "back": "TA0006 is a tactic.\nT1110 is a technique (T1110.001 is a sub-technique).\nM1032 is a mitigation, a way to stop it.",
+      "hint": "Look at the letters",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0006",
+        "attack:T1110",
+        "attack:M1032"
+      ]
+    },
+    {
+      "id": "how-many",
+      "front": "How many tactics does ATT&CK Enterprise have now?",
+      "back": "15\n\nIn 2026 (version 19), the old Defense Evasion tactic was split in two: Stealth (hiding) and Defense Impairment (breaking security tools).",
+      "hint": "It used to be 14",
+      "frameworks": [
+        "cte:1006",
+        "attack:TA0005",
+        "attack:TA0112"
+      ]
+    },
+    {
+      "id": "order",
+      "front": "Do attacks always go through the tactics in order?",
+      "back": "No. The order is a rough story, not a rule. Attackers skip tactics, repeat them, and go back, like doing Discovery again on every new computer.",
+      "hint": "Real life is messy",
+      "frameworks": [
+        "cte:1006"
+      ]
+    }
+  ]
+}

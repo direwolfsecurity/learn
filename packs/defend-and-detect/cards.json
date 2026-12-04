@@ -1,0 +1,272 @@
+{
+  "cards": [
+    {
+      "id": "phishing",
+      "front": "Phishing: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Teach users to report odd emails, filter mail and attachments, and turn on MFA so a stolen password alone is not enough.\n\nSpot: User reports, mail filter alerts, look-alike sender domains, links to new or strange sites.",
+      "hint": "Fake email",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1566",
+        "attack:M1017",
+        "attack:M1049",
+        "attack:M1054"
+      ]
+    },
+    {
+      "id": "brute-force",
+      "front": "Password guessing (brute force): how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Long passwords, MFA, and locking or slowing an account after several failed logins.\n\nSpot: Many failed logins for one account in a short time (Windows event 4625, \"Failed password\" in Linux auth.log).",
+      "hint": "Try every password",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1110",
+        "attack:M1032",
+        "attack:M1036",
+        "attack:M1027"
+      ]
+    },
+    {
+      "id": "spraying",
+      "front": "Password spraying: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Ban common passwords like Winter2026!, and turn on MFA. Lockouts don't help much, because each account sees only one or two tries.\n\nSpot: One source failing logins on MANY accounts, each with the same password.",
+      "hint": "One password, many accounts",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1110.003",
+        "attack:M1032",
+        "attack:M1027"
+      ]
+    },
+    {
+      "id": "default-creds",
+      "front": "Default passwords: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Change every default password when you install a device: routers, cameras, printers, PLCs.\n\nSpot: Logins to admin, root or vendor accounts you never set up. Scan your own gear with a list of default passwords.",
+      "hint": "admin / admin",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1078.001",
+        "attack:M1027"
+      ]
+    },
+    {
+      "id": "arp-spoof",
+      "front": "ARP spoofing (man in the middle): how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Dynamic ARP Inspection and port security on switches, and encrypted protocols (HTTPS, SSH) so stolen traffic is useless.\n\nSpot: One MAC address claiming many IP addresses, the gateway's MAC suddenly changing, arpwatch or IDS alerts.",
+      "hint": "Lying about MAC addresses",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1557.002",
+        "attack:M1037",
+        "attack:M1041",
+        "attack:M1042"
+      ]
+    },
+    {
+      "id": "sniffing",
+      "front": "Sniffing passwords on the network: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Use encrypted protocols: SSH not Telnet, HTTPS not HTTP, SFTP not FTP. Switches, not hubs.\n\nSpot: Hard to spot, because sniffing is quiet. Look for a network card in promiscuous mode or an unknown device on a switch port.",
+      "hint": "Listening in",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1040",
+        "attack:M1041",
+        "attack:M1032"
+      ]
+    },
+    {
+      "id": "port-scan",
+      "front": "Port scanning: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Close or remove services you don't need, and use a firewall to block the rest. Segment the network.\n\nSpot: One address touching many ports or hosts quickly. IDS alerts (Snort, Suricata, Zeek), lots of firewall denies.",
+      "hint": "Knocking on every door",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1046",
+        "attack:M1031",
+        "attack:M1030",
+        "attack:M1042"
+      ]
+    },
+    {
+      "id": "exposed-rdp",
+      "front": "Remote Desktop open to the internet: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Never put RDP on the internet. Put it behind a VPN with MFA, or turn it off.\n\nSpot: Many 4625 failed logins from outside addresses, logins at odd hours, logon type 10 (RemoteInteractive) in event 4624.",
+      "hint": "Front door wide open",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1133",
+        "attack:M1035",
+        "attack:M1032",
+        "attack:M1042"
+      ]
+    },
+    {
+      "id": "web-exploit",
+      "front": "Hacking a public web app (like SQL injection): how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Patch it, check every input, use a web application firewall, and run the app with the least rights it needs.\n\nSpot: Odd characters in web logs (' OR 1=1 --), errors from the database, WAF alerts.",
+      "hint": "Bugs in what faces the internet",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1190",
+        "attack:M1051",
+        "attack:M1050",
+        "attack:M1016",
+        "attack:M1048"
+      ]
+    },
+    {
+      "id": "powershell",
+      "front": "Malicious PowerShell: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Allow only approved scripts (application control, signed scripts) and don't give users admin rights.\n\nSpot: PowerShell script block logging (event 4104), very long or encoded (-enc) command lines, Office apps starting PowerShell.",
+      "hint": "Living off the land",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1059.001",
+        "attack:M1038",
+        "attack:M1026",
+        "attack:M1045"
+      ]
+    },
+    {
+      "id": "usb",
+      "front": "Malware on a USB drive: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Block or limit USB storage, turn off AutoRun, and scan removable drives.\n\nSpot: New USB device events, programs running from a removable drive, antivirus alerts.",
+      "hint": "Found it in the parking lot",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1091",
+        "attack:M1034",
+        "attack:M1042",
+        "attack:M1040"
+      ]
+    },
+    {
+      "id": "new-account",
+      "front": "Attacker makes a new account: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Limit who can make accounts, and use MFA for admins.\n\nSpot: Windows event 4720 (account created) and 4732 (added to a group, like Administrators). On Linux, a new line in /etc/passwd.",
+      "hint": "Their own key to the building",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1136",
+        "attack:M1032",
+        "attack:M1026"
+      ]
+    },
+    {
+      "id": "sched-task",
+      "front": "Scheduled task or cron job for persistence: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Only admins should create tasks. Review scheduled tasks and crontabs.\n\nSpot: Windows event 4698 (task created), new files in C:\\Windows\\System32\\Tasks, changed crontabs on Linux.",
+      "hint": "Runs again and again",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1053",
+        "attack:M1026",
+        "attack:M1022"
+      ]
+    },
+    {
+      "id": "clear-logs",
+      "front": "Clearing logs to hide: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Send logs to a central log server right away (syslog, SIEM) so wiping one machine doesn't erase them.\n\nSpot: Windows event 1102 (Security log cleared), gaps in the logs, a log that suddenly shrinks.",
+      "hint": "Erasing tracks",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1685.005",
+        "attack:M1029",
+        "attack:M1022"
+      ]
+    },
+    {
+      "id": "av-off",
+      "front": "Turning off antivirus or logging: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Only admins can change security tools; turn on tamper protection; watch from a central server.\n\nSpot: A machine stops sending logs or heartbeats, service-stopped events for security tools.",
+      "hint": "Breaking the alarms",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1685",
+        "attack:M1022",
+        "attack:M1024",
+        "attack:M1047"
+      ]
+    },
+    {
+      "id": "ransomware",
+      "front": "Ransomware: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Offline backups you have tested, patching, MFA, and fewer admin rights. Backups are what save you.\n\nSpot: Lots of files renamed or changed very fast, ransom notes, backups or shadow copies being deleted.",
+      "hint": "Pay to get your files back",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1486",
+        "attack:M1053",
+        "attack:M1040"
+      ]
+    },
+    {
+      "id": "exfil-web",
+      "front": "Stealing data to a cloud site: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Block uploads to sites you don't use, and use data loss prevention (DLP).\n\nSpot: Unusually large uploads, especially at night or to new sites.",
+      "hint": "Out the door to the cloud",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1567",
+        "attack:M1021",
+        "attack:M1057"
+      ]
+    },
+    {
+      "id": "dns-tunnel",
+      "front": "Hiding traffic inside DNS: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Force all DNS through your own resolver and block DNS to the outside.\n\nSpot: Very long, random-looking DNS names, lots of TXT lookups, one host making many queries to one domain.",
+      "hint": "Data dressed up as lookups",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1071.004",
+        "attack:M1031",
+        "attack:M1037"
+      ]
+    },
+    {
+      "id": "keylogger",
+      "front": "Keylogger: how do you STOP it, and how do you SPOT it?",
+      "back": "Stop: Antivirus/EDR, no admin rights for users, MFA so a captured password isn't enough.\n\nSpot: Antivirus alerts, unknown programs starting at login, new drivers or hooks.",
+      "hint": "Watching every key",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1056.001",
+        "attack:M1049",
+        "attack:M1032"
+      ]
+    },
+    {
+      "id": "prevent-detect",
+      "front": "Prevent vs detect: why do you need both?",
+      "back": "No defense stops everything. Prevention makes attacks harder; detection catches the ones that get through, so you can respond fast.",
+      "hint": "Locks and alarms",
+      "frameworks": [
+        "cte:1006",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "defense-in-depth",
+      "front": "What is defense in depth?",
+      "back": "Many layers of defense (firewall, patching, MFA, antivirus, logging, backups) so one failure isn't the end.",
+      "hint": "Layers, like an onion",
+      "frameworks": [
+        "cte:1006",
+        "cte:1001"
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "front": "What is least privilege?",
+      "back": "Give each user and program only the access it needs, and no more. Then a stolen account can do less damage.",
+      "hint": "Only the keys you need",
+      "frameworks": [
+        "cte:1006",
+        "attack:M1026",
+        "cte:409"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "defend-and-detect",
+  "type": "flashcards",
+  "title": "Defend and detect",
+  "summary": "Common attacks, each with how to stop it and how to spot it. Uses ATT&CK techniques and mitigations.",
+  "version": "1.0.0",
+  "level": "core",
+  "minutes": 25,
+  "frameworks": [
+    "attack:TA0001",
+    "attack:TA0006",
+    "attack:TA0040",
+    "cte:1006"
+  ],
+  "tags": [
+    "defense",
+    "detection",
+    "blue-team",
+    "attack"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

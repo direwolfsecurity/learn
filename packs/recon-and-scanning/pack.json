@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "recon-and-scanning",
+  "type": "flashcards",
+  "title": "Recon and scanning",
+  "summary": "Passive and active recon, nmap's most-used options, port states, and how to read a scan. Only scan networks you have permission to scan.",
+  "version": "1.0.0",
+  "level": "core",
+  "minutes": 20,
+  "frameworks": [
+    "attack:TA0043",
+    "attack:T1595",
+    "attack:T1046",
+    "cte:902"
+  ],
+  "tags": [
+    "recon",
+    "nmap",
+    "scanning"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

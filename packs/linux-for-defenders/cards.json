@@ -1,0 +1,243 @@
+{
+  "cards": [
+    {
+      "id": "who",
+      "front": "who   w",
+      "back": "Who is logged in right now. w also shows what each user is running and from where.",
+      "hint": "Who's here?",
+      "frameworks": [
+        "cte:1006",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "last",
+      "front": "last   lastb",
+      "back": "last shows recent logins (and reboots). lastb shows FAILED logins (needs sudo).",
+      "hint": "Login history",
+      "frameworks": [
+        "cte:1006",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "id",
+      "front": "id   id alice",
+      "back": "Shows a user's ID number and every group they are in. Watch for unexpected members of sudo or wheel.",
+      "hint": "Which groups?",
+      "frameworks": [
+        "cte:1006",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "sudo-l",
+      "front": "sudo -l",
+      "back": "Lists what the current user may run with sudo. Attackers check this first to find a way to root.",
+      "hint": "What can I sudo?",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1548.003",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "passwd-file",
+      "front": "What is in /etc/passwd?",
+      "back": "One line per account: name, user ID, group ID, home folder and shell. Look for new accounts, or anything besides root with user ID 0.",
+      "hint": "The account list",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1136.001",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "shadow",
+      "front": "What is in /etc/shadow?",
+      "back": "The password hashes. Only root can read it. If others can read it, attackers can crack the hashes offline.",
+      "hint": "The hashes",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1003.008",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "auth-log",
+      "front": "Where does Ubuntu log logins and sudo use?",
+      "back": "/var/log/auth.log  (on Red Hat-style systems: /var/log/secure)",
+      "hint": "Authentication log",
+      "frameworks": [
+        "cte:1006",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "failed-pw",
+      "front": "grep \"Failed password\" /var/log/auth.log",
+      "back": "Shows failed SSH logins. Many from one address = someone guessing passwords.",
+      "hint": "Brute force evidence",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1110",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "journalctl",
+      "front": "journalctl -u ssh --since today",
+      "back": "Reads the systemd journal: -u one service, --since a time, -f follow live, -p err only errors.",
+      "hint": "The systemd log",
+      "frameworks": [
+        "cte:1006",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "ps-tree",
+      "front": "ps auxf  or  pstree -p",
+      "back": "Shows processes as a tree, so you can see which program started which. A web server starting a shell is a red flag.",
+      "hint": "Who started what?",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1057",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "ss-tulpn",
+      "front": "ss -tulpn",
+      "back": "Every listening port with the program behind it. Know what SHOULD be listening, so you can spot what shouldn't.",
+      "hint": "What's listening?",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1049",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "ss-tnp",
+      "front": "ss -tnp",
+      "back": "Current TCP connections with their programs. Look for connections to strange outside addresses.",
+      "hint": "Who is it talking to?",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1049",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "lsof",
+      "front": "lsof -i :4444   lsof -p 1234",
+      "back": "lsof lists open files, and network sockets count as files. -i shows who uses a port; -p shows what one process has open.",
+      "hint": "List open files",
+      "frameworks": [
+        "cte:1006",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "crontab",
+      "front": "crontab -l   ls /etc/cron.*   cat /etc/crontab",
+      "back": "Shows scheduled jobs. Attackers add cron jobs so their code runs again after a reboot.",
+      "hint": "Scheduled jobs",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1053.003"
+      ]
+    },
+    {
+      "id": "services",
+      "front": "systemctl list-units --type=service --state=running",
+      "back": "Every running service. A new service you don't know is worth a look.",
+      "hint": "Running services",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1543.002",
+        "cte:404"
+      ]
+    },
+    {
+      "id": "ssh-keys",
+      "front": "~/.ssh/authorized_keys",
+      "back": "Public keys allowed to log in as that user with no password. An attacker who adds a key here can come back any time.",
+      "hint": "Hidden way back in",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1098.004"
+      ]
+    },
+    {
+      "id": "suid",
+      "front": "find / -perm -4000 -type f 2>/dev/null",
+      "back": "Finds SUID programs, which run as their owner (often root). An unusual one can be a path to root.",
+      "hint": "Runs as root",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1548.001"
+      ]
+    },
+    {
+      "id": "recent-files",
+      "front": "find /etc -mtime -1",
+      "back": "Files under /etc changed in the last day. Use -mmin -60 for the last hour.",
+      "hint": "What changed?",
+      "frameworks": [
+        "cte:1006",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "hash",
+      "front": "sha256sum /usr/bin/ssh",
+      "back": "Makes a fingerprint (hash) of a file. If the hash changes, the file changed. File integrity tools like AIDE do this for you.",
+      "hint": "Fingerprint",
+      "frameworks": [
+        "cte:1006",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "bash-history",
+      "front": "~/.bash_history",
+      "back": "The commands a user typed. Useful evidence, but an attacker can delete it or turn it off.",
+      "hint": "Their typing",
+      "frameworks": [
+        "cte:1006",
+        "attack:T1070.003",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "ufw",
+      "front": "sudo ufw status verbose   sudo ufw allow 22/tcp",
+      "back": "Ubuntu's simple host firewall. status shows the rules; allow and deny add them; enable turns it on.",
+      "hint": "Host firewall",
+      "frameworks": [
+        "cte:1006",
+        "cte:1001",
+        "cte:1002"
+      ]
+    },
+    {
+      "id": "tmp",
+      "front": "Why check /tmp and /dev/shm?",
+      "back": "Anyone can write there, so attackers drop tools and scripts there. Look for programs or scripts you didn't expect.",
+      "hint": "Shared scratch space",
+      "frameworks": [
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "evidence",
+      "front": "Found something bad. What do you do FIRST?",
+      "back": "Don't panic and don't wipe it. Write down what you saw and when, keep the evidence (copy logs, take screenshots), and tell your instructor or incident lead.",
+      "hint": "Preserve and report",
+      "frameworks": [
+        "cte:1006",
+        "cte:1008"
+      ]
+    }
+  ]
+}

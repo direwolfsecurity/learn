@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "linux-folders",
+  "type": "flashcards",
+  "title": "Linux folders",
+  "summary": "The Linux folder tree: where the system, programs, settings, users, logs and temporary files live, and the files defenders check first.",
+  "version": "1.0.0",
+  "level": "intro",
+  "minutes": 15,
+  "frameworks": [
+    "cte:406",
+    "cte:1008"
+  ],
+  "tags": [
+    "linux",
+    "file-system"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

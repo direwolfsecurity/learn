@@ -1,0 +1,384 @@
+{
+  "cards": [
+    {
+      "id": "pwd",
+      "front": "pwd",
+      "back": "Print working directory: shows the folder you are in right now.",
+      "hint": "Where am I?",
+      "frameworks": [
+        "cte:402",
+        "cte:406"
+      ]
+    },
+    {
+      "id": "ls",
+      "front": "ls -l  and  ls -a",
+      "back": "ls lists files. -l shows details (permissions, owner, size, date). -a also shows hidden files, whose names start with a dot. Often used together: ls -la",
+      "hint": "List",
+      "frameworks": [
+        "cte:402",
+        "cte:406"
+      ]
+    },
+    {
+      "id": "ls-h",
+      "front": "ls -lh",
+      "back": "Long listing with sizes people can read (4.0K, 12M) instead of bytes.",
+      "hint": "h = human",
+      "frameworks": [
+        "cte:402",
+        "cte:406"
+      ]
+    },
+    {
+      "id": "cd",
+      "front": "cd /etc   cd ..   cd ~   cd -",
+      "back": "cd changes folder. .. goes up one level. ~ is your home folder. - goes back to the last folder you were in.",
+      "hint": "Change directory",
+      "frameworks": [
+        "cte:402",
+        "cte:406"
+      ]
+    },
+    {
+      "id": "mkdir",
+      "front": "mkdir -p labs/week1",
+      "back": "Makes a folder. -p also makes any missing parent folders, and doesn't complain if it already exists.",
+      "hint": "Make directory",
+      "frameworks": [
+        "cte:402",
+        "cte:406"
+      ]
+    },
+    {
+      "id": "cp",
+      "front": "cp file1 file2   cp -r dir1 dir2",
+      "back": "Copies files. -r (recursive) copies a whole folder and everything in it.",
+      "hint": "Copy",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "mv",
+      "front": "mv old.txt new.txt",
+      "back": "Moves a file, or renames it (a rename is a move in the same folder).",
+      "hint": "Move / rename",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "rm",
+      "front": "rm file   rm -r folder",
+      "back": "Deletes. There is no Recycle Bin: it is gone. -r deletes a folder and everything in it. Be very careful with rm -rf.",
+      "hint": "Remove, for real",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "cat-less",
+      "front": "cat file   less file",
+      "back": "cat prints a whole file to the screen. less lets you scroll through a big file (q to quit, / to search).",
+      "hint": "Read files",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "head-tail",
+      "front": "head -n 20 file   tail -n 20 file",
+      "back": "Show the first or last 20 lines of a file. tail -f keeps watching and prints new lines as they are added (great for logs).",
+      "hint": "Top and bottom",
+      "frameworks": [
+        "cte:402",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "grep",
+      "front": "grep -i \"failed\" auth.log",
+      "back": "Shows lines that match. -i ignores case, -r searches every file in a folder, -v shows lines that do NOT match, -n shows line numbers.",
+      "hint": "Search inside files",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "find",
+      "front": "find /home -name \"*.txt\"",
+      "back": "Searches for files by name, size, owner, time and more, starting from a folder.",
+      "hint": "Search for files",
+      "frameworks": [
+        "cte:402",
+        "cte:406"
+      ]
+    },
+    {
+      "id": "man",
+      "front": "man ls   ls --help",
+      "back": "man opens the manual for a command (q to quit). --help gives a short summary of its options.",
+      "hint": "Read the manual",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "pipe",
+      "front": "What does | do?  (ps aux | grep ssh)",
+      "back": "The pipe sends the output of one command into the next one as its input.",
+      "hint": "Plumbing",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "redirect",
+      "front": "What do > and >> do?",
+      "back": "> writes output to a file, replacing what was there. >> adds to the end of the file.",
+      "hint": "Save output",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "sudo",
+      "front": "sudo apt update",
+      "back": "Runs one command as root (the admin). It asks for YOUR password, and it is logged.",
+      "hint": "Super user do",
+      "frameworks": [
+        "cte:402",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "chmod",
+      "front": "chmod 755 script.sh   chmod +x script.sh",
+      "back": "Changes permissions. 7 = rwx, 5 = r-x, 4 = r--, for owner, group, others. +x makes a file runnable.",
+      "hint": "Change mode",
+      "frameworks": [
+        "cte:402",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "perms",
+      "front": "What does -rwxr-x--- mean?",
+      "back": "A file (-) where the owner can read, write and run (rwx), the group can read and run (r-x), and others can do nothing (---).",
+      "hint": "Owner, group, others",
+      "frameworks": [
+        "cte:402",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "chown",
+      "front": "chown alice:staff file",
+      "back": "Changes who owns a file (user alice, group staff). Usually needs sudo.",
+      "hint": "Change owner",
+      "frameworks": [
+        "cte:402",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "ip-a",
+      "front": "ip a",
+      "back": "Shows network cards and their IP addresses (the Linux version of ipconfig). The old command is ifconfig.",
+      "hint": "Your IP addresses",
+      "frameworks": [
+        "cte:402",
+        "cte:901"
+      ]
+    },
+    {
+      "id": "ip-r",
+      "front": "ip route",
+      "back": "Shows the routing table, including the default gateway (default via ...).",
+      "hint": "Where traffic goes",
+      "frameworks": [
+        "cte:402",
+        "cte:901",
+        "cte:506"
+      ]
+    },
+    {
+      "id": "ping",
+      "front": "ping -c 4 8.8.8.8",
+      "back": "Tests if a host answers. On Linux ping runs until you press Ctrl+C, so -c 4 sends just 4.",
+      "hint": "Are you there?",
+      "frameworks": [
+        "cte:402",
+        "cte:901"
+      ]
+    },
+    {
+      "id": "traceroute",
+      "front": "traceroute 8.8.8.8",
+      "back": "Shows each router (hop) on the path to a host. Some systems use tracepath instead.",
+      "hint": "The path",
+      "frameworks": [
+        "cte:402",
+        "cte:901"
+      ]
+    },
+    {
+      "id": "dig",
+      "front": "dig example.com   dig example.com MX",
+      "back": "Asks DNS for records: the A record (IP address) by default, or a type like MX (mail).",
+      "hint": "DNS lookup",
+      "frameworks": [
+        "cte:402",
+        "cte:901"
+      ]
+    },
+    {
+      "id": "ss",
+      "front": "ss -tulpn",
+      "back": "Shows listening ports: -t TCP, -u UDP, -l listening, -p which program, -n numbers instead of names. Replaces netstat.",
+      "hint": "What's listening?",
+      "frameworks": [
+        "cte:402",
+        "cte:901",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "curl",
+      "front": "curl -I https://example.com",
+      "back": "Talks to a web server from the command line. -I shows only the response headers.",
+      "hint": "Web from the command line",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "ssh",
+      "front": "ssh student@10.0.0.5",
+      "back": "Opens an encrypted command line on another machine. exit to leave.",
+      "hint": "Remote shell",
+      "frameworks": [
+        "cte:402",
+        "cte:806"
+      ]
+    },
+    {
+      "id": "scp",
+      "front": "scp file.txt student@10.0.0.5:/tmp/",
+      "back": "Copies files to or from another machine over SSH.",
+      "hint": "Secure copy",
+      "frameworks": [
+        "cte:402",
+        "cte:806"
+      ]
+    },
+    {
+      "id": "apt",
+      "front": "sudo apt update   sudo apt install nmap",
+      "back": "On Debian/Ubuntu: update refreshes the list of packages, install adds one. Other distros use dnf or pacman.",
+      "hint": "Install software",
+      "frameworks": [
+        "cte:402",
+        "cte:403"
+      ]
+    },
+    {
+      "id": "systemctl",
+      "front": "systemctl status ssh   sudo systemctl restart ssh",
+      "back": "Checks, starts, stops and restarts services. enable makes a service start at boot.",
+      "hint": "Control services",
+      "frameworks": [
+        "cte:402",
+        "cte:404"
+      ]
+    },
+    {
+      "id": "ps",
+      "front": "ps aux",
+      "back": "Lists every running process with its user, PID, CPU and memory use.",
+      "hint": "Process status",
+      "frameworks": [
+        "cte:402",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "top",
+      "front": "top   htop",
+      "back": "Live view of processes, sorted by CPU use. q to quit.",
+      "hint": "Task Manager for the terminal",
+      "frameworks": [
+        "cte:402",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "kill",
+      "front": "kill 1234   kill -9 1234",
+      "back": "Stops the process with that PID. -9 forces it when it won't stop nicely.",
+      "hint": "Stop a program",
+      "frameworks": [
+        "cte:402",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "df-du",
+      "front": "df -h   du -sh folder",
+      "back": "df shows free space on each disk. du shows how much space a folder uses.",
+      "hint": "Disk space",
+      "frameworks": [
+        "cte:402",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "free",
+      "front": "free -h",
+      "back": "Shows memory (RAM) and swap: total, used and free.",
+      "hint": "Memory",
+      "frameworks": [
+        "cte:402",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "uname",
+      "front": "uname -a",
+      "back": "Shows the kernel version and system type. cat /etc/os-release shows the distro name and version.",
+      "hint": "Which system?",
+      "frameworks": [
+        "cte:402",
+        "cte:401"
+      ]
+    },
+    {
+      "id": "history",
+      "front": "history   !!",
+      "back": "history lists the commands you typed. !! re-runs the last one (sudo !! runs it again as root).",
+      "hint": "What did I type?",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "tab",
+      "front": "What does the Tab key do in a terminal?",
+      "back": "Finishes the file or command name you started typing. Press it twice to see all the choices. Saves time and typos.",
+      "hint": "Auto-complete",
+      "frameworks": [
+        "cte:402"
+      ]
+    },
+    {
+      "id": "ctrl-c",
+      "front": "Ctrl+C in a terminal",
+      "back": "Stops the command that is running now. (Ctrl+D logs out of the shell or ends input.)",
+      "hint": "Stop!",
+      "frameworks": [
+        "cte:402"
+      ]
+    }
+  ]
+}

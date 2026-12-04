@@ -1,0 +1,397 @@
+{
+  "cards": [
+    {
+      "id": "help",
+      "front": "How do you see a command's switches in Windows?",
+      "back": "Add /?  for example: ipconfig /?  (In PowerShell, Get-Help works too.)",
+      "hint": "Ask the command",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "ipconfig",
+      "front": "ipconfig",
+      "back": "Shows each network card's IPv4 and IPv6 address, subnet mask and default gateway.",
+      "hint": "IP configuration",
+      "frameworks": [
+        "cte:901",
+        "attack:T1016"
+      ]
+    },
+    {
+      "id": "ipconfig-all",
+      "front": "ipconfig /all",
+      "back": "Everything: MAC address (Physical Address), DHCP on or off, DHCP server, lease times, and DNS servers.",
+      "hint": "The full picture",
+      "frameworks": [
+        "cte:901",
+        "attack:T1016",
+        "cte:503"
+      ]
+    },
+    {
+      "id": "ipconfig-release",
+      "front": "ipconfig /release  then  ipconfig /renew",
+      "back": "Gives back the DHCP address, then asks for a new one. A classic fix when a PC has the wrong address.",
+      "hint": "New DHCP lease",
+      "frameworks": [
+        "cte:901",
+        "cte:504",
+        "cte:906"
+      ]
+    },
+    {
+      "id": "ipconfig-flush",
+      "front": "ipconfig /flushdns",
+      "back": "Clears the PC's DNS cache, so the next lookup asks the DNS server again. Fixes stale or poisoned answers.",
+      "hint": "Forget DNS answers",
+      "frameworks": [
+        "cte:901",
+        "cte:907"
+      ]
+    },
+    {
+      "id": "ipconfig-display",
+      "front": "ipconfig /displaydns",
+      "back": "Shows the DNS cache: names this PC looked up recently. Handy evidence of where it has been talking.",
+      "hint": "What has it looked up?",
+      "frameworks": [
+        "cte:901",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "apipa",
+      "front": "ipconfig shows 169.254.x.x. What does that mean?",
+      "back": "APIPA: the PC asked for a DHCP address and got no answer, so it gave itself one. Check the cable, the Wi-Fi, or the DHCP server.",
+      "hint": "No DHCP answer",
+      "frameworks": [
+        "cte:901",
+        "cte:504",
+        "cte:906"
+      ]
+    },
+    {
+      "id": "ping",
+      "front": "ping 8.8.8.8",
+      "back": "Sends 4 ICMP echo requests and shows replies and times. Windows stops after 4 (Linux keeps going).",
+      "hint": "Are you there?",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "ping-t",
+      "front": "ping -t 8.8.8.8",
+      "back": "Pings forever, until Ctrl+C. Good for watching a link while you wiggle a cable or reboot a switch.",
+      "hint": "Keep pinging",
+      "frameworks": [
+        "cte:901",
+        "cte:906"
+      ]
+    },
+    {
+      "id": "ping-n",
+      "front": "ping -n 10   ping -l 1500   ping -4",
+      "back": "-n sets how many pings, -l sets the packet size in bytes, -4 forces IPv4 (-6 forces IPv6).",
+      "hint": "Count, size, version",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "ping-a",
+      "front": "ping -a 10.0.0.5",
+      "back": "Also looks up the host's name from its IP address (reverse DNS).",
+      "hint": "Address to name",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "tracert",
+      "front": "tracert 8.8.8.8",
+      "back": "Shows every router (hop) on the path, with times. Where it stops is where to look. (Linux: traceroute)",
+      "hint": "The path",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "tracert-d",
+      "front": "tracert -d 8.8.8.8",
+      "back": "Skips the name lookup for each hop, so it runs much faster.",
+      "hint": "Don't resolve names",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "pathping",
+      "front": "pathping 8.8.8.8",
+      "back": "tracert plus packet-loss numbers for each hop (it takes about 25 seconds per hop). Finds the router that is dropping packets.",
+      "hint": "Where is it dropping?",
+      "frameworks": [
+        "cte:901",
+        "cte:904"
+      ]
+    },
+    {
+      "id": "nslookup",
+      "front": "nslookup example.com",
+      "back": "Asks DNS for a name's IP address and shows which DNS server answered.",
+      "hint": "DNS lookup",
+      "frameworks": [
+        "cte:901",
+        "cte:907"
+      ]
+    },
+    {
+      "id": "nslookup-server",
+      "front": "nslookup example.com 1.1.1.1",
+      "back": "Asks a specific DNS server instead of the PC's normal one. Great for checking if your own DNS server is the problem.",
+      "hint": "Ask a different server",
+      "frameworks": [
+        "cte:901",
+        "cte:907"
+      ]
+    },
+    {
+      "id": "arp-a",
+      "front": "arp -a",
+      "back": "Shows the ARP cache: IP addresses on the local network and the MAC address for each. Watch for two IPs with the same MAC (ARP spoofing).",
+      "hint": "IP to MAC table",
+      "frameworks": [
+        "cte:901",
+        "attack:T1018",
+        "cte:503"
+      ]
+    },
+    {
+      "id": "arp-d",
+      "front": "arp -d *",
+      "back": "Clears the ARP cache (needs an admin prompt). Use after fixing ARP spoofing or swapping a device.",
+      "hint": "Forget MAC addresses",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "getmac",
+      "front": "getmac",
+      "back": "Lists the MAC address of every network card.",
+      "hint": "MAC addresses",
+      "frameworks": [
+        "cte:901",
+        "cte:503"
+      ]
+    },
+    {
+      "id": "netstat-ano",
+      "front": "netstat -ano",
+      "back": "-a all connections and listening ports, -n numbers instead of names (faster), -o the process ID (PID) of each one.",
+      "hint": "Who is connected?",
+      "frameworks": [
+        "cte:901",
+        "attack:T1049",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "netstat-b",
+      "front": "netstat -b",
+      "back": "Shows the program name behind each connection. Needs an admin prompt.",
+      "hint": "Which program?",
+      "frameworks": [
+        "cte:901",
+        "attack:T1049"
+      ]
+    },
+    {
+      "id": "netstat-r",
+      "front": "netstat -r  or  route print",
+      "back": "Shows the routing table, including the default route (0.0.0.0).",
+      "hint": "Routing table",
+      "frameworks": [
+        "cte:901",
+        "cte:506"
+      ]
+    },
+    {
+      "id": "hostname",
+      "front": "hostname",
+      "back": "Prints the computer's name.",
+      "hint": "What am I called?",
+      "frameworks": [
+        "cte:901",
+        "attack:T1082"
+      ]
+    },
+    {
+      "id": "whoami",
+      "front": "whoami   whoami /groups   whoami /priv",
+      "back": "Who you are logged in as, which groups you are in, and which special rights you have. Attackers run it first.",
+      "hint": "Who am I?",
+      "frameworks": [
+        "cte:901",
+        "attack:T1033",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "systeminfo",
+      "front": "systeminfo",
+      "back": "OS version and build, installed updates (hotfixes), memory, domain, network cards and boot time.",
+      "hint": "Everything about this PC",
+      "frameworks": [
+        "cte:901",
+        "attack:T1082",
+        "cte:401"
+      ]
+    },
+    {
+      "id": "tasklist",
+      "front": "tasklist   tasklist /svc",
+      "back": "Lists running programs with their PIDs. /svc shows which services run inside each one.",
+      "hint": "Running programs",
+      "frameworks": [
+        "cte:901",
+        "attack:T1057",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "taskkill",
+      "front": "taskkill /PID 1234 /F   taskkill /IM notepad.exe",
+      "back": "Stops a program by its PID or its name (/IM). /F forces it.",
+      "hint": "Stop a program",
+      "frameworks": [
+        "cte:901",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "net-user",
+      "front": "net user   net user alice",
+      "back": "Lists local accounts, or shows one account's details: last login, password age, groups.",
+      "hint": "Local accounts",
+      "frameworks": [
+        "cte:901",
+        "attack:T1087.001",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "net-user-add",
+      "front": "net user alice * /add",
+      "back": "Makes a new local account (admin prompt). The * makes it ask for the password instead of showing it on screen. Attackers do this too, so it is logged as event 4720.",
+      "hint": "Add an account",
+      "frameworks": [
+        "cte:901",
+        "attack:T1136.001",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "net-localgroup",
+      "front": "net localgroup administrators",
+      "back": "Lists who is in the local Administrators group. Add someone with: net localgroup administrators alice /add",
+      "hint": "Who are the admins?",
+      "frameworks": [
+        "cte:901",
+        "attack:T1069.001",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "net-share",
+      "front": "net share   net use Z: \\\\server\\files",
+      "back": "net share lists folders this PC shares. net use maps a share from another computer to a drive letter.",
+      "hint": "File shares",
+      "frameworks": [
+        "cte:901",
+        "attack:T1135"
+      ]
+    },
+    {
+      "id": "sfc",
+      "front": "sfc /scannow",
+      "back": "Checks Windows system files and repairs damaged ones (admin prompt).",
+      "hint": "System file checker",
+      "frameworks": [
+        "cte:901",
+        "cte:408"
+      ]
+    },
+    {
+      "id": "chkdsk",
+      "front": "chkdsk C: /f",
+      "back": "Checks the disk for file system errors and fixes them (/f). The system drive gets fixed at the next reboot.",
+      "hint": "Check disk",
+      "frameworks": [
+        "cte:901",
+        "cte:302"
+      ]
+    },
+    {
+      "id": "gpupdate",
+      "front": "gpupdate /force   gpresult /r",
+      "back": "gpupdate applies Group Policy now. gpresult /r shows which policies apply to this user and PC.",
+      "hint": "Group Policy",
+      "frameworks": [
+        "cte:901",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "shutdown",
+      "front": "shutdown /r /t 0   shutdown /s /t 0",
+      "back": "/r restarts, /s shuts down, /t 0 means now (0 seconds).",
+      "hint": "Restart from the command line",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "dir",
+      "front": "dir /a   dir /s",
+      "back": "Lists files. /a includes hidden and system files. /s includes every subfolder.",
+      "hint": "Windows ls",
+      "frameworks": [
+        "cte:901",
+        "cte:406"
+      ]
+    },
+    {
+      "id": "cmd-vs-ps",
+      "front": "Command Prompt vs PowerShell",
+      "back": "Both run these classic commands. PowerShell adds cmdlets (Get-Process, Test-NetConnection) that pass objects, not just text, and is the modern admin tool.",
+      "hint": "Old and new shells",
+      "frameworks": [
+        "cte:901",
+        "cte:402"
+      ]
+    },
+    {
+      "id": "tnc",
+      "front": "Test-NetConnection 10.0.0.5 -Port 443",
+      "back": "PowerShell: checks if a TCP port is open on a host (TcpTestSucceeded: True).",
+      "hint": "Is that port open?",
+      "frameworks": [
+        "cte:901",
+        "cte:904"
+      ]
+    },
+    {
+      "id": "runas",
+      "front": "How do you open an admin Command Prompt?",
+      "back": "Search for cmd, right-click it and choose Run as administrator. Many fixes (arp -d, sfc, netstat -b) need it.",
+      "hint": "Elevated prompt",
+      "frameworks": [
+        "cte:901",
+        "cte:409"
+      ]
+    }
+  ]
+}
