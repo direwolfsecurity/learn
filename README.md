@@ -46,6 +46,7 @@ has a newer version and updates it only when the teacher says so.
 | `packs/<id>/` | One pack. See [packs/README.md](packs/README.md) to write one. |
 | `schema/` | JSON Schemas: `pack`, `flashcards`, `catalog`. |
 | `tools/` | The checkers and their tests. CI runs `validate.py` on every pull request; run `check_attack.py` yourself. |
+| `frameworks/` | Task lists (CSV) for your own frameworks, like `cte:`. |
 | `AUTHORING.md` | How cards are written: voice, reading level, card shape, safety, framework IDs. |
 | `AGENTS.md` | Step-by-step for an AI tool writing a pack. |
 
@@ -71,9 +72,9 @@ certification objectives. A card can list MITRE IDs and your own side by side.
 
 | Prefix | Framework | Examples |
 |---|---|---|
-| `cte:` | The CTE competency task list for Computer Systems Networking and Telecommunications (CIP 11.0901), by task number | `cte:502` (common TCP and UDP ports), `cte:1006` (common security threats) |
+| `cte:` | The Pennsylvania CTE competency task list for Computer Systems Networking and Telecommunications (CIP 11.0901), by task number. The list: [frameworks/](frameworks/) | `cte:502` (common TCP and UDP ports), `cte:1006` (common security threats) |
 
-To report on `cte:` IDs, load the task list into ForgeRange with the key `cte`.
+To report on `cte:` IDs, load [frameworks/cte-110901-tasks.csv](frameworks/cte-110901-tasks.csv) into ForgeRange with the key `cte`.
 If your program uses a different list, give it its own key.
 
 The checker tests the format. ForgeRange checks each ID against the catalogs it has loaded

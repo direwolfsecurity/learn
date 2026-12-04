@@ -107,8 +107,9 @@ See the README for the prefixes.
 - Mitigations (`attack:M...`) go on defense cards. Tactics (`attack:TA...`) go on cards about the tactic itself.
 - **ATT&CK IDs must be current.** Run `python tools/check_attack.py`. It flags IDs MITRE doesn't have
   and IDs MITRE retired, with the replacement.
-- **`cte:` IDs** are task numbers from a CTE competency task list (see README). The task list itself is not
-  in this repo. Map to `cte:` only if you have the list; otherwise leave them out and a teacher adds them.
+- **`cte:` IDs** are task numbers from the CTE task list in
+  [frameworks/cte-110901-tasks.csv](frameworks/cte-110901-tasks.csv). Map a card to the task it really helps with
+  (`cte:502` for ports, `cte:801` for OSI). Use task numbers only, never section numbers like `cte:500`.
 
 ## Before you open a pull request
 

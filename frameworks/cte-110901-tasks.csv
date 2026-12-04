@@ -1,0 +1,103 @@
+id,name,kind,parent
+100,Personal and Environmental Safety,section,
+101,List common causes of accidents and injuries in a computer facility.,task,100
+102,Wear personal protective equipment.,task,100
+103,List and identify safety hazard symbols.,task,100
+104,Review Safety Data Sheets (SDS) and explain their requirements in handling hazardous materials.,task,100
+105,Describe types of fire extinguishers and explain which types to use for extinguishing various fires.,task,100
+106,Use safe procedures when lifting and carrying heavy objects.,task,100
+107,Describe the importance of safety as it relates to environmental issues.,task,100
+108,Identify potential hazards with power supplies.,task,100
+109,"Identify disposal procedures for batteries, display devices, and all other electronic equipment.",task,100
+110,Identify disposal procedures for chemical solvents and pressurized cans.,task,100
+111,Prevent electrostatic discharge conditions.,task,100
+113,Configure a computer's power management settings.,task,100
+114,Maintain safe work area to avoid common accidents and injuries.,task,100
+115,Demonstrate safe procedures when using ladders,task,100
+200,Computer Hardware,section,
+201,"Categorize storage devices, backup media, and RAID.",task,200
+202,Categorize the different types of computer cases.,task,200
+203,"Explain motherboard components, types, and features.",task,200
+204,Categorize power supply types and characteristics.,task,200
+205,Explain the purpose and characteristics of CPUs and their features.,task,200
+206,Explain cooling methods and devices.,task,200
+207,"Compare and contrast memory types, characteristics, and their purpose.",task,200
+208,Distinguish among different display devices and their characteristics.,task,200
+209,Summarize the function and types of adapter cards.,task,200
+210,Install and configure peripherals and input devices.,task,200
+211,"Configure and optimize portable devices, such as laptops, tablets, and smart devices.",task,200
+212,Install and configure printers.,task,200
+213,Install configure and maintain personal computer components.,task,200
+214,Replace desktop and laptop computer components.,task,200
+300,"Troubleshooting, Repair and Maintenance",section,
+301,Apply industry standard troubleshooting methods.,task,300
+302,Troubleshoot common hardware and operating system symptoms and their causes.,task,300
+304,Identify common laptop issues and determine the appropriate basic troubleshooting method.,task,300
+305,Integrate common preventative maintenance techniques.,task,300
+307,Diagnose and repair common printer issues.,task,300
+400,Operating Systems and Software,section,
+401,Identify different operating systems by their features.,task,400
+402,Use various user interfaces.,task,400
+403,Install and configure a workstation operating system.,task,400
+404,"Explain boot sequences, methods, and startup utilities for various operating systems.",task,400
+406,Differentiate between various operating system directory structures.,task,400
+407,Use system utilities/tools and evaluate the results.,task,400
+408,Troubleshoot common OS and software issues.,task,400
+409,"Manage local users, groups, and security policies.",task,400
+410,Install and configure a network operating system.,task,400
+500,Network Technologies,section,
+501,"Explain the function of the TCP/IP protocol suite, such as FTP, DHCP, DNS.",task,500
+502,"Identify commonly used TCP and UDP default ports, including TCP ports: FTP – 20, 21, SSH – 22, TELNET – 23, HTTP – 80.",task,500
+503,"Identify address formats, including IPv6, IPv4, MAC.",task,500
+504,"Evaluate the proper use of addressing technologies and addressing schemes, including: subnetting: classful vs. classless, NAT, PAT, SNAT, public vs. private, DHCP, addressing schemes (unicast, multicast, broadcast).",task,500
+505,"Identify common IPv4 and IPv6 routing protocols, including link state, distance vector, and hybrid protocols.",task,500
+506,"Explain the purpose and properties of routing, including IGP vs. EGP, static vs. dynamic, next hop, interpret routing tables and how they pertain to path selection, convergence (steady state).",task,500
+507,"Identify the characteristics of wireless communication, including 802.11 and 802.15 standards: speeds, distance, channels, frequency, authentication, and encryption.",task,500
+508,"Identify the basic elements of unified communication technology, such as VoIP, video, real time services, POS, and UC devices",task,500
+509,Categorize technologies that support cloud computing.,task,500
+510,Implement virtualization technologies.,task,500
+600,Network Media and Topologies,section,
+601,"Categorize standard cable types and their properties, e.g., UTP, STP, coaxial, fiber; plenum vs. non-plenum properties: transmission speeds, distance, duplex, noise immunity, frequency.",task,600
+602,"Identify common connector types, including UTP, STP, coaxial, and fiber.",task,600
+603,Identify common physical network topologies.,task,600
+604,"Fabricate cables according to TIA/EIA 568A and 568B standards, including patch, crossover, and rollover cables.",task,600
+605,Categorize common WAN technology types and properties.,task,600
+606,"Categorize common LAN technology types and ethernet properties, e.g., CSMA/CD, broadcast, collision, bonding, speed, distance.",task,600
+607,"Explain common logical network topologies and their characteristics, including peer to peer and client/server.",task,600
+608,"Install components of wiring distribution, including vertical and horizontal cross connects, verify installation and termination and environmental requirements.",task,600
+700,Network Devices,section,
+701,"Install, configure, and differentiate between common network connectivity devices.",task,700
+702,"Identify the functions of specialized network devices, such as multilayer switch, content switch, IDS/IPS, load balancer, multifunction network devices, DNS server, bandwidth shaper, proxy server, CSU/DSU.",task,700
+703,"Explain the advanced features of a switch, such as PoE, spanning tree, VLAN, trunking, port mirroring, port authentication.",task,700
+704,"Install a basic wireless network, including client configuration, access point placement and installation.",task,700
+705,"Configure appropriate encryption, configure channels and frequencies, set ESSID and beacon, and verify installation.",task,700
+800,Network Management,section,
+801,"Explain, compare, and contrast the layers of the TCP/IP and OSI models.",task,800
+802,"Prepare physical and logical network diagrams, baselines, policies, procedures, and configurations and regulations.",task,800
+803,"Evaluate the network based on configuration management documentation, such as wiring schematics; physical and logical network diagrams; baselines; policies, procedures, and configurations to network devices and infrastructure; wiring schematics; physical and logical network diagrams; and configurations and job logs.",task,800
+804,"Conduct network monitoring to identify performance and connectivity issues, such as packet sniffers, connectivity software, load testing, throughput testers, system logs, history logs, and event logs.",task,800
+806,Implement remote management technologies.,task,800
+900,Network Tools and Troubleshooting,section,
+901,"Utilize command line/graphical tools and interpret the output to verify functionality including, Traceroute, Ipconfig, Ifconfig, and Ping.",task,900
+902,"Use network scanners, such as packet sniffers, intrusion detection software, Intrusion prevention software, and port scanners.",task,900
+903,Utilize the appropriate hardware tools for cable fabrication and troubleshooting.,task,900
+904,Implement network troubleshooting methodologies.,task,900
+906,Troubleshoot common wired and wireless connectivity issues and select an appropriate solution to include physical and logical issues.,task,900
+907,"Troubleshoot and resolve common WAN issues, such as loss of connectivity, DNS, router configurations, and default gateways.",task,900
+1000,Security Fundamentals,section,
+1001,"Configure hardware and software security devices, such as network-based firewall, host-based firewall, DMZ, IDS, IPS, VPN concentrator.",task,1000
+1002,"Implement features of a network firewall, such as application layer vs. network layer, stateful vs. stateless, scanning services, content filtering, signature identification, zones.",task,1000
+1003,"Configure network access security, such as ACL: MAC filtering, IP filtering tunneling and encryption: SSL VPN, VPN, L2TP, PPTP and related others.",task,1000
+1004,"Differentiate the principals of user authentication, such as PKI, Kerberos, AAA: RADIUS, TACACS+, network access control: 802.1x, CHAP, MS-CHAP, EAP.",task,1000
+1005,"Evaluate issues that affect device security, such as physical security and network access.",task,1000
+1006,Identify and mitigate common security threats.,task,1000
+1007,"Implement security features, including such as BIOS security, password management, locking workstations, two-factor authentication, and biometrics.",task,1000
+1008,"Demonstrate basic forensic concepts, such as incident response, chain of custody, evidence preservation, and documentation.",task,1000
+1009,"Explain disaster recovery best practices such as cold site, warm site, hot site, cloud site, UPS, system imaging, and redundancy",task,1000
+1100,Communication and Professionalism,section,
+1101,"Use effective soft skills such as proper etiquette, active listening, and cultural sensitivity.",task,1100
+1102,Solve customer problems.,task,1100
+1103,Implement and adhere to acceptable use policies.,task,1100
+1104,Maintain confidentiality.,task,1100
+1105,Maintain asset inventory.,task,1100
+1106,Evaluate the impact of new and emerging technologies.,task,1100

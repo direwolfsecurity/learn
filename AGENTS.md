@@ -16,7 +16,8 @@ computer networking and security class. This file is your checklist. Read these 
    `version` starts at `1.0.0`. `authors`: whoever the teacher says.
 3. **Write the cards** following AUTHORING.md. Write every card from scratch.
    Check facts that change over time (ATT&CK, OS and tool versions) against the real source.
-4. **Add framework IDs** that the cards really teach. Use `cte:` IDs only if the teacher gave you the task list.
+4. **Add framework IDs** that the cards really teach: ATT&CK where it fits, and the task numbers from
+   `frameworks/cte-110901-tasks.csv` (`cte:502`).
 5. **Run the checks** and fix everything they report:
    ```
    pip install -r tools/requirements.txt
