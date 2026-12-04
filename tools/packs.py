@@ -13,12 +13,15 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
+from pcap import exercise_errors
+
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = ROOT / "schema"
 
 # What each pack type keeps its items in, and the schema for that file.
 TYPE_FILES = {
     "flashcards": ("cards.json", "flashcards.schema.json", "cards"),
+    "pcap": ("exercise.json", "pcap-exercise.schema.json", "questions"),
 }
 
 MAX_IMAGE_BYTES = 1_000_000
@@ -60,13 +63,14 @@ def schema_errors(data: object, schema_name: str, where: str) -> list[str]:
     return errors
 
 
-def text_errors(cards: list[dict], where: str) -> list[str]:
+def text_errors(items: list[dict], where: str, fields=("front", "back", "hint", "image_alt"),
+                what: str = "card") -> list[str]:
     errors = []
-    for card in cards:
-        for field in ("front", "back", "hint", "image_alt"):
-            value = card.get(field)
+    for item in items:
+        for field in fields:
+            value = item.get(field)
             if isinstance(value, str) and HTML_TAG.search(value):
-                errors.append(f"{where}: card {card.get('id')}: {field} has an HTML tag. Use plain text.")
+                errors.append(f"{where}: {what} {item.get('id')}: {field} has an HTML tag. Use plain text.")
     return errors
 
 
@@ -101,6 +105,13 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
         return None, errors + item_errors
     items = items_doc[items_key]
 
+    if pack["type"] == "pcap":
+        errors += exercise_errors(items_doc, f"{where}/{items_name}")
+        errors += text_errors(items, f"{where}/{items_name}", ("ask", "hint", "explain"), "question")
+        if items_doc.get("intro") and HTML_TAG.search(items_doc["intro"]):
+            errors.append(f"{where}/{items_name}: intro has an HTML tag. Use plain text.")
+        return _summary(pack, pack_dir, items), errors
+
     seen: set[str] = set()
     for item in items:
         if item["id"] in seen:
@@ -116,8 +127,11 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
             elif not image_path.read_bytes().startswith(MAGIC[image.rsplit(".", 1)[-1]]):
                 errors.append(f"{where}/{items_name}: card {item['id']}: {image} is not a real picture of that type")
     errors += text_errors(items, f"{where}/{items_name}")
+    return _summary(pack, pack_dir, items), errors
 
-    summary = {
+
+def _summary(pack: dict, pack_dir: Path, items: list) -> dict:
+    return {
         "id": pack["id"],
         "type": pack["type"],
         "title": pack["title"],
@@ -130,7 +144,6 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
         "path": f"packs/{pack_dir.name}",
         "items": len(items),
     }
-    return summary, errors
 
 
 def pack_dirs(packs_dir: Path) -> list[Path]:

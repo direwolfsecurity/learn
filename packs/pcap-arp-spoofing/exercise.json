@@ -1,0 +1,66 @@
+{
+  "scenario": "arp",
+  "options": {
+    "noise_pairs": { "min": 1, "max": 4 },
+    "spoof": true
+  },
+  "intro": "Download your capture and open it in Wireshark. Someone on this network is lying with ARP: they keep telling one host that the gateway is at their own MAC address. Then that host's traffic to the internet goes to the attacker first (a man in the middle). Only capture traffic on networks you have permission to watch.",
+  "questions": [
+    {
+      "id": "claimed-twice",
+      "ask": "Two different MAC addresses say they have the same IP address. Which IP address?",
+      "answer": "gateway_ip",
+      "hint": "Wireshark warns about this. Try the filter arp.duplicate-address-detected.",
+      "explain": "Replies from {gateway_mac} and from {attacker_mac} both say {gateway_ip} is at their own MAC. One IP address should have one MAC address. Two MACs for the gateway's IP is the sign of ARP spoofing.",
+      "points": 2,
+      "frameworks": ["attack:T1557.002"]
+    },
+    {
+      "id": "real-mac",
+      "ask": "Which MAC address really belongs to {gateway_ip}? It answered a real request.",
+      "answer": "gateway_mac",
+      "hint": "Find the request \"Who has {gateway_ip}?\" and look at the reply right after it.",
+      "explain": "{asker_ip} asked who has {gateway_ip}, and the reply came from {gateway_mac}. That reply answered a question, so it is the real one."
+    },
+    {
+      "id": "attacker-mac",
+      "ask": "Which MAC address keeps sending replies about {gateway_ip} that nobody asked for?",
+      "answer": "attacker_mac",
+      "hint": "Filter arp.opcode == 2 and look for replies about {gateway_ip} with no request before them.",
+      "explain": "{attacker_mac} sent {spoof_count} replies saying {gateway_ip} is at {attacker_mac}, and no request came before them. Sending a reply nobody asked for, again and again, keeps the victim's ARP cache poisoned.",
+      "points": 2,
+      "frameworks": ["attack:T1557.002"]
+    },
+    {
+      "id": "spoof-count",
+      "ask": "How many fake replies did the attacker send?",
+      "answer": "spoof_count",
+      "hint": "Filter on replies about the gateway's IP address that come from the attacker's MAC address.",
+      "explain": "The attacker sent {spoof_count} fake replies, about 2 seconds apart. Real attack tools keep sending them, because a host forgets ARP answers after a while."
+    },
+    {
+      "id": "first-fake",
+      "ask": "In which frame is the first fake reply?",
+      "answer": "spoof_frame",
+      "hint": "The real reply from the gateway comes first. The fake ones come later.",
+      "explain": "Frame {spoof_frame} is the first reply from {attacker_mac} that claims {gateway_ip}. Everything the victim sends to the gateway after this can go to the attacker."
+    },
+    {
+      "id": "victim",
+      "ask": "Who is the victim? Give the IP address that gets the fake replies.",
+      "answer": "victim_ip",
+      "hint": "Look at where the fake replies are sent: their Target IP address.",
+      "explain": "The fake replies go to {victim_mac}, which belongs to {victim_ip}. Its ARP cache now says the gateway is at {attacker_mac}, so its traffic to the internet goes to the attacker first. Defenders spot this with tools that watch for an IP address changing MAC addresses (like arpwatch or an IDS). Switches can stop it with Dynamic ARP Inspection, which drops ARP replies that don't match the DHCP records.",
+      "points": 2,
+      "frameworks": ["attack:T1557.002", "cte:1006"]
+    },
+    {
+      "id": "attacker-ip",
+      "ask": "The attacker also has its own IP address. It asked one honest ARP question before the attack. What is the attacker's IP address?",
+      "answer": "attacker_ip",
+      "hint": "Filter on arp.src.hw_mac equal to the attacker's MAC address and look for a request.",
+      "explain": "The attacker asked \"Who has {asker_ip}? Tell {attacker_ip}\". It needed the victim's MAC address before it could fool it, and that honest question gives away its real IP address: {attacker_ip}.",
+      "points": 2
+    }
+  ]
+}

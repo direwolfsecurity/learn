@@ -1,7 +1,7 @@
 # learn
 
 Learning activities for [ForgeRange](https://github.com/direwolfsecurity/forgerange):
-flash cards first, later quizzes and a packet builder. This repo holds the **content only**.
+flash cards and packet capture (PCAP) exercises, later quizzes and a packet builder. This repo holds the **content only**.
 ForgeRange holds the players that show it.
 
 In ForgeRange, students see **Learn / Practice / Compete**:
@@ -11,6 +11,8 @@ In ForgeRange, students see **Learn / Practice / Compete**:
 - **Compete**: events and teams.
 
 ## Packs
+
+### Flash cards
 
 | Pack | Level | Cards |
 |---|---|---|
@@ -26,6 +28,16 @@ In ForgeRange, students see **Learn / Practice / Compete**:
 | [Service to port](packs/service-ports/) | intro | 24 |
 | [Windows command line basics](packs/windows-command-line/) | intro | 39 |
 | [Windows folders](packs/windows-folders/) | intro | 22 |
+
+### Packet capture exercises
+
+A new capture for every student and every try, so answers can't be shared or memorized.
+How to write one: [PCAP-AUTHORING.md](PCAP-AUTHORING.md).
+
+| Pack | Level | Questions |
+|---|---|---|
+| [Read a capture: ARP](packs/pcap-arp-basics/) | intro | 10 |
+| [Read a capture: ARP spoofing](packs/pcap-arp-spoofing/) | core | 7 |
 
 ## How a teacher gets the content
 
@@ -44,10 +56,11 @@ has a newer version and updates it only when the teacher says so.
 |---|---|
 | `catalog.json` | Every pack, made by `tools/validate.py --write`. Don't edit by hand. |
 | `packs/<id>/` | One pack. See [packs/README.md](packs/README.md) to write one. |
-| `schema/` | JSON Schemas: `pack`, `flashcards`, `catalog`. |
+| `schema/` | JSON Schemas: `pack`, `flashcards`, `pcap-exercise`, `catalog`; `pcap-scenarios.json` (made by ForgeRange: the kinds of traffic and their facts). |
 | `tools/` | The checkers and their tests. CI runs `validate.py` on every pull request; run `check_attack.py` yourself. |
 | `frameworks/` | Task lists (CSV) for your own frameworks, like `cte:`. |
 | `AUTHORING.md` | How cards are written: voice, reading level, card shape, safety, framework IDs. |
+| `PCAP-AUTHORING.md` | How PCAP exercises are written: scenarios, facts, question templates, hints, explanations. |
 | `AGENTS.md` | Step-by-step for an AI tool writing a pack. |
 
 ## Framework IDs

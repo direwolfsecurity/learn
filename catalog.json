@@ -163,6 +163,51 @@
       "items": 33
     },
     {
+      "id": "pcap-arp-basics",
+      "type": "pcap",
+      "title": "Read a capture: ARP",
+      "summary": "Open a packet capture in Wireshark and find ARP requests and replies: who asked, who answered, which MAC addresses, and which question never got an answer. A new capture every try.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:503",
+        "cte:801",
+        "cte:902"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "arp"
+      ],
+      "path": "packs/pcap-arp-basics",
+      "items": 10
+    },
+    {
+      "id": "pcap-arp-spoofing",
+      "type": "pcap",
+      "title": "Read a capture: ARP spoofing",
+      "summary": "Find an ARP spoofing attack in a packet capture: which IP address is claimed twice, the real MAC, the attacker's MAC and IP, and the victim. Do Read a capture: ARP first. A new capture every try.",
+      "version": "1.0.0",
+      "level": "core",
+      "minutes": 25,
+      "frameworks": [
+        "attack:T1557.002",
+        "cte:902",
+        "cte:1006"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "arp",
+        "spoofing"
+      ],
+      "path": "packs/pcap-arp-spoofing",
+      "items": 7
+    },
+    {
       "id": "ports-and-services",
       "type": "flashcards",
       "title": "Ports and services",

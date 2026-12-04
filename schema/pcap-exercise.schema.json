@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/direwolfsecurity/learn/schema/pcap-exercise.schema.json",
+  "title": "PCAP exercise",
+  "description": "packs/<id>/exercise.json for a pack of type pcap. ForgeRange makes a new capture for every try from the scenario and options; the questions are templates whose {fact} names are filled in from that capture. The scenarios and their facts are listed in schema/pcap-scenarios.json. See PCAP-AUTHORING.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenario", "questions"],
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "description": "Which kind of traffic ForgeRange makes. One of the keys in schema/pcap-scenarios.json, like arp."
+    },
+    "options": {
+      "type": "object",
+      "description": "The scenario's options (see schema/pcap-scenarios.json). An int option is a number, or {\"min\": a, \"max\": b} for a new random number every try. A bool option is true or false. Options left out use their default.",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "boolean" },
+          { "type": "integer" },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min", "max"],
+            "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } }
+          }
+        ]
+      }
+    },
+    "intro": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Shown above the download button. Plain text. Say what to open the file with and what the capture is."
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ask", "answer", "explain"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 64,
+            "description": "Lowercase words joined by dashes. Never change it: student answers are kept under it."
+          },
+          "ask": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 400,
+            "description": "The question. May use {fact} names (filled in from the student's capture), but never the answer's own fact."
+          },
+          "answer": {
+            "type": "string",
+            "description": "The NAME of the fact that is the answer, like target_mac. ForgeRange reads the value from each student's capture."
+          },
+          "hint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "A nudge, never the answer. Using it halves the question's points."
+          },
+          "explain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800,
+            "description": "Shown when the question closes: why that is the answer. May use any {fact}, the answer too. ForgeRange also shows the frame, field, filter and bytes."
+          },
+          "points": { "type": "integer", "minimum": 1, "maximum": 5, "default": 1 },
+          "frameworks": { "$ref": "pack.schema.json#/$defs/frameworkIds" }
+        }
+      }
+    }
+  }
+}

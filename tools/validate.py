@@ -2,6 +2,8 @@
 
     python tools/validate.py            # check (CI runs this)
     python tools/validate.py --write    # also rewrite catalog.json
+    python tools/validate.py --show pcap-arp-basics
+                                        # read a PCAP exercise's questions with example values
 
 Exit code 0 = all good, 1 = something to fix (listed).
 """
@@ -14,14 +16,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from packs import ROOT, catalog_text, check_all  # noqa: E402
+from packs import ROOT, catalog_text, check_all, load_json  # noqa: E402
+from pcap import sample  # noqa: E402
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help="rewrite catalog.json from the packs")
     parser.add_argument("--root", type=Path, default=ROOT, help="repo folder (for tests)")
+    parser.add_argument("--show", metavar="PACK", help="print a PCAP exercise's questions with example values")
     args = parser.parse_args()
+
+    if args.show:
+        doc = load_json(args.root / "packs" / args.show / "exercise.json")
+        print(sample(doc))
+        return 0
 
     catalog, errors = check_all(args.root)
     for error in errors:

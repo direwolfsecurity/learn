@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "scenarios": [
+    {
+      "key": "arp",
+      "version": 1,
+      "title": "ARP on a small office network",
+      "about": "One host asks who has an IP address and the owner replies, among other ARP traffic. Optional: an address nobody answers for, a gratuitous ARP, and ARP spoofing of the gateway.",
+      "options": [
+        {
+          "name": "noise_pairs",
+          "kind": "int",
+          "default": 3,
+          "about": "Other request and reply pairs between other hosts.",
+          "min": 0,
+          "max": 12
+        },
+        {
+          "name": "unanswered",
+          "kind": "bool",
+          "default": false,
+          "about": "A host asks 2 to 4 times for an address nobody has."
+        },
+        {
+          "name": "gratuitous",
+          "kind": "bool",
+          "default": false,
+          "about": "A new host announces its own address (gratuitous ARP)."
+        },
+        {
+          "name": "spoof",
+          "kind": "bool",
+          "default": false,
+          "about": "ARP spoofing: an attacker keeps telling the asker that the gateway's IP is at the attacker's MAC."
+        }
+      ],
+      "facts": [
+        {
+          "name": "asker_ip",
+          "kind": "ip",
+          "about": "The IP address that asks for the target (sender of the main request).",
+          "example": "192.168.1.23",
+          "located": true
+        },
+        {
+          "name": "asker_mac",
+          "kind": "mac",
+          "about": "The asker's MAC address.",
+          "example": "00:50:56:3a:11:9c",
+          "located": true
+        },
+        {
+          "name": "target_ip",
+          "kind": "ip",
+          "about": "The IP address the asker wants to reach (the main request asks for it).",
+          "example": "192.168.1.40",
+          "located": true
+        },
+        {
+          "name": "target_mac",
+          "kind": "mac",
+          "about": "The MAC address in the target's reply: the answer to the main request.",
+          "example": "b8:27:eb:5d:02:e1",
+          "located": true
+        },
+        {
+          "name": "target_vendor",
+          "kind": "text",
+          "about": "The company that made the target's network card (from its MAC).",
+          "example": "Raspberry Pi",
+          "choices": [
+            "Apple",
+            "Dell",
+            "Google",
+            "Raspberry Pi",
+            "VMware"
+          ],
+          "located": true
+        },
+        {
+          "name": "request_frame",
+          "kind": "number",
+          "about": "Frame number of the main request.",
+          "example": "7",
+          "located": true
+        },
+        {
+          "name": "reply_frame",
+          "kind": "number",
+          "about": "Frame number of the target's reply.",
+          "example": "8",
+          "located": true
+        },
+        {
+          "name": "request_eth_dst",
+          "kind": "mac",
+          "about": "Ethernet destination of the main request (always broadcast).",
+          "example": "ff:ff:ff:ff:ff:ff",
+          "located": true
+        },
+        {
+          "name": "request_target_mac",
+          "kind": "mac",
+          "about": "Target MAC field inside the request (all zeros: not known yet).",
+          "example": "00:00:00:00:00:00",
+          "located": true
+        },
+        {
+          "name": "reply_eth_dst",
+          "kind": "mac",
+          "about": "Ethernet destination of the reply (the asker's MAC: replies are unicast).",
+          "example": "00:50:56:3a:11:9c",
+          "located": true
+        },
+        {
+          "name": "request_opcode",
+          "kind": "number",
+          "about": "The opcode number of an ARP request (1).",
+          "example": "1",
+          "located": true
+        },
+        {
+          "name": "reply_opcode",
+          "kind": "number",
+          "about": "The opcode number of an ARP reply (2).",
+          "example": "2",
+          "located": true
+        },
+        {
+          "name": "frame_count",
+          "kind": "number",
+          "about": "How many frames are in the capture.",
+          "example": "14",
+          "located": false
+        },
+        {
+          "name": "request_count",
+          "kind": "number",
+          "about": "How many ARP requests (opcode 1) are in the capture.",
+          "example": "8",
+          "located": false
+        },
+        {
+          "name": "reply_count",
+          "kind": "number",
+          "about": "How many ARP replies (opcode 2) are in the capture.",
+          "example": "6",
+          "located": false
+        },
+        {
+          "name": "broadcast_count",
+          "kind": "number",
+          "about": "How many frames went to the broadcast MAC address.",
+          "example": "8",
+          "located": false
+        },
+        {
+          "name": "network",
+          "kind": "text",
+          "about": "The /24 network the hosts are on.",
+          "example": "192.168.1.0/24",
+          "located": false
+        },
+        {
+          "name": "unanswered_ip",
+          "kind": "ip",
+          "about": "The address that was asked for but never answered.",
+          "example": "192.168.1.77",
+          "needs": "unanswered",
+          "located": true
+        },
+        {
+          "name": "unanswered_asker_ip",
+          "kind": "ip",
+          "about": "Who kept asking for the unanswered address.",
+          "example": "192.168.1.12",
+          "needs": "unanswered",
+          "located": true
+        },
+        {
+          "name": "unanswered_tries",
+          "kind": "number",
+          "about": "How many times the unanswered address was asked for.",
+          "example": "3",
+          "needs": "unanswered",
+          "located": false
+        },
+        {
+          "name": "gratuitous_ip",
+          "kind": "ip",
+          "about": "The address a host announced for itself (gratuitous ARP).",
+          "example": "192.168.1.88",
+          "needs": "gratuitous",
+          "located": true
+        },
+        {
+          "name": "gratuitous_mac",
+          "kind": "mac",
+          "about": "The MAC address of the host that announced itself.",
+          "example": "00:14:22:7e:01:aa",
+          "needs": "gratuitous",
+          "located": true
+        },
+        {
+          "name": "gratuitous_frame",
+          "kind": "number",
+          "about": "Frame number of the gratuitous ARP.",
+          "example": "5",
+          "needs": "gratuitous",
+          "located": true
+        },
+        {
+          "name": "gateway_ip",
+          "kind": "ip",
+          "about": "The gateway's IP address (the one the attacker pretends to be).",
+          "example": "192.168.1.1",
+          "needs": "spoof",
+          "located": true
+        },
+        {
+          "name": "gateway_mac",
+          "kind": "mac",
+          "about": "The gateway's real MAC address (its own reply to the asker).",
+          "example": "00:00:0c:4b:20:19",
+          "needs": "spoof",
+          "located": true
+        },
+        {
+          "name": "attacker_mac",
+          "kind": "mac",
+          "about": "The attacker's MAC address (in the replies nobody asked for).",
+          "example": "00:03:93:61:7d:05",
+          "needs": "spoof",
+          "located": true
+        },
+        {
+          "name": "attacker_ip",
+          "kind": "ip",
+          "about": "The attacker's own IP address (from its own honest request).",
+          "example": "192.168.1.66",
+          "needs": "spoof",
+          "located": true
+        },
+        {
+          "name": "spoof_frame",
+          "kind": "number",
+          "about": "Frame number of the first spoofed reply.",
+          "example": "11",
+          "needs": "spoof",
+          "located": true
+        },
+        {
+          "name": "victim_ip",
+          "kind": "ip",
+          "about": "Who gets the spoofed replies (the asker's IP, shown in a spoofed reply).",
+          "example": "192.168.1.23",
+          "needs": "spoof",
+          "located": true
+        },
+        {
+          "name": "victim_mac",
+          "kind": "mac",
+          "about": "Where the spoofed replies are sent (the asker's MAC).",
+          "example": "00:50:56:3a:11:9c",
+          "needs": "spoof",
+          "located": true
+        },
+        {
+          "name": "spoof_count",
+          "kind": "number",
+          "about": "How many spoofed replies the attacker sent.",
+          "example": "4",
+          "needs": "spoof",
+          "located": false
+        }
+      ]
+    }
+  ]
+}

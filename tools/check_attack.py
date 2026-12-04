@@ -75,12 +75,12 @@ def used_ids(root: Path) -> dict[str, list[str]]:
     for pack_dir in sorted((root / "packs").iterdir()):
         if not pack_dir.is_dir():
             continue
-        for name in ("pack.json", "cards.json"):
+        for name in ("pack.json", "cards.json", "exercise.json"):
             path = pack_dir / name
             if not path.is_file():
                 continue
             data = json.loads(path.read_text(encoding="utf-8"))
-            entries = data.get("cards", [data])
+            entries = data.get("cards") or data.get("questions") or [data]
             for entry in entries:
                 where = pack_dir.name if name == "pack.json" else f"{pack_dir.name}/{entry.get('id')}"
                 for ref in entry.get("frameworks", []):
