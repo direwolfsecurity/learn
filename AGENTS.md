@@ -1,12 +1,13 @@
 # Instructions for AI tools
 
-You are helping write learning content for this repo: flash card packs and packet capture (PCAP)
-exercises for a high school computer networking and security class. This file is your checklist.
+You are helping write learning content for this repo: flash card packs, packet capture (PCAP)
+exercises and packet builder puzzles for a high school computer networking and security class. This file is your checklist.
 Read these first, in order:
 
 1. [AUTHORING.md](AUTHORING.md): how cards are written (voice, reading level, card shape, safety, framework IDs).
 2. [packs/README.md](packs/README.md): the file format and the rules that protect student progress.
-   For a PCAP exercise, also [PCAP-AUTHORING.md](PCAP-AUTHORING.md).
+   For a PCAP exercise, also [PCAP-AUTHORING.md](PCAP-AUTHORING.md). For a packet builder pack,
+   also [PACKET-BUILDER-AUTHORING.md](PACKET-BUILDER-AUTHORING.md).
 3. [README.md](README.md): framework ID prefixes and the list of packs that exist.
 4. Two finished packs, as examples of the style: `packs/flashcards/ports-and-services/` and `packs/flashcards/defend-and-detect/`.
 
@@ -74,9 +75,29 @@ example in `packs/pcap/` that is close to what the teacher wants, then:
    in every seed. Fix anything that could mean two things.
 6. **Add the pack** to the "Packet capture exercises" table in README.md.
 
+## Making a packet builder pack
+
+A packet builder pack is a pack of type `packets`. Each puzzle shows a packet and the student builds the reply.
+ForgeRange rolls new hosts and values for every try; you write the packets as templates. Read
+[PACKET-BUILDER-AUTHORING.md](PACKET-BUILDER-AUTHORING.md) and the example in `packs/packets/` closest to what
+the teacher wants, then:
+
+1. **Pick what the student practices**: one idea per puzzle (swap the addresses, seq + 1, which ICMP type,
+   which layers). Layers, fields and choices are in `schema/packet-builder.json`; you can't add new ones.
+2. **Make the folder** `packs/packets/<id>/` with `pack.json` (`"type": "packets"`) and `builder.json`.
+3. **Write hosts and values**, never fixed addresses: hosts get new IPs and MACs every try, values
+   (`number`, `pick`) new numbers. Use `from`/`to` on packets so MACs, IPs and TTL fill themselves in.
+4. **Write the puzzles**: `given` (the packet(s) the student sees), `reply` (the right answer, as templates
+   like `{cseq+1}`), `show` for fields you fill in for them, `any` where any value is right, `why` per field,
+   `decoys` for the value tray (the classic mistakes: `{cseq}` next to `{cseq+1}`, 128 next to 64).
+5. **Run the checks** (below), then `python tools/validate.py --show <id> --seed N` for a few seeds and read
+   every puzzle as a student would. Every answer must be something the student can work out from the
+   given packet, the ask, or the tray.
+6. **Add the pack** to the "Packet builder" table in README.md.
+
 ## Changing an existing pack
 
-- **Never change an `id`**, of a pack, a card or a question. Student progress is stored under it.
+- **Never change an `id`**, of a pack, a card, a question or a puzzle. Student progress is stored under it.
 - Fix wording freely. Add new cards with new ids.
 - Bump `version`: fix = `1.0.1`, new cards = `1.1.0`, rework = `2.0.0`.
 - Set `released` to today and add an entry **at the top** of `changes` for the new version, with one or two

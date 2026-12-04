@@ -1,0 +1,288 @@
+{
+  "intro": "Each puzzle shows a packet. Build the packet that answers it. Drag values from the packet or the value tray into the boxes, or type them. Every try has new addresses and numbers.",
+  "hosts": {
+    "pc": {
+      "os": "windows",
+      "name": [
+        "laptop-3",
+        "laptop-7",
+        "lab-pc-12",
+        "lab-pc-20",
+        "desk-04"
+      ]
+    },
+    "web": {
+      "os": "linux",
+      "name": [
+        "intranet",
+        "web01",
+        "wiki"
+      ]
+    },
+    "visitor": {
+      "internet": true,
+      "os": "macos",
+      "name": "a visitor's phone"
+    }
+  },
+  "values": {
+    "eph": {
+      "number": [
+        49152,
+        65535
+      ]
+    },
+    "cseq": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "sseq": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "port": {
+      "pick": [
+        80,
+        443
+      ]
+    },
+    "veph": {
+      "number": [
+        49152,
+        65535
+      ]
+    },
+    "vseq": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "wseq": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    }
+  },
+  "puzzles": [
+    {
+      "id": "syn-ack",
+      "title": "Answer the SYN",
+      "points": 2,
+      "ask": "{pc.name} wants to open a connection to {web.name} on port {port}. Here is its SYN. You are {web.name} (Linux). Build the SYN-ACK.",
+      "hint": "A reply goes back the way the request came: swap the MACs, the IPs and the ports. The ACK number is the next number the server expects: the SYN's sequence number plus 1.",
+      "explain": "The SYN-ACK swaps every address and port. Its sequence number is the server's own starting number (any number). Its acknowledgment number is {cseq} + 1 = {cseq+1}, which says \"I got your SYN, send byte {cseq+1} next.\" Linux starts its TTL at 64.",
+      "frameworks": [
+        "cte:501",
+        "cte:801"
+      ],
+      "given": [
+        {
+          "label": "SYN from the laptop",
+          "from": "pc",
+          "to": "web",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{eph}",
+            "tcp.dport": "{port}",
+            "tcp.seq": "{cseq}",
+            "tcp.ack": "0",
+            "tcp.flags": "SYN"
+          }
+        }
+      ],
+      "reply": {
+        "from": "web",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "tcp"
+        ],
+        "fields": {
+          "tcp.sport": "{port}",
+          "tcp.dport": "{eph}",
+          "tcp.seq": "{sseq}",
+          "tcp.ack": "{cseq+1}",
+          "tcp.flags": "SYN, ACK"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto"
+        ],
+        "any": [
+          "tcp.seq"
+        ],
+        "why": {
+          "eth.src": "The server's own MAC: it sends the frame.",
+          "eth.dst": "The laptop's MAC, from the SYN's source.",
+          "ip.ttl": "{web.name} runs Linux, which starts at 64. The laptop (Windows) started at 128.",
+          "tcp.seq": "The server picks its own random starting number. Any number is right.",
+          "tcp.ack": "The SYN's sequence number + 1.",
+          "tcp.flags": "SYN (my starting number) and ACK (I got yours)."
+        }
+      },
+      "decoys": [
+        "{cseq}",
+        "{cseq+2}",
+        "128",
+        "0"
+      ]
+    },
+    {
+      "id": "last-ack",
+      "title": "Finish the handshake",
+      "points": 2,
+      "ask": "{web.name} answered with a SYN-ACK. You are {pc.name} (Windows). Build the last packet of the handshake.",
+      "hint": "Only the ACK flag now. Sequence number: yours + 1. Acknowledgment number: the server's sequence number + 1.",
+      "explain": "The last ACK uses sequence number {cseq+1} (the SYN used up one number) and acknowledges {wseq} + 1 = {wseq+1}. Now the connection is open.",
+      "frameworks": [
+        "cte:501",
+        "cte:801"
+      ],
+      "given": [
+        {
+          "label": "1. SYN (laptop to server)",
+          "from": "pc",
+          "to": "web",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{eph}",
+            "tcp.dport": "{port}",
+            "tcp.seq": "{cseq}",
+            "tcp.ack": "0",
+            "tcp.flags": "SYN"
+          }
+        },
+        {
+          "label": "2. SYN-ACK (server to laptop)",
+          "from": "web",
+          "to": "pc",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{port}",
+            "tcp.dport": "{eph}",
+            "tcp.seq": "{wseq}",
+            "tcp.ack": "{cseq+1}",
+            "tcp.flags": "SYN, ACK"
+          }
+        }
+      ],
+      "reply": {
+        "from": "pc",
+        "to": "web",
+        "layers": [
+          "eth",
+          "ip",
+          "tcp"
+        ],
+        "fields": {
+          "tcp.sport": "{eph}",
+          "tcp.dport": "{port}",
+          "tcp.seq": "{cseq+1}",
+          "tcp.ack": "{wseq+1}",
+          "tcp.flags": "ACK"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto"
+        ],
+        "why": {
+          "ip.ttl": "The laptop runs Windows, which starts at 128.",
+          "tcp.seq": "The SYN used sequence number {cseq}, so the next one is {cseq+1}.",
+          "tcp.ack": "The SYN-ACK's sequence number + 1.",
+          "tcp.flags": "Only ACK. SYN is only for the first two packets."
+        }
+      },
+      "decoys": [
+        "{wseq}",
+        "{cseq}",
+        "{wseq+2}",
+        "64"
+      ]
+    },
+    {
+      "id": "visitor",
+      "title": "A visitor from the internet",
+      "points": 3,
+      "ask": "A phone on the internet ({visitor.ip}) opens a connection to {web.name} on port 443. The SYN came in through the router. You are {web.name}. Build the SYN-ACK.",
+      "hint": "The IP addresses go end to end, but the MAC addresses only go one hop. Who handed the SYN to the server? Send the reply back to that MAC.",
+      "explain": "On the local network the SYN came from the gateway's MAC, so the reply goes to the gateway's MAC ({gateway.mac}), not to the phone. The IP destination is still the phone, {visitor.ip}. IP addresses are end to end; MAC addresses change at every router.",
+      "frameworks": [
+        "cte:503",
+        "cte:506",
+        "cte:801"
+      ],
+      "given": [
+        {
+          "label": "SYN from the internet, as it arrives on the local network",
+          "from": "visitor",
+          "to": "web",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{veph}",
+            "tcp.dport": "443",
+            "tcp.seq": "{vseq}",
+            "tcp.ack": "0",
+            "tcp.flags": "SYN"
+          }
+        }
+      ],
+      "reply": {
+        "from": "web",
+        "to": "visitor",
+        "layers": [
+          "eth",
+          "ip",
+          "tcp"
+        ],
+        "fields": {
+          "tcp.sport": "443",
+          "tcp.dport": "{veph}",
+          "tcp.seq": "{sseq}",
+          "tcp.ack": "{vseq+1}",
+          "tcp.flags": "SYN, ACK"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto"
+        ],
+        "any": [
+          "tcp.seq"
+        ],
+        "why": {
+          "eth.dst": "The gateway's MAC. The server sends the frame to the router, which forwards it toward the internet.",
+          "ip.dst": "The phone's IP. IP addresses don't change hop by hop.",
+          "tcp.ack": "The SYN's sequence number + 1."
+        }
+      },
+      "decoys": [
+        "{web.mac}",
+        "{vseq}",
+        "{gateway.ip}",
+        "{web.ip}"
+      ]
+    }
+  ]
+}

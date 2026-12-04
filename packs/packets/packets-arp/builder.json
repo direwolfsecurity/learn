@@ -1,0 +1,173 @@
+{
+  "intro": "ARP finds the MAC address for an IP address on the local network. A request goes to everyone; the reply goes only to the asker.",
+  "hosts": {
+    "pc": {
+      "os": "windows",
+      "name": [
+        "laptop-3",
+        "laptop-7",
+        "lab-pc-12",
+        "lab-pc-20",
+        "desk-04"
+      ]
+    },
+    "printer": {
+      "vendor": "HP",
+      "os": "linux",
+      "name": [
+        "printer-2f",
+        "lab-printer"
+      ]
+    },
+    "pi": {
+      "vendor": "Raspberry Pi",
+      "name": [
+        "pi-train",
+        "pi-kiosk"
+      ]
+    }
+  },
+  "puzzles": [
+    {
+      "id": "arp-reply",
+      "title": "Who has this IP?",
+      "points": 2,
+      "ask": "{pc.name} asks who has {printer.ip}. That is you: {printer.name}. Build the ARP reply.",
+      "hint": "The reply goes only to the asker (not broadcast). Opcode 2. You are the sender now; the asker is the target.",
+      "explain": "The ARP reply (opcode 2) is sent straight to {pc.name}'s MAC. Sender = the printer ({printer.mac}, {printer.ip}), target = the laptop. The request went to ff:ff:ff:ff:ff:ff because the laptop didn't know whom to ask.",
+      "given": [
+        {
+          "label": "ARP request (broadcast)",
+          "from": "pc",
+          "to": "printer",
+          "layers": [
+            "eth",
+            "arp"
+          ],
+          "fields": {
+            "eth.dst": "ff:ff:ff:ff:ff:ff",
+            "arp.op": "request",
+            "arp.target_mac": "00:00:00:00:00:00"
+          }
+        }
+      ],
+      "reply": {
+        "from": "printer",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "arp"
+        ],
+        "fields": {
+          "arp.op": "reply",
+          "arp.target_mac": "{pc.mac}"
+        },
+        "show": [
+          "eth.type"
+        ],
+        "why": {
+          "eth.dst": "Straight to the asker. Only the request is broadcast.",
+          "arp.op": "2 = reply. 1 was the request.",
+          "arp.sender_mac": "The answer to the question: the printer's MAC.",
+          "arp.target_mac": "Now known: the laptop's MAC, from the request."
+        }
+      },
+      "decoys": [
+        "ff:ff:ff:ff:ff:ff",
+        "00:00:00:00:00:00",
+        "{gateway.mac}",
+        "{gateway.ip}"
+      ]
+    },
+    {
+      "id": "gateway-reply",
+      "title": "The router answers",
+      "ask": "{pi.name} wants to reach the internet, so it asks for the MAC of its default gateway, {gateway.ip}. You are the gateway. Build the reply.",
+      "hint": "Same as any ARP reply. The gateway is the sender.",
+      "explain": "Computers ARP for their default gateway, not for internet addresses. The router answers with its own MAC, {gateway.mac}, and from then on every packet to the internet goes to that MAC.",
+      "frameworks": [
+        "cte:503",
+        "cte:907"
+      ],
+      "given": [
+        {
+          "label": "ARP request (broadcast)",
+          "from": "pi",
+          "to": "gateway",
+          "layers": [
+            "eth",
+            "arp"
+          ],
+          "fields": {
+            "eth.dst": "ff:ff:ff:ff:ff:ff",
+            "arp.op": "request",
+            "arp.target_mac": "00:00:00:00:00:00"
+          }
+        }
+      ],
+      "reply": {
+        "from": "gateway",
+        "to": "pi",
+        "layers": [
+          "eth",
+          "arp"
+        ],
+        "fields": {
+          "arp.op": "reply",
+          "arp.target_mac": "{pi.mac}"
+        },
+        "show": [
+          "eth.type",
+          "arp.op"
+        ]
+      },
+      "decoys": [
+        "ff:ff:ff:ff:ff:ff",
+        "00:00:00:00:00:00"
+      ]
+    },
+    {
+      "id": "pick-layers",
+      "title": "Pick the layers too",
+      "points": 3,
+      "ask": "{printer.name} asks who has {pc.ip}. You are {pc.name}. Add the layers your reply needs, then fill them in.",
+      "hint": "ARP lives right on Ethernet. It has no IP header: the IP addresses are inside the ARP message.",
+      "explain": "An ARP reply is only two layers: Ethernet and ARP. There is no IP layer, because ARP is how a computer finds a MAC before it can send IP to it.",
+      "frameworks": [
+        "cte:801"
+      ],
+      "given": [
+        {
+          "label": "ARP request (broadcast)",
+          "from": "printer",
+          "to": "pc",
+          "layers": [
+            "eth",
+            "arp"
+          ],
+          "fields": {
+            "eth.dst": "ff:ff:ff:ff:ff:ff",
+            "arp.op": "request",
+            "arp.target_mac": "00:00:00:00:00:00"
+          }
+        }
+      ],
+      "reply": {
+        "from": "pc",
+        "to": "printer",
+        "layers": [
+          "eth",
+          "arp"
+        ],
+        "build_layers": true,
+        "fields": {
+          "arp.op": "reply",
+          "arp.target_mac": "{printer.mac}"
+        }
+      },
+      "decoys": [
+        "ff:ff:ff:ff:ff:ff"
+      ]
+    }
+  ]
+}

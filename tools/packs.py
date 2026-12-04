@@ -14,6 +14,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
+from packets import builder_errors
 from pcap import exercise_errors
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +24,7 @@ SCHEMA_DIR = ROOT / "schema"
 TYPE_FILES = {
     "flashcards": ("cards.json", "flashcards.schema.json", "cards"),
     "pcap": ("exercise.json", "pcap-exercise.schema.json", "questions"),
+    "packets": ("builder.json", "packet-builder.schema.json", "puzzles"),
 }
 
 MAX_IMAGE_BYTES = 1_000_000
@@ -141,6 +143,13 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
     if pack["type"] == "pcap":
         errors += exercise_errors(items_doc, f"{where}/{items_name}")
         errors += text_errors(items, f"{where}/{items_name}", ("ask", "hint", "explain"), "question")
+        if items_doc.get("intro") and HTML_TAG.search(items_doc["intro"]):
+            errors.append(f"{where}/{items_name}: intro has an HTML tag. Use plain text.")
+        return _summary(pack, pack_dir, items), errors
+
+    if pack["type"] == "packets":
+        errors += builder_errors(items_doc, f"{where}/{items_name}")
+        errors += text_errors(items, f"{where}/{items_name}", ("title", "ask", "hint", "explain"), "puzzle")
         if items_doc.get("intro") and HTML_TAG.search(items_doc["intro"]):
             errors.append(f"{where}/{items_name}: intro has an HTML tag. Use plain text.")
         return _summary(pack, pack_dir, items), errors

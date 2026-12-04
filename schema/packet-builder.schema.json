@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/direwolfsecurity/learn/schema/packet-builder.schema.json",
+  "title": "Packet builder",
+  "description": "packs/packets/<id>/builder.json for a pack of type packets. Each puzzle shows a packet and the student builds the reply. Hosts and values are rolled again for every try. Layers, fields and choices are listed in schema/packet-builder.json. See PACKET-BUILDER-AUTHORING.md. python tools/validate.py runs ForgeRange's own checks on it (tools/packetkit/).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["puzzles"],
+  "properties": {
+    "intro": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "hosts": {
+      "type": "object",
+      "description": "The computers in the story, by a short name (pc, web, dns). A gateway is always there. Each try gives them new addresses.",
+      "maxProperties": 12,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "os": {"enum": ["windows", "linux", "macos", "cisco"], "description": "Sets the TTL its packets start with (128, 64, 64, 255)."},
+          "vendor": {"enum": ["Apple", "Cisco", "Dell", "Google", "HP", "Lenovo", "Raspberry Pi", "VMware"]},
+          "name": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 60},
+                             {"type": "array", "minItems": 1, "maxItems": 50, "items": {"type": "string", "minLength": 1, "maxLength": 60}}]},
+          "internet": {"type": "boolean", "description": "On the internet: a documentation address (RFC 5737), reached through the gateway."},
+          "hops": {"type": "integer", "minimum": 1, "maximum": 15}
+        }
+      }
+    },
+    "values": {
+      "type": "object",
+      "description": "Random values, new every try: {\"number\": [min, max]} or {\"pick\": [...]}.",
+      "maxProperties": 40,
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "object", "additionalProperties": false, "required": ["number"],
+           "properties": {"number": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 4294967295}}}},
+          {"type": "object", "additionalProperties": false, "required": ["pick"],
+           "properties": {"pick": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"type": ["string", "integer"]}}}}
+        ]
+      }
+    },
+    "puzzles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "ask", "explain", "given", "reply"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64,
+                 "description": "Never change it: student progress is kept under it."},
+          "title": {"type": "string", "minLength": 3, "maxLength": 80},
+          "ask": {"type": "string", "minLength": 5, "maxLength": 500},
+          "hint": {"type": "string", "minLength": 1, "maxLength": 400},
+          "explain": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "points": {"type": "integer", "minimum": 1, "maximum": 5},
+          "frameworks": {"$ref": "pack.schema.json#/$defs/frameworkIds"},
+          "given": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/packet"}},
+          "reply": {"$ref": "#/$defs/reply"},
+          "decoys": {"type": "array", "maxItems": 12, "items": {"type": ["string", "integer"]},
+                     "description": "Wrong values put in the value tray as traps, like {cseq} next to {cseq+1}."}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "layers": {
+      "type": "array",
+      "description": "Outside layer first: [\"eth\", \"ip\", \"tcp\"]. The allowed stacks are in schema/packet-builder.json.",
+      "items": {"enum": ["eth", "arp", "ip", "icmp", "tcp", "udp", "dns"]}
+    },
+    "fields": {
+      "type": "object",
+      "description": "Field id -> value or template, like \"tcp.ack\": \"{cseq+1}\".",
+      "additionalProperties": {"type": ["string", "integer"]}
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layers"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 80},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "layers": {"$ref": "#/$defs/layers"},
+        "fields": {"$ref": "#/$defs/fields"}
+      }
+    },
+    "reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layers"],
+      "properties": {
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "layers": {"$ref": "#/$defs/layers"},
+        "fields": {"$ref": "#/$defs/fields"},
+        "show": {"type": "array", "items": {"type": "string"}, "description": "Fields filled in for the student."},
+        "any": {"type": "array", "items": {"type": "string"}, "description": "Fields where any valid value is right."},
+        "why": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1, "maxLength": 300}},
+        "build_layers": {"type": "boolean", "description": "The student picks the layers too."}
+      }
+    }
+  }
+}

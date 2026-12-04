@@ -341,6 +341,178 @@
       "items": 22
     },
     {
+      "id": "packets-arp",
+      "type": "packets",
+      "title": "Build it: ARP replies",
+      "summary": "Build ARP replies: who has this IP? Answer with your MAC. Then pick the layers yourself: ARP has no IP layer at all. New values every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 10,
+      "frameworks": [
+        "cte:501",
+        "cte:503",
+        "cte:801"
+      ],
+      "tags": [
+        "networking",
+        "arp",
+        "packet-builder"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/packets/packets-arp",
+      "items": 3
+    },
+    {
+      "id": "packets-dns",
+      "type": "packets",
+      "title": "Build it: DNS answers",
+      "summary": "Build DNS responses: same transaction ID, ports swapped, the name asked for, and the address. Then pick the layers yourself: DNS rides on UDP. New values every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "core",
+      "minutes": 15,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:801"
+      ],
+      "tags": [
+        "networking",
+        "dns",
+        "udp",
+        "packet-builder"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/packets/packets-dns",
+      "items": 2
+    },
+    {
+      "id": "packets-mixed-replies",
+      "type": "packets",
+      "title": "Build it: any reply, layers too",
+      "summary": "Five packets of different kinds: a ping, an ARP request, a SYN, a DNS query and a UDP packet to a closed port. For each, pick the layers of the reply and fill them in. New values every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "core",
+      "minutes": 25,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:503",
+        "cte:801"
+      ],
+      "tags": [
+        "networking",
+        "tcp",
+        "udp",
+        "icmp",
+        "arp",
+        "dns",
+        "packet-builder"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/packets/packets-mixed-replies",
+      "items": 5
+    },
+    {
+      "id": "packets-ping-icmp",
+      "type": "packets",
+      "title": "Build it: ping and ICMP",
+      "summary": "Build ICMP replies: the echo reply that answers a ping (on the local network and from the internet), and the port unreachable message a computer sends back for a closed UDP port. New values every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "cte:501",
+        "cte:801",
+        "cte:901"
+      ],
+      "tags": [
+        "networking",
+        "icmp",
+        "ping",
+        "packet-builder"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/packets/packets-ping-icmp",
+      "items": 3
+    },
+    {
+      "id": "packets-tcp-close-reset",
+      "type": "packets",
+      "title": "Build it: closing and refusing TCP",
+      "summary": "Build the packets that end a TCP connection (FIN, ACK) and the RST a computer sends when nothing listens on a port, the way a port scanner sees a closed port. New values every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "core",
+      "minutes": 15,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:801",
+        "cte:902"
+      ],
+      "tags": [
+        "networking",
+        "tcp",
+        "scanning",
+        "packet-builder"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/packets/packets-tcp-close-reset",
+      "items": 3
+    },
+    {
+      "id": "packets-tcp-handshake",
+      "type": "packets",
+      "title": "Build it: the TCP handshake",
+      "summary": "Build the replies in a TCP three-way handshake: the SYN-ACK and the last ACK. Swap the addresses and ports, set the flags, and get the sequence and acknowledgment numbers right. New values every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:503",
+        "cte:801"
+      ],
+      "tags": [
+        "networking",
+        "tcp",
+        "packet-builder"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/packets/packets-tcp-handshake",
+      "items": 3
+    },
+    {
       "id": "pcap-arp-basics",
       "type": "pcap",
       "title": "Read a capture: ARP",

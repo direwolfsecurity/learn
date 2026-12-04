@@ -1,7 +1,7 @@
 # Packs
 
 Packs are sorted by kind, the same way ForgeRange's Learn page shows them: one folder per
-pack **type** (`flashcards`, `pcap`, ...), and inside it one folder per pack. The pack folder's
+pack **type** (`flashcards`, `pcap`, `packets`, ...), and inside it one folder per pack. The pack folder's
 name is the pack's `id`, and its type folder must match `"type"` in `pack.json`. Pack ids are
 unique across every type (ForgeRange keeps each student's progress by id, so never rename one).
 
@@ -16,11 +16,16 @@ packs/
     pcap-arp-basics/
       pack.json      "type": "pcap"
       exercise.json  scenario, options and questions (schema/pcap-exercise.schema.json)
+  packets/                       packet builder puzzles
+    packets-tcp-handshake/
+      pack.json      "type": "packets"
+      builder.json   hosts, values and puzzles (schema/packet-builder.schema.json)
 ```
 
 A new kind of activity gets its own type folder once ForgeRange can play it.
 
 A PCAP exercise is written differently: see [PCAP-AUTHORING.md](../PCAP-AUTHORING.md).
+So is a packet builder pack: see [PACKET-BUILDER-AUTHORING.md](../PACKET-BUILDER-AUTHORING.md).
 
 ## Add a flash card pack
 

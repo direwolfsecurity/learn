@@ -1,0 +1,269 @@
+{
+  "intro": "Build the packet that answers each one. Watch the flags and the numbers.",
+  "hosts": {
+    "pc": {
+      "os": "windows",
+      "name": [
+        "laptop-3",
+        "laptop-7",
+        "lab-pc-12",
+        "lab-pc-20",
+        "desk-04"
+      ]
+    },
+    "srv": {
+      "os": "linux",
+      "name": [
+        "files",
+        "intranet",
+        "printer-hub"
+      ]
+    },
+    "scanner": {
+      "os": "linux",
+      "name": "kali"
+    }
+  },
+  "values": {
+    "eph": {
+      "number": [
+        49152,
+        65535
+      ]
+    },
+    "a": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "b": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "closed": {
+      "pick": [
+        21,
+        23,
+        25,
+        110,
+        139,
+        445,
+        3389,
+        8080
+      ]
+    },
+    "sport": {
+      "number": [
+        30000,
+        60000
+      ]
+    },
+    "sseq": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "port": {
+      "pick": [
+        22,
+        80,
+        443
+      ]
+    }
+  },
+  "puzzles": [
+    {
+      "id": "ack-the-fin",
+      "title": "Answer the FIN",
+      "points": 2,
+      "ask": "{pc.name} is done and sends a FIN to {srv.name}. You are {srv.name} (Linux), and you are done too. Build your FIN-ACK.",
+      "hint": "Swap addresses and ports. A FIN uses up one sequence number, like a SYN, so acknowledge its sequence number + 1.",
+      "explain": "The server acknowledges the FIN with {a} + 1 = {a+1} and sends its own FIN at the same time (FIN, ACK). Its sequence number is {b}, the next number it owes the laptop.",
+      "given": [
+        {
+          "label": "FIN from the laptop",
+          "from": "pc",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{eph}",
+            "tcp.dport": "{port}",
+            "tcp.seq": "{a}",
+            "tcp.ack": "{b}",
+            "tcp.flags": "FIN, ACK"
+          }
+        }
+      ],
+      "reply": {
+        "from": "srv",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "tcp"
+        ],
+        "fields": {
+          "tcp.sport": "{port}",
+          "tcp.dport": "{eph}",
+          "tcp.seq": "{b}",
+          "tcp.ack": "{a+1}",
+          "tcp.flags": "FIN, ACK"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto",
+          "ip.ttl"
+        ],
+        "why": {
+          "tcp.seq": "The laptop's ACK number says it expects {b} next, so that is the server's sequence number.",
+          "tcp.ack": "The FIN's sequence number + 1: a FIN counts as one.",
+          "tcp.flags": "FIN (I'm done too) and ACK (I got your FIN)."
+        }
+      },
+      "decoys": [
+        "{a}",
+        "{b+1}",
+        "{a+2}"
+      ]
+    },
+    {
+      "id": "last-ack",
+      "title": "The very last ACK",
+      "ask": "{srv.name} answered with its own FIN-ACK. You are {pc.name}. Build the last packet.",
+      "hint": "Only ACK. Your FIN used up {a}, so your sequence number is the next one.",
+      "explain": "The laptop sends sequence {a+1} and acknowledges the server's FIN: {b} + 1 = {b+1}. The connection is closed.",
+      "given": [
+        {
+          "label": "1. FIN-ACK (laptop)",
+          "from": "pc",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{eph}",
+            "tcp.dport": "{port}",
+            "tcp.seq": "{a}",
+            "tcp.ack": "{b}",
+            "tcp.flags": "FIN, ACK"
+          }
+        },
+        {
+          "label": "2. FIN-ACK (server)",
+          "from": "srv",
+          "to": "pc",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{port}",
+            "tcp.dport": "{eph}",
+            "tcp.seq": "{b}",
+            "tcp.ack": "{a+1}",
+            "tcp.flags": "FIN, ACK"
+          }
+        }
+      ],
+      "reply": {
+        "from": "pc",
+        "to": "srv",
+        "layers": [
+          "eth",
+          "ip",
+          "tcp"
+        ],
+        "fields": {
+          "tcp.sport": "{eph}",
+          "tcp.dport": "{port}",
+          "tcp.seq": "{a+1}",
+          "tcp.ack": "{b+1}",
+          "tcp.flags": "ACK"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto",
+          "ip.ttl"
+        ]
+      },
+      "decoys": [
+        "{a}",
+        "{b}",
+        "{b+2}"
+      ]
+    },
+    {
+      "id": "closed-port",
+      "title": "Nobody home: the RST",
+      "points": 2,
+      "ask": "{scanner.name} sends a SYN to {srv.name} on port {closed}. Nothing listens on that port. You are {srv.name}. Build the reply.",
+      "hint": "A closed port answers with RST and ACK. A computer that never accepted the connection has no sequence number of its own, so it uses 0.",
+      "explain": "A closed port answers a SYN with RST, ACK: sequence number 0 and acknowledgment {sseq} + 1 = {sseq+1}. That RST is how a port scanner knows the port is closed (an open port sends a SYN-ACK; a firewall that drops the SYN sends nothing).",
+      "frameworks": [
+        "cte:502",
+        "cte:902",
+        "attack:T1046"
+      ],
+      "given": [
+        {
+          "label": "SYN from the scanner",
+          "from": "scanner",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{sport}",
+            "tcp.dport": "{closed}",
+            "tcp.seq": "{sseq}",
+            "tcp.ack": "0",
+            "tcp.flags": "SYN"
+          }
+        }
+      ],
+      "reply": {
+        "from": "srv",
+        "to": "scanner",
+        "layers": [
+          "eth",
+          "ip",
+          "tcp"
+        ],
+        "fields": {
+          "tcp.sport": "{closed}",
+          "tcp.dport": "{sport}",
+          "tcp.seq": "0",
+          "tcp.ack": "{sseq+1}",
+          "tcp.flags": "RST, ACK"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto",
+          "ip.ttl"
+        ],
+        "why": {
+          "tcp.flags": "RST says \"no connection here\". ACK says which SYN it answers.",
+          "tcp.seq": "0: the server never started a connection, so it has no number of its own."
+        }
+      },
+      "decoys": [
+        "{sseq}",
+        "{sseq+2}",
+        "1"
+      ]
+    }
+  ]
+}

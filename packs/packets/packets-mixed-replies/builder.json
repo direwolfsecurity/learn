@@ -1,0 +1,297 @@
+{
+  "intro": "Every reply needs the right layers first. Ask yourself: does it need IP? Ports? Which ones?",
+  "hosts": {
+    "pc": {
+      "os": "windows",
+      "name": [
+        "laptop-3",
+        "laptop-7",
+        "lab-pc-12",
+        "lab-pc-20",
+        "desk-04"
+      ]
+    },
+    "srv": {
+      "os": "linux",
+      "name": [
+        "srv01",
+        "lab-server"
+      ]
+    },
+    "site": {
+      "internet": true,
+      "os": "linux",
+      "name": [
+        "portal.contoso.example",
+        "shop.gadgets.example"
+      ]
+    }
+  },
+  "values": {
+    "id": {
+      "number": [
+        1,
+        65535
+      ]
+    },
+    "seq": {
+      "number": [
+        1,
+        300
+      ]
+    },
+    "eph": {
+      "number": [
+        49152,
+        65535
+      ]
+    },
+    "cseq": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "sseq": {
+      "number": [
+        1000,
+        4000000000
+      ]
+    },
+    "txid": {
+      "number": [
+        1,
+        65535
+      ]
+    },
+    "port": {
+      "pick": [
+        22,
+        80,
+        443
+      ]
+    },
+    "udp_closed": {
+      "pick": [
+        69,
+        161,
+        514
+      ]
+    }
+  },
+  "puzzles": [
+    {
+      "id": "ping",
+      "title": "A ping",
+      "ask": "{pc.name} pings {srv.name}. You are {srv.name}. Build the reply, layers too.",
+      "explain": "Ethernet, IPv4, ICMP echo reply (type 0), same identifier and sequence number.",
+      "given": [
+        {
+          "from": "pc",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "ip",
+            "icmp"
+          ],
+          "fields": {
+            "icmp.type": "Echo request",
+            "icmp.code": "0",
+            "icmp.id": "{id}",
+            "icmp.seq": "{seq}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "srv",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "icmp"
+        ],
+        "build_layers": true,
+        "fields": {
+          "icmp.type": "Echo reply",
+          "icmp.code": "0",
+          "icmp.id": "{id}",
+          "icmp.seq": "{seq}"
+        }
+      }
+    },
+    {
+      "id": "arp",
+      "title": "An ARP request",
+      "ask": "{pc.name} asks who has {srv.ip}. You are {srv.name}. Build the reply, layers too.",
+      "explain": "Ethernet and ARP only (opcode 2, reply). No IP layer.",
+      "given": [
+        {
+          "from": "pc",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "arp"
+          ],
+          "fields": {
+            "eth.dst": "ff:ff:ff:ff:ff:ff",
+            "arp.op": "request",
+            "arp.target_mac": "00:00:00:00:00:00"
+          }
+        }
+      ],
+      "reply": {
+        "from": "srv",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "arp"
+        ],
+        "build_layers": true,
+        "fields": {
+          "arp.op": "reply",
+          "arp.target_mac": "{pc.mac}"
+        }
+      },
+      "decoys": [
+        "ff:ff:ff:ff:ff:ff"
+      ]
+    },
+    {
+      "id": "syn",
+      "title": "A SYN",
+      "points": 2,
+      "ask": "{pc.name} opens a connection to {srv.name} on port {port}. You are {srv.name}. Build the reply, layers too.",
+      "explain": "Ethernet, IPv4, TCP with SYN and ACK. Any starting sequence number; acknowledgment = {cseq} + 1.",
+      "given": [
+        {
+          "from": "pc",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "ip",
+            "tcp"
+          ],
+          "fields": {
+            "tcp.sport": "{eph}",
+            "tcp.dport": "{port}",
+            "tcp.seq": "{cseq}",
+            "tcp.ack": "0",
+            "tcp.flags": "SYN"
+          }
+        }
+      ],
+      "reply": {
+        "from": "srv",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "tcp"
+        ],
+        "build_layers": true,
+        "any": [
+          "tcp.seq"
+        ],
+        "fields": {
+          "tcp.sport": "{port}",
+          "tcp.dport": "{eph}",
+          "tcp.seq": "{sseq}",
+          "tcp.ack": "{cseq+1}",
+          "tcp.flags": "SYN, ACK"
+        }
+      },
+      "decoys": [
+        "{cseq}",
+        "{cseq+2}"
+      ]
+    },
+    {
+      "id": "dns",
+      "title": "A DNS query",
+      "points": 2,
+      "ask": "{pc.name} asks {srv.name} (a DNS server) for {site.name}. Build the response, layers too.",
+      "explain": "Ethernet, IPv4, UDP from port 53, DNS response with the same ID and the address {site.ip}.",
+      "given": [
+        {
+          "from": "pc",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "ip",
+            "udp",
+            "dns"
+          ],
+          "fields": {
+            "udp.sport": "{eph}",
+            "udp.dport": "53",
+            "dns.id": "{txid}",
+            "dns.qr": "query",
+            "dns.name": "{site.name}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "srv",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "udp",
+          "dns"
+        ],
+        "build_layers": true,
+        "fields": {
+          "udp.sport": "53",
+          "udp.dport": "{eph}",
+          "dns.id": "{txid}",
+          "dns.qr": "response",
+          "dns.name": "{site.name}",
+          "dns.answer": "{site.ip}"
+        }
+      }
+    },
+    {
+      "id": "udp-closed",
+      "title": "UDP to a closed port",
+      "points": 2,
+      "ask": "{pc.name} sends UDP to {srv.name} on port {udp_closed}, where nothing listens. You are {srv.name}. Build the reply, layers too.",
+      "hint": "The answer to a closed UDP port is not UDP.",
+      "explain": "Ethernet, IPv4, ICMP type 3 (destination unreachable), code 3 (port unreachable). The identifier and sequence number fields are not used here: 0.",
+      "given": [
+        {
+          "from": "pc",
+          "to": "srv",
+          "layers": [
+            "eth",
+            "ip",
+            "udp"
+          ],
+          "fields": {
+            "udp.sport": "{eph}",
+            "udp.dport": "{udp_closed}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "srv",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "icmp"
+        ],
+        "build_layers": true,
+        "fields": {
+          "icmp.type": "Destination unreachable",
+          "icmp.code": "3",
+          "icmp.id": "0",
+          "icmp.seq": "0"
+        },
+        "why": {
+          "icmp.id": "Not used in this message: 0.",
+          "icmp.seq": "Not used in this message: 0."
+        }
+      }
+    }
+  ]
+}

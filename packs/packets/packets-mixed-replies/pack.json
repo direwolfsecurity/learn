@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "packets-mixed-replies",
+  "type": "packets",
+  "title": "Build it: any reply, layers too",
+  "summary": "Five packets of different kinds: a ping, an ARP request, a SYN, a DNS query and a UDP packet to a closed port. For each, pick the layers of the reply and fill them in. New values every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "core",
+  "minutes": 25,
+  "frameworks": [
+    "cte:501",
+    "cte:502",
+    "cte:503",
+    "cte:801"
+  ],
+  "tags": [
+    "networking",
+    "tcp",
+    "udp",
+    "icmp",
+    "arp",
+    "dns",
+    "packet-builder"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

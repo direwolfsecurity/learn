@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/direwolfsecurity/learn/schema/pack.schema.json",
   "title": "Learning pack",
-  "description": "packs/<type>/<id>/pack.json: what a pack is, and who puts it out. One pack = one activity (one deck of flash cards, one PCAP exercise; later quizzes and the packet builder).",
+  "description": "packs/<type>/<id>/pack.json: what a pack is, and who puts it out. One pack = one activity (one deck of flash cards, one PCAP exercise; one set of packet builder puzzles; later quizzes).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -32,9 +32,10 @@
     "type": {
       "enum": [
         "flashcards",
-        "pcap"
+        "pcap",
+        "packets"
       ],
-      "description": "flashcards: cards.json. pcap: exercise.json, a packet capture made new for every try, with questions (see PCAP-AUTHORING.md)."
+      "description": "flashcards: cards.json. pcap: exercise.json, a packet capture made new for every try, with questions (see PCAP-AUTHORING.md). packets: builder.json, packet builder puzzles: build the reply to a packet (see PACKET-BUILDER-AUTHORING.md)."
     },
     "title": {
       "type": "string",
