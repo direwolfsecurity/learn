@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "linux-for-defenders",
+  "type": "flashcards",
+  "title": "Linux for defenders",
+  "summary": "Commands a defender uses on a Linux box: who is logged in, what is running, what is listening, what changed, and where the logs are.",
+  "version": "1.0.0",
+  "level": "core",
+  "minutes": 20,
+  "frameworks": [
+    "cte:409",
+    "cte:804",
+    "cte:1006",
+    "cte:1008"
+  ],
+  "tags": [
+    "linux",
+    "blue-team",
+    "defense",
+    "logs"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

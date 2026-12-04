@@ -10,7 +10,21 @@ In ForgeRange, students see **Learn / Practice / Compete**:
 - **Practice**: hands-on labs on range VMs, from [labs](https://github.com/direwolfsecurity/labs).
 - **Compete**: events and teams.
 
-There are no packs yet. The format, checks and catalog are ready for them.
+## Packs
+
+| Pack | Level | Cards |
+|---|---|---|
+| [The ATT&CK tactics](packs/attack-tactics/) | intro | 20 |
+| [Defend and detect](packs/defend-and-detect/) | core | 22 |
+| [Linux command line basics](packs/linux-command-line/) | intro | 39 |
+| [Linux folders](packs/linux-folders/) | intro | 27 |
+| [Linux for defenders](packs/linux-for-defenders/) | core | 23 |
+| [OSI and TCP/IP layers](packs/osi-and-tcp-ip/) | intro | 33 |
+| [Ports and services](packs/ports-and-services/) | intro | 27 |
+| [Recon and scanning](packs/recon-and-scanning/) | core | 27 |
+| [Service to port](packs/service-ports/) | intro | 24 |
+| [Windows command line basics](packs/windows-command-line/) | intro | 39 |
+| [Windows folders](packs/windows-folders/) | intro | 22 |
 
 ## How a teacher gets the content
 

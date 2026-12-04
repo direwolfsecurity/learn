@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "windows-command-line",
+  "type": "flashcards",
+  "title": "Windows command line basics",
+  "summary": "ipconfig, ping, tracert, arp, netstat, nslookup, net and friends, with their most-used switches. Many of them are also what attackers run first after getting in.",
+  "version": "1.0.0",
+  "level": "intro",
+  "minutes": 20,
+  "frameworks": [
+    "cte:901",
+    "cte:407",
+    "cte:409",
+    "cte:907"
+  ],
+  "tags": [
+    "windows",
+    "command-line",
+    "networking"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

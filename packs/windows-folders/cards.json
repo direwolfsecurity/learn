@@ -1,0 +1,213 @@
+{
+  "cards": [
+    {
+      "id": "windows",
+      "front": "C:\\Windows",
+      "back": "The Windows operating system itself. Also called %SystemRoot% or %WINDIR%.",
+      "hint": "The OS lives here",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "system32",
+      "front": "C:\\Windows\\System32",
+      "back": "The core 64-bit system programs and libraries: cmd.exe, notepad.exe, drivers, DLLs. Malware likes to hide here or use names that look like these files.",
+      "hint": "The heart of Windows",
+      "frameworks": [
+        "cte:406",
+        "attack:T1036.005"
+      ]
+    },
+    {
+      "id": "syswow64",
+      "front": "C:\\Windows\\SysWOW64",
+      "back": "32-bit system files on 64-bit Windows. Yes, it's backwards: System32 is 64-bit, SysWOW64 is 32-bit.",
+      "hint": "Backwards names",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "hosts",
+      "front": "C:\\Windows\\System32\\drivers\\etc\\hosts",
+      "back": "A text file that maps names to IP addresses, checked before DNS. Malware can edit it to send you to fake sites.",
+      "hint": "Local DNS",
+      "frameworks": [
+        "cte:406",
+        "attack:T1565.001",
+        "cte:907"
+      ]
+    },
+    {
+      "id": "config",
+      "front": "C:\\Windows\\System32\\config",
+      "back": "Where the registry hive files live: SAM (local accounts and password hashes), SYSTEM, SOFTWARE, SECURITY. Locked while Windows runs.",
+      "hint": "Registry on disk",
+      "frameworks": [
+        "cte:406",
+        "attack:T1003.002"
+      ]
+    },
+    {
+      "id": "evtx",
+      "front": "C:\\Windows\\System32\\winevt\\Logs",
+      "back": "The event log files (.evtx): Security.evtx, System.evtx, Application.evtx. Open them in Event Viewer.",
+      "hint": "Event logs",
+      "frameworks": [
+        "cte:406",
+        "cte:804",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "tasks",
+      "front": "C:\\Windows\\System32\\Tasks",
+      "back": "One file per scheduled task. A new task here can be persistence.",
+      "hint": "Scheduled tasks",
+      "frameworks": [
+        "cte:406",
+        "attack:T1053.005"
+      ]
+    },
+    {
+      "id": "prefetch",
+      "front": "C:\\Windows\\Prefetch",
+      "back": "Windows notes programs that ran, to start them faster next time. Investigators use it to show a program ran, and when.",
+      "hint": "Proof it ran",
+      "frameworks": [
+        "cte:406",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "win-temp",
+      "front": "C:\\Windows\\Temp",
+      "back": "Temporary files for the system and services.",
+      "hint": "System temp",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "program-files",
+      "front": "C:\\Program Files  and  C:\\Program Files (x86)",
+      "back": "Installed programs: 64-bit in Program Files, 32-bit in Program Files (x86). Normal users can't write here.",
+      "hint": "Installed apps",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "programdata",
+      "front": "C:\\ProgramData",
+      "back": "Program settings and data shared by all users. Hidden by default, and writable by programs, so malware likes it too.",
+      "hint": "Shared app data",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "users",
+      "front": "C:\\Users\\YourName",
+      "back": "Each user's profile: Desktop, Documents, Downloads, and hidden AppData. Also %USERPROFILE%.",
+      "hint": "Your stuff",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "public",
+      "front": "C:\\Users\\Public",
+      "back": "Files every user on the PC can see. Also a place attackers drop tools, because everyone can write there.",
+      "hint": "Shared by everyone",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "default",
+      "front": "C:\\Users\\Default",
+      "back": "The template copied for each new user the first time they log in.",
+      "hint": "New user template",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "appdata",
+      "front": "AppData: Roaming vs Local",
+      "back": "Roaming (%APPDATA%) holds settings that can follow you to other PCs in a domain. Local (%LOCALAPPDATA%) stays on this PC: caches and big data. LocalLow is for low-trust apps like old browser plugins.",
+      "hint": "Settings that travel or stay",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "temp",
+      "front": "%TEMP%",
+      "back": "Your own temp folder: C:\\Users\\YourName\\AppData\\Local\\Temp. Downloads and installers unpack here, and so does a lot of malware.",
+      "hint": "Your temp folder",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "startup",
+      "front": "The Startup folder",
+      "back": "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\nAnything here runs when you log in. A favorite way for malware to come back after a reboot.",
+      "hint": "Runs at login",
+      "frameworks": [
+        "cte:406",
+        "attack:T1547.001"
+      ]
+    },
+    {
+      "id": "recycle",
+      "front": "C:\\$Recycle.Bin",
+      "back": "Hidden folder holding deleted files until the bin is emptied, one subfolder per user. Good evidence.",
+      "hint": "Deleted, not gone",
+      "frameworks": [
+        "cte:406",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "pagefile",
+      "front": "pagefile.sys  and  hiberfil.sys",
+      "back": "Hidden files in C:\\. The page file holds memory moved to disk; hiberfil holds all of memory when the PC hibernates. Both can hold passwords and other evidence.",
+      "hint": "Memory on disk",
+      "frameworks": [
+        "cte:406",
+        "cte:1008"
+      ]
+    },
+    {
+      "id": "envvars",
+      "front": "%SystemRoot%  %USERPROFILE%  %APPDATA%  %ProgramFiles%",
+      "back": "Shortcuts that point to the real folder on any PC: echo %APPDATA% shows yours. Type one in File Explorer's address bar to jump there.",
+      "hint": "Variables for folders",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "hidden",
+      "front": "How do you see hidden files in File Explorer?",
+      "back": "View, then Show, then Hidden items. To see protected system files too, uncheck \"Hide protected operating system files\" in Folder Options. On the command line: dir /a",
+      "hint": "They're hiding",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "drive-c",
+      "front": "Why is the system drive called C:?",
+      "back": "A: and B: were for floppy disks, so the first hard drive got C:. It stuck.",
+      "hint": "History",
+      "frameworks": [
+        "cte:406"
+      ]
+    }
+  ]
+}

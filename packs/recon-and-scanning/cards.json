@@ -1,0 +1,271 @@
+{
+  "cards": [
+    {
+      "id": "permission",
+      "front": "Before you scan any network, what do you need?",
+      "back": "Permission, in writing, from whoever owns it. Scanning without permission can break the law and school rules. In class: only the range.",
+      "hint": "Ask first",
+      "frameworks": [
+        "cte:1103"
+      ]
+    },
+    {
+      "id": "passive",
+      "front": "Passive recon",
+      "back": "Learning about a target WITHOUT touching its systems: search engines, social media, job posts, WHOIS, public DNS. The target can't see you.",
+      "hint": "Look, don't touch",
+      "frameworks": [
+        "attack:T1593",
+        "attack:T1596"
+      ]
+    },
+    {
+      "id": "active",
+      "front": "Active recon",
+      "back": "Sending traffic to the target to learn about it: pings, port scans, banner grabs. Faster and more exact, but the target can see and log it.",
+      "hint": "Knocking on doors",
+      "frameworks": [
+        "attack:T1595"
+      ]
+    },
+    {
+      "id": "osint",
+      "front": "What is OSINT?",
+      "back": "Open Source Intelligence: information anyone can find in public. Websites, social media, news, public records, leaked data.",
+      "hint": "Public info",
+      "frameworks": [
+        "attack:T1593",
+        "attack:T1589"
+      ]
+    },
+    {
+      "id": "whois",
+      "front": "What does WHOIS tell you about a domain?",
+      "back": "Who registered it, when it expires, and which name servers it uses. Many owners now hide personal details behind a privacy service.",
+      "hint": "Domain owner lookup",
+      "frameworks": [
+        "attack:T1596.002"
+      ]
+    },
+    {
+      "id": "dns-recon",
+      "front": "How does DNS help recon?",
+      "back": "DNS records name the target's servers: A (IP address), MX (mail servers), NS (name servers), TXT (often lists services they use). Try nslookup or dig.",
+      "hint": "Records reveal servers",
+      "frameworks": [
+        "attack:T1596.001",
+        "attack:T1590.002"
+      ]
+    },
+    {
+      "id": "banner",
+      "front": "Banner grabbing",
+      "back": "Connecting to a service and reading what it says first, like \"SSH-2.0-OpenSSH_9.6\". It often gives away the software and version.",
+      "hint": "Services introduce themselves",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap",
+      "front": "What is nmap?",
+      "back": "A free network scanner. It finds live hosts, open ports, the services behind them, and often the operating system.",
+      "hint": "Network mapper",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-default",
+      "front": "nmap 192.168.1.10 (no options): what does it do?",
+      "back": "Scans the 1,000 most common TCP ports on that host. With admin/root rights it uses a SYN scan; without, a connect scan.",
+      "hint": "The default scan",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-sn",
+      "front": "nmap -sn 192.168.1.0/24",
+      "back": "Ping sweep: finds which hosts are up in the whole /24, with NO port scan.",
+      "hint": "Who is home?",
+      "frameworks": [
+        "attack:T1018",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-ss",
+      "front": "nmap -sS",
+      "back": "SYN scan (\"half-open\"). Sends SYN, and if it gets SYN-ACK back the port is open, then it sends RST instead of finishing the handshake. Fast, and needs admin/root.",
+      "hint": "Never finishes the handshake",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-st",
+      "front": "nmap -sT",
+      "back": "TCP connect scan. Finishes the full three-way handshake. Works without admin rights, but it is slower and easier to spot in logs.",
+      "hint": "Full handshake",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-su",
+      "front": "nmap -sU",
+      "back": "UDP scan. Slow, because a closed UDP port may not answer at all. Finds DNS (53), SNMP (161), NTP (123).",
+      "hint": "The other protocol",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-sv",
+      "front": "nmap -sV",
+      "back": "Version detection. Talks to each open port to find the software and version, like \"Apache httpd 2.4.58\".",
+      "hint": "Which version?",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-o",
+      "front": "nmap -O",
+      "back": "OS detection. Guesses the operating system from how it answers odd packets. Needs admin/root.",
+      "hint": "Which OS?",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-a",
+      "front": "nmap -A",
+      "back": "Aggressive: OS detection, version detection, default scripts and traceroute all at once. Very noisy.",
+      "hint": "All of it",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-p",
+      "front": "nmap -p 22,80,443  and  nmap -p-",
+      "back": "-p picks the ports to scan. -p- means ALL 65,535 TCP ports, not just the top 1,000.",
+      "hint": "Pick ports",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-pn",
+      "front": "nmap -Pn",
+      "back": "Skip host discovery: treat every host as up. Use it when a firewall blocks ping and nmap wrongly says the host is down.",
+      "hint": "No ping first",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-t",
+      "front": "nmap -T4",
+      "back": "Timing. -T0 is slowest and sneakiest, -T5 is fastest and noisiest. -T4 is a common choice on a fast lab network.",
+      "hint": "Speed dial",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-oa",
+      "front": "nmap -oA scan1",
+      "back": "Save the results in all three formats (normal, XML, grepable) as scan1.nmap, scan1.xml and scan1.gnmap.",
+      "hint": "Output all",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "nmap-script",
+      "front": "nmap -sC  or  nmap --script vuln",
+      "back": "Runs Nmap Scripting Engine (NSE) scripts. -sC runs the safe default set. --script vuln checks for known weaknesses.",
+      "hint": "Scripts add checks",
+      "frameworks": [
+        "attack:T1595.002",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "state-open",
+      "front": "Port state: open",
+      "back": "A program is listening and answered. This is what attackers look for.",
+      "hint": "Someone answered",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "state-closed",
+      "front": "Port state: closed",
+      "back": "The host answered, but nothing is listening on that port (it sent back RST). The host is up.",
+      "hint": "Nobody home, but the house is there",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "state-filtered",
+      "front": "Port state: filtered",
+      "back": "No answer, or an error from a firewall. nmap can't tell if the port is open. Usually a firewall is dropping the packets.",
+      "hint": "A firewall is in the way",
+      "frameworks": [
+        "attack:T1046",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "handshake",
+      "front": "The TCP three-way handshake",
+      "back": "1. SYN (client: let's talk)\n2. SYN-ACK (server: OK)\n3. ACK (client: got it)\nThen data flows.",
+      "hint": "SYN, SYN-ACK, ACK",
+      "frameworks": [
+        "cte:501"
+      ]
+    },
+    {
+      "id": "vuln-scan",
+      "front": "Port scanner vs vulnerability scanner",
+      "back": "A port scanner (nmap) finds what is running. A vulnerability scanner (like OpenVAS) also checks those services for known weaknesses and reports how bad they are.",
+      "hint": "What vs how weak",
+      "frameworks": [
+        "attack:T1595.002",
+        "cte:902"
+      ]
+    },
+    {
+      "id": "detect-scan",
+      "front": "How can defenders spot a port scan?",
+      "back": "One address touching many ports or many hosts in a short time. An IDS like Snort, Suricata or Zeek flags it, and firewall logs show lots of blocked tries.",
+      "hint": "Lots of doors in a short time",
+      "frameworks": [
+        "cte:804",
+        "cte:902",
+        "cte:1006"
+      ]
+    }
+  ]
+}

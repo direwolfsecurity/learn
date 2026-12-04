@@ -1,0 +1,262 @@
+{
+  "cards": [
+    {
+      "id": "root",
+      "front": "/",
+      "back": "The root of the whole file system. Everything, even other disks and USB drives, hangs somewhere under /. There are no drive letters.",
+      "hint": "The top",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "bin",
+      "front": "/bin  and  /usr/bin",
+      "back": "Programs (binaries) everyone can run: ls, cp, grep. On most new distros /bin is just a link to /usr/bin.",
+      "hint": "Commands",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "sbin",
+      "front": "/sbin  and  /usr/sbin",
+      "back": "System admin programs, mostly for root: ip, useradd, sshd.",
+      "hint": "Admin commands",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "usr",
+      "front": "/usr",
+      "back": "Installed software that doesn't change much: programs (/usr/bin), libraries (/usr/lib), shared files (/usr/share).",
+      "hint": "Most installed software",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "etc",
+      "front": "/etc",
+      "back": "System-wide settings, almost all plain text files. If you want to change how something works, look here.",
+      "hint": "Settings",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "passwd",
+      "front": "/etc/passwd  and  /etc/group",
+      "back": "The list of accounts, and the list of groups and their members. Anyone can read them.",
+      "hint": "Accounts and groups",
+      "frameworks": [
+        "cte:406",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "shadow",
+      "front": "/etc/shadow",
+      "back": "The password hashes. Only root can read it.",
+      "hint": "The hashes",
+      "frameworks": [
+        "cte:406",
+        "attack:T1003.008",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "sudoers",
+      "front": "/etc/sudoers  and  /etc/sudoers.d/",
+      "back": "Who may use sudo and for what. Edit with visudo, which checks for mistakes before saving.",
+      "hint": "Who can be root",
+      "frameworks": [
+        "cte:406",
+        "attack:T1548.003",
+        "cte:409"
+      ]
+    },
+    {
+      "id": "etc-hosts",
+      "front": "/etc/hosts",
+      "back": "Maps names to IP addresses before DNS is asked. Same idea as the Windows hosts file.",
+      "hint": "Local DNS",
+      "frameworks": [
+        "cte:406",
+        "cte:907"
+      ]
+    },
+    {
+      "id": "resolv",
+      "front": "/etc/resolv.conf",
+      "back": "Which DNS server the system asks. On Ubuntu it often points at 127.0.0.53, a local helper (systemd-resolved).",
+      "hint": "DNS settings",
+      "frameworks": [
+        "cte:406",
+        "cte:907"
+      ]
+    },
+    {
+      "id": "sshd-config",
+      "front": "/etc/ssh/sshd_config",
+      "back": "The SSH server's settings: the port, whether root may log in, whether passwords are allowed.",
+      "hint": "SSH settings",
+      "frameworks": [
+        "cte:406",
+        "cte:1007"
+      ]
+    },
+    {
+      "id": "cron",
+      "front": "/etc/crontab  and  /etc/cron.d/",
+      "back": "System scheduled jobs. Users' own jobs are edited with crontab -e. Check these for persistence.",
+      "hint": "Scheduled jobs",
+      "frameworks": [
+        "cte:406",
+        "attack:T1053.003"
+      ]
+    },
+    {
+      "id": "home",
+      "front": "/home",
+      "back": "Each normal user's own folder: /home/alice. Also written as ~ when you are alice.",
+      "hint": "Users' files",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "root-home",
+      "front": "/root",
+      "back": "root's home folder. Not the same as / (the root of the file system).",
+      "hint": "Two different roots",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "ssh-dir",
+      "front": "~/.ssh/",
+      "back": "A user's SSH files: authorized_keys (keys allowed to log in as them), known_hosts, and their own private keys. Should be readable by that user only.",
+      "hint": "Keys",
+      "frameworks": [
+        "cte:406",
+        "attack:T1098.004",
+        "attack:T1552.004"
+      ]
+    },
+    {
+      "id": "dotfiles",
+      "front": "~/.bashrc  and  ~/.bash_history",
+      "back": "Hidden dot-files in a home folder. .bashrc runs every time a shell opens (so attackers add commands to it). .bash_history holds typed commands.",
+      "hint": "Hidden settings",
+      "frameworks": [
+        "cte:406",
+        "attack:T1546.004"
+      ]
+    },
+    {
+      "id": "var",
+      "front": "/var",
+      "back": "Files that change while the system runs: logs, mail, print queues, web sites (/var/www), databases.",
+      "hint": "Variable data",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "var-log",
+      "front": "/var/log",
+      "back": "Log files: auth.log (logins, sudo), syslog (general), kern.log (kernel), and logs for programs like apache2. journalctl reads the systemd journal.",
+      "hint": "Logs",
+      "frameworks": [
+        "cte:406",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "tmp",
+      "front": "/tmp",
+      "back": "Temporary files anyone can write. Often cleared at reboot. Attackers drop tools here, so check it.",
+      "hint": "Scratch space",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "dev",
+      "front": "/dev",
+      "back": "Devices shown as files: disks (/dev/sda), terminals, /dev/null (a black hole that throws away whatever you send it).",
+      "hint": "Everything is a file",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "proc",
+      "front": "/proc",
+      "back": "Not real files: a live view into the kernel and every process (/proc/1234). cat /proc/cpuinfo shows the CPU.",
+      "hint": "A window into the kernel",
+      "frameworks": [
+        "cte:406",
+        "cte:407"
+      ]
+    },
+    {
+      "id": "boot",
+      "front": "/boot",
+      "back": "The kernel and the boot loader files (GRUB). Don't delete things here.",
+      "hint": "Startup files",
+      "frameworks": [
+        "cte:406",
+        "cte:404"
+      ]
+    },
+    {
+      "id": "opt",
+      "front": "/opt",
+      "back": "Extra software installed as one folder per program, often from outside the package manager.",
+      "hint": "Optional software",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "mnt-media",
+      "front": "/mnt  and  /media",
+      "back": "Where other disks are attached (mounted). /media is usually for USB drives and DVDs, /mnt for disks you attach by hand.",
+      "hint": "Other disks",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "lib",
+      "front": "/lib  and  /usr/lib",
+      "back": "Shared libraries that programs need (like Windows DLLs), plus kernel modules.",
+      "hint": "Libraries",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "compare",
+      "front": "Linux vs Windows: where is the Program Files of Linux?",
+      "back": "There isn't one folder. A program's parts are spread out: the program in /usr/bin, its settings in /etc, its data in /var, its libraries in /usr/lib. The package manager tracks it all.",
+      "hint": "Spread out by type",
+      "frameworks": [
+        "cte:406"
+      ]
+    },
+    {
+      "id": "slashes",
+      "front": "Which way do the slashes go?",
+      "back": "Linux uses forward slashes: /etc/hosts. Windows uses backslashes: C:\\Windows. Linux names are also case-sensitive: File.txt and file.txt are two different files.",
+      "hint": "/ vs \\",
+      "frameworks": [
+        "cte:406"
+      ]
+    }
+  ]
+}

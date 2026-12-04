@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "windows-folders",
+  "type": "flashcards",
+  "title": "Windows folders",
+  "summary": "Where Windows keeps the system, programs, user files, settings, logs and evidence, and the shortcuts (%APPDATA%...) that point to them.",
+  "version": "1.0.0",
+  "level": "intro",
+  "minutes": 15,
+  "frameworks": [
+    "cte:406",
+    "cte:1008"
+  ],
+  "tags": [
+    "windows",
+    "file-system",
+    "forensics"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

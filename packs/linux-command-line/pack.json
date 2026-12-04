@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "linux-command-line",
+  "type": "flashcards",
+  "title": "Linux command line basics",
+  "summary": "The everyday Linux commands: moving around, files, permissions, networking, programs and packages, with their most-used options.",
+  "version": "1.0.0",
+  "level": "intro",
+  "minutes": 20,
+  "frameworks": [
+    "cte:402",
+    "cte:406",
+    "cte:407",
+    "cte:901"
+  ],
+  "tags": [
+    "linux",
+    "command-line"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}
