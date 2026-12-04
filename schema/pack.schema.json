@@ -2,12 +2,27 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/direwolfsecurity/learn/schema/pack.schema.json",
   "title": "Learning pack",
-  "description": "packs/<id>/pack.json: what a pack is. One pack = one activity (one deck of flash cards, one PCAP exercise; later quizzes and the packet builder).",
+  "description": "packs/<type>/<id>/pack.json: what a pack is, and who puts it out. One pack = one activity (one deck of flash cards, one PCAP exercise; later quizzes and the packet builder).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "id", "type", "title", "summary", "version", "level", "minutes"],
+  "required": [
+    "schema",
+    "id",
+    "type",
+    "title",
+    "summary",
+    "version",
+    "released",
+    "level",
+    "minutes",
+    "publisher",
+    "changes"
+  ],
   "properties": {
-    "schema": { "const": 1, "description": "Pack format version. ForgeRange refuses formats it does not know." },
+    "schema": {
+      "const": 1,
+      "description": "Pack format version. ForgeRange refuses formats it does not know."
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
@@ -15,28 +30,118 @@
       "description": "Lowercase words joined by dashes. Same as the folder name. Never change it: student progress is kept under it."
     },
     "type": {
-      "enum": ["flashcards", "pcap"],
+      "enum": [
+        "flashcards",
+        "pcap"
+      ],
       "description": "flashcards: cards.json. pcap: exercise.json, a packet capture made new for every try, with questions (see PCAP-AUTHORING.md)."
     },
-    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
-    "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
     "version": {
       "type": "string",
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
       "description": "1.0.0 style. Bump it whenever the content changes, so teachers see there is an update."
     },
-    "level": { "enum": ["intro", "core", "advanced"] },
-    "minutes": { "type": "integer", "minimum": 1, "maximum": 240, "description": "About how long one pass takes." },
-    "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$", "default": "en" },
-    "frameworks": { "$ref": "#/$defs/frameworkIds" },
+    "released": {
+      "$ref": "#/$defs/date",
+      "description": "The day this version came out (YYYY-MM-DD). Same as the date of the first entry in changes."
+    },
+    "level": {
+      "enum": [
+        "intro",
+        "core",
+        "advanced"
+      ]
+    },
+    "minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240,
+      "description": "About how long one pass takes."
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "default": "en"
+    },
+    "frameworks": {
+      "$ref": "#/$defs/frameworkIds"
+    },
     "tags": {
       "type": "array",
       "uniqueItems": true,
       "maxItems": 20,
-      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 32 }
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 32
+      }
     },
-    "authors": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 80 }, "maxItems": 20 },
-    "license": { "enum": ["CC-BY-SA-4.0"], "default": "CC-BY-SA-4.0" }
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "maxItems": 20,
+      "description": "The people who wrote it."
+    },
+    "license": {
+      "enum": [
+        "CC-BY-SA-4.0",
+        "CC-BY-4.0",
+        "CC-BY-NC-SA-4.0",
+        "CC0-1.0"
+      ],
+      "default": "CC-BY-SA-4.0",
+      "description": "Creative Commons license of this pack. Packs in direwolfsecurity/learn are CC-BY-SA-4.0. A pack changed from one of them must stay CC-BY-SA-4.0."
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Who puts this pack out, shown to students as the credit line: \"Dire Wolf Security\" for this repo's packs, your school or your own name for yours."
+    },
+    "changes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "description": "What changed in each version, newest first. The first entry is this version. Teachers see it before they update.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "date",
+          "notes"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "date": {
+            "$ref": "#/$defs/date"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "One or two plain sentences: what is new or fixed."
+          }
+        }
+      }
+    }
   },
   "$defs": {
     "frameworkIds": {
@@ -57,6 +162,11 @@
           }
         ]
       }
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "YYYY-MM-DD"
     }
   }
 }

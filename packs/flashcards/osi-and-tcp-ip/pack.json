@@ -5,6 +5,7 @@
   "title": "OSI and TCP/IP layers",
   "summary": "The seven OSI layers, the four TCP/IP layers, what data and addresses are called at each one, which devices work where, and attacks by layer.",
   "version": "1.0.0",
+  "released": "2026-12-04",
   "level": "intro",
   "minutes": 15,
   "frameworks": [
@@ -19,5 +20,14 @@
   ],
   "authors": [
     "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
   ]
 }

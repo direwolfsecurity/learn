@@ -5,6 +5,7 @@
   "title": "Windows folders",
   "summary": "Where Windows keeps the system, programs, user files, settings, logs and evidence, and the shortcuts (%APPDATA%...) that point to them.",
   "version": "1.0.0",
+  "released": "2026-12-04",
   "level": "intro",
   "minutes": 15,
   "frameworks": [
@@ -18,5 +19,14 @@
   ],
   "authors": [
     "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
   ]
 }

@@ -5,6 +5,7 @@
   "title": "Windows command line basics",
   "summary": "ipconfig, ping, tracert, arp, netstat, nslookup, net and friends, with their most-used switches. Many of them are also what attackers run first after getting in.",
   "version": "1.0.0",
+  "released": "2026-12-04",
   "level": "intro",
   "minutes": 20,
   "frameworks": [
@@ -20,5 +21,14 @@
   ],
   "authors": [
     "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
   ]
 }

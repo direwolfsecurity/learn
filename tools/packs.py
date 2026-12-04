@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -74,6 +75,31 @@ def text_errors(items: list[dict], where: str, fields=("front", "back", "hint", 
     return errors
 
 
+def _version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
+def release_errors(pack: dict, where: str) -> list[str]:
+    """The release details must agree: changes newest first, its first entry is
+    this version and this release date, and no date is in the future."""
+    errors: list[str] = []
+    changes = pack["changes"]
+    first = changes[0]
+    if first["version"] != pack["version"]:
+        errors.append(f"{where}: changes starts with {first['version']} but version is {pack['version']}. "
+                      "Add an entry for the new version at the top of changes.")
+    if first["date"] != pack["released"]:
+        errors.append(f"{where}: released is {pack['released']} but the newest entry in changes says {first['date']}.")
+    for newer, older in zip(changes, changes[1:]):
+        if _version_key(newer["version"]) <= _version_key(older["version"]):
+            errors.append(f"{where}: changes must go newest first ({newer['version']} comes before {older['version']}).")
+        if newer["date"] < older["date"]:
+            errors.append(f"{where}: changes {newer['version']} is dated before {older['version']}.")
+    if pack["released"] > (date.today() + timedelta(days=1)).isoformat():
+        errors.append(f"{where}: released {pack['released']} is in the future.")
+    return errors
+
+
 def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
     """Check one pack folder (packs/<type>/<id>). Returns (summary for the catalog, errors)."""
     kind = pack_dir.parent.name
@@ -95,6 +121,8 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
         errors.append(f"{where}/pack.json: type is {pack['type']!r} but the pack is in packs/{kind}/. "
                       f"Move it to packs/{pack['type']}/.")
         return None, errors
+
+    errors += release_errors(pack, f"{where}/pack.json")
 
     items_name, items_schema, items_key = TYPE_FILES[pack["type"]]
     items_file = pack_dir / items_name
@@ -142,10 +170,14 @@ def _summary(pack: dict, pack_dir: Path, items: list) -> dict:
         "title": pack["title"],
         "summary": pack["summary"],
         "version": pack["version"],
+        "released": pack["released"],
         "level": pack["level"],
         "minutes": pack["minutes"],
         "frameworks": pack.get("frameworks", []),
         "tags": pack.get("tags", []),
+        "publisher": pack["publisher"],
+        "authors": pack.get("authors", []),
+        "license": pack.get("license", "CC-BY-SA-4.0"),
         "path": f"packs/{pack_dir.parent.name}/{pack_dir.name}",
         "items": len(items),
     }

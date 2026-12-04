@@ -5,6 +5,7 @@
   "title": "Read a capture: ARP",
   "summary": "Open a packet capture in Wireshark and find ARP requests and replies: who asked, who answered, which MAC addresses, and which question never got an answer. A new capture every try.",
   "version": "1.0.0",
+  "released": "2026-12-04",
   "level": "intro",
   "minutes": 20,
   "frameworks": [
@@ -20,5 +21,14 @@
   ],
   "authors": [
     "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
   ]
 }

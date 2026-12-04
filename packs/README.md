@@ -35,13 +35,29 @@ A PCAP exercise is written differently: see [PCAP-AUTHORING.md](../PCAP-AUTHORIN
      "title": "Ports and services",
      "summary": "Match common ports to the services that use them.",
      "version": "1.0.0",
+     "released": "2026-12-04",
      "level": "intro",
      "minutes": 10,
      "frameworks": ["attack:T1046"],
      "tags": ["networking"],
-     "authors": ["Tim Rosenberg"]
+     "publisher": "Dire Wolf Security",
+     "authors": ["Tim Rosenberg"],
+     "license": "CC-BY-SA-4.0",
+     "changes": [
+       { "version": "1.0.0", "date": "2026-12-04", "notes": "First release." }
+     ]
    }
    ```
+
+   Who wrote it and when, like any published content:
+
+   | Field | What |
+   |---|---|
+   | `publisher` | Who puts the pack out. Students see it as the credit line: `Dire Wolf Security` here, your school or your own name in your copy. |
+   | `authors` | The people who wrote it. |
+   | `version`, `released` | This version and the day it came out (YYYY-MM-DD). |
+   | `changes` | Every version, **newest first**: `version`, `date`, `notes` (one or two sentences). The first entry is this version. Teachers see it before they update. |
+   | `license` | `CC-BY-SA-4.0` (the default and this repo's license), `CC-BY-4.0`, `CC-BY-NC-SA-4.0` or `CC0-1.0`. A pack changed from one of ours stays `CC-BY-SA-4.0`. |
 
 3. Write `cards.json`:
 
@@ -54,7 +70,7 @@ A PCAP exercise is written differently: see [PCAP-AUTHORING.md](../PCAP-AUTHORIN
    ```
 
 4. Run `python tools/validate.py --write`. It checks the pack and adds it to `catalog.json`.
-5. Open a pull request.
+5. Dire Wolf's library: open a pull request. Your own copy: load it into your ForgeRange (see the main README, "Your own packs").
 
 ## Rules
 
@@ -62,6 +78,7 @@ A PCAP exercise is written differently: see [PCAP-AUTHORING.md](../PCAP-AUTHORIN
   Fix a card's words freely; give a new card a new id.
 - **Bump `version`** whenever you change a pack, so teachers see an update.
   Fixes: 1.0.0 → 1.0.1. New cards: 1.0.0 → 1.1.0. A rework: 2.0.0.
+  Set `released` to today and put a new entry at the **top** of `changes`. `validate.py` checks they agree.
 - **Plain text only.** No HTML. Line breaks are fine.
 - **Pictures** need `image_alt`, a short description for screen readers.
   Use your own pictures or ones you are allowed to share under CC BY-SA.

@@ -28,6 +28,9 @@ def good_pack(pack_id: str = "test-deck") -> dict:
         "level": "intro",
         "minutes": 5,
         "frameworks": ["attack:T1046", "d3fend:D3-NTA", "cwe:CWE-79"],
+        "released": "2026-11-01",
+        "publisher": "Test School",
+        "changes": [{"version": "1.0.0", "date": "2026-11-01", "notes": "First release."}],
     }
 
 
@@ -166,3 +169,40 @@ def test_pack_ids_are_unique_across_types(tmp_path):
     write(tmp_path / "packs" / "pcap" / "test-deck" / "pack.json", good_pack())
     _, errors = check_all(tmp_path)
     assert any("must be unique" in e for e in errors)
+
+
+def test_release_details_must_agree(tmp_path):
+    pack = good_pack()
+    pack["version"] = "1.1.0"
+    pack["released"] = "2026-11-20"
+    pack["changes"] = [{"version": "1.0.0", "date": "2026-11-01", "notes": "First."},
+                       {"version": "1.1.0", "date": "2026-11-20", "notes": "More."}]
+    _, errors = check_all(make_repo(tmp_path, pack, good_cards()))
+    assert any("changes starts with 1.0.0 but version is 1.1.0" in e for e in errors)
+    assert any("newest first" in e for e in errors)
+    assert any("released is 2026-11-20 but the newest entry in changes says 2026-11-01" in e for e in errors)
+
+
+def test_a_new_version_with_its_notes(tmp_path):
+    pack = good_pack()
+    pack["version"] = "1.1.0"
+    pack["released"] = "2026-11-20"
+    pack["changes"].insert(0, {"version": "1.1.0", "date": "2026-11-20", "notes": "Five new cards."})
+    catalog, errors = check_all(make_repo(tmp_path, pack, good_cards()))
+    assert errors == []
+    entry = catalog["packs"][0]
+    assert (entry["released"], entry["publisher"], entry["license"]) == ("2026-11-20", "Test School", "CC-BY-SA-4.0")
+
+
+def test_publisher_and_release_are_required(tmp_path):
+    pack = good_pack()
+    del pack["publisher"], pack["changes"]
+    _, errors = check_all(make_repo(tmp_path, pack, good_cards()))
+    assert any("publisher" in e for e in errors) and any("changes" in e for e in errors)
+
+
+def test_release_date_not_in_the_future(tmp_path):
+    pack = good_pack()
+    pack["released"] = pack["changes"][0]["date"] = "2099-01-01"
+    _, errors = check_all(make_repo(tmp_path, pack, good_cards()))
+    assert any("in the future" in e for e in errors)
