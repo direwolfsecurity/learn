@@ -72,11 +72,13 @@ use them in their own ForgeRange. Two ways, pick one:
 2. Write packs in your copy. Set `publisher` to your school or your name, and map packs to **your own**
    task list in `frameworks/` with your own key (the `cte:` list is Pennsylvania's). Run the checks in [AGENTS.md](AGENTS.md).
 3. Load them into your ForgeRange, either way:
-   - **From your fork:** on the ForgeRange server, set `FORGERANGE_LEARN_REPO=yourname/learn` in
-     `/opt/forgerange/.env` and restart (`sudo systemctl restart forgerange`). The Content library then lists your
-     fork's releases (tags), `main`, and its other branches, so you can try new packs from a branch before
-     you merge them. Dire Wolf's packs stay in your fork, so you keep getting them: pull our
-     changes into your fork (GitHub's **Sync fork** button) whenever you like.
+   - **From your fork:** in the Content library, pick **Add a repo…** in the repo list and paste
+     `yourname/learn` (or its GitHub link). The library then lists your fork's releases (tags), `main`, and its
+     other branches, so you can try new packs from a branch before you merge them. Dire Wolf's repo stays in
+     the list, so you keep getting our packs from us. A pack id already loaded from one repo can't be replaced
+     from another, so your fork's copies of our packs show as "From another repo": load only your own.
+     (Needs ForgeRange with repo sources; on an older one, set `FORGERANGE_LEARN_REPO=yourname/learn` in
+     `/opt/forgerange/.env` and restart instead.)
    - **As a zip:** zip your repo folder (it must contain `packs/`) and use **Upload a release zip** in the Content library.
      Works with no internet and no GitHub account.
 4. Bump `version` and add to `changes` whenever you change a pack, so ForgeRange offers the update.
@@ -84,7 +86,11 @@ use them in their own ForgeRange. Two ways, pick one:
 **Share them with everyone.** Open a pull request here (see [AGENTS.md](AGENTS.md)): one pack, CC BY-SA 4.0,
 `publisher` `Dire Wolf Security`, and you stay in `authors` (you keep the credit). Once it is in a release, every ForgeRange can load it.
 
-Pack ids must be unique on a server: if you load your own packs and ours, don't reuse one of our ids for a different pack.
+Pack ids must be unique on a server: give your packs new ids, and don't reuse one of ours for a different pack.
+
+**Work on Dire Wolf's library directly.** Dire Wolf can add trusted authors as collaborators on this repo. They push
+branches here (no fork needed), every school sees those branches in the Content library, and `main` only changes
+through a reviewed pull request.
 
 ## Layout
 
