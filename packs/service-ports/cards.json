@@ -1,0 +1,225 @@
+{
+  "cards": [
+    {
+      "id": "ftp",
+      "front": "FTP",
+      "back": "Port 21/tcp\n\nPort 20/tcp carries the data in active mode.",
+      "frameworks": [
+        "attack:T1071.002",
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "ssh",
+      "front": "SSH",
+      "back": "Port 22/tcp",
+      "frameworks": [
+        "attack:T1021.004",
+        "cte:502",
+        "cte:806"
+      ]
+    },
+    {
+      "id": "telnet",
+      "front": "Telnet",
+      "back": "Port 23/tcp",
+      "frameworks": [
+        "cte:502",
+        "cte:806"
+      ]
+    },
+    {
+      "id": "smtp",
+      "front": "SMTP (sending email between servers)",
+      "back": "Port 25/tcp",
+      "frameworks": [
+        "attack:T1071.003",
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "dns",
+      "front": "DNS",
+      "back": "Port 53, udp and tcp\n\nUDP for most lookups, TCP for big answers.",
+      "frameworks": [
+        "attack:T1071.004",
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "dhcp",
+      "front": "DHCP",
+      "back": "Ports 67 and 68/udp\n\n67 is the server, 68 is the client.",
+      "frameworks": [
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "tftp",
+      "front": "TFTP",
+      "back": "Port 69/udp",
+      "frameworks": [
+        "attack:T1071.002",
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "http",
+      "front": "HTTP",
+      "back": "Port 80/tcp",
+      "frameworks": [
+        "attack:T1071.001",
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "pop3",
+      "front": "POP3",
+      "back": "Port 110/tcp\n\nWith TLS: port 995.",
+      "frameworks": [
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "ntp",
+      "front": "NTP",
+      "back": "Port 123/udp",
+      "frameworks": [
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "imap",
+      "front": "IMAP",
+      "back": "Port 143/tcp\n\nWith TLS: port 993.",
+      "frameworks": [
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "snmp",
+      "front": "SNMP",
+      "back": "Port 161/udp",
+      "frameworks": [
+        "attack:T1602.001",
+        "cte:502",
+        "cte:806"
+      ]
+    },
+    {
+      "id": "ldap",
+      "front": "LDAP",
+      "back": "Port 389/tcp\n\nWith TLS: port 636.",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "https",
+      "front": "HTTPS",
+      "back": "Port 443/tcp",
+      "frameworks": [
+        "attack:T1071.001",
+        "cte:502",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "smb",
+      "front": "SMB (Windows file sharing)",
+      "back": "Port 445/tcp",
+      "frameworks": [
+        "attack:T1021.002",
+        "cte:502"
+      ]
+    },
+    {
+      "id": "modbus",
+      "front": "Modbus/TCP",
+      "back": "Port 502/tcp",
+      "frameworks": [
+        "attack:T0869",
+        "cte:502"
+      ]
+    },
+    {
+      "id": "syslog",
+      "front": "Syslog",
+      "back": "Port 514/udp",
+      "frameworks": [
+        "cte:502",
+        "cte:804"
+      ]
+    },
+    {
+      "id": "mqtt",
+      "front": "MQTT",
+      "back": "Port 1883/tcp\n\nWith TLS: port 8883.",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "mssql",
+      "front": "Microsoft SQL Server",
+      "back": "Port 1433/tcp",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "mysql",
+      "front": "MySQL / MariaDB",
+      "back": "Port 3306/tcp",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "rdp",
+      "front": "RDP (Windows Remote Desktop)",
+      "back": "Port 3389/tcp",
+      "frameworks": [
+        "attack:T1021.001",
+        "cte:502",
+        "cte:806"
+      ]
+    },
+    {
+      "id": "postgres",
+      "front": "PostgreSQL",
+      "back": "Port 5432/tcp",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "vnc",
+      "front": "VNC",
+      "back": "Port 5900/tcp",
+      "frameworks": [
+        "attack:T1021.005",
+        "cte:502",
+        "cte:806"
+      ]
+    },
+    {
+      "id": "http-alt",
+      "front": "HTTP alternate (test servers, proxies)",
+      "back": "Port 8080/tcp",
+      "frameworks": [
+        "attack:T1071.001",
+        "cte:502"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,47 @@
 {
   "schema": 1,
-  "packs": []
+  "packs": [
+    {
+      "id": "ports-and-services",
+      "type": "flashcards",
+      "title": "Ports and services",
+      "summary": "Match common port numbers to the services that use them, and learn why each one matters to attackers and defenders.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "attack:T1046",
+        "attack:TA0007",
+        "cte:501",
+        "cte:502"
+      ],
+      "tags": [
+        "networking",
+        "ports",
+        "recon"
+      ],
+      "path": "packs/ports-and-services",
+      "items": 27
+    },
+    {
+      "id": "service-ports",
+      "type": "flashcards",
+      "title": "Service to port",
+      "summary": "The reverse of Ports and services: see the service, name its port.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 10,
+      "frameworks": [
+        "attack:T1046",
+        "cte:502"
+      ],
+      "tags": [
+        "networking",
+        "ports",
+        "recon"
+      ],
+      "path": "packs/service-ports",
+      "items": 24
+    }
+  ]
 }

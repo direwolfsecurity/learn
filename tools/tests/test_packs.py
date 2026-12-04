@@ -81,6 +81,21 @@ def test_every_framework_family_is_accepted(tmp_path):
     assert errors == []
 
 
+def test_own_framework_ids_are_accepted(tmp_path):
+    pack = good_pack()
+    pack["frameworks"] = ["cte:502", "cte:1006", "attack:T1046"]
+    _, errors = check_all(make_repo(tmp_path, pack, good_cards()))
+    assert errors == []
+
+
+def test_mitre_keys_stay_strict(tmp_path):
+    for n, bad in enumerate(["attack:502", "cwe:79", "CTE:502", "c:1", "cte:"]):
+        pack = good_pack()
+        pack["frameworks"] = [bad]
+        _, errors = check_all(make_repo(tmp_path / str(n), pack, good_cards()))
+        assert errors, bad
+
+
 def test_cards_file_needed(tmp_path):
     _, errors = check_all(make_repo(tmp_path, good_pack(), None))
     assert any("needs cards.json" in e for e in errors)
