@@ -1,0 +1,91 @@
+{
+  "scenario": "arp",
+  "options": {
+    "noise_pairs": { "min": 2, "max": 5 },
+    "unanswered": true
+  },
+  "intro": "Download your capture and open it in Wireshark. It was taken on a small office network. Every host uses ARP to find the MAC address that goes with an IP address. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "questions": [
+    {
+      "id": "how-many-frames",
+      "ask": "How many frames are in this capture?",
+      "answer": "frame_count",
+      "hint": "Look at the No. column of the last frame.",
+      "explain": "Wireshark numbers every frame, starting at 1. The last frame is number {frame_count}, so there are {frame_count} frames. Statistics, Capture File Properties shows it too.",
+      "frameworks": ["cte:902"]
+    },
+    {
+      "id": "how-many-requests",
+      "ask": "How many ARP requests are in this capture?",
+      "answer": "request_count",
+      "hint": "Type arp.opcode == 1 in the display filter bar and press Enter.",
+      "explain": "An ARP request has opcode 1. With the filter arp.opcode == 1, the bar at the bottom of Wireshark says Displayed: {request_count}.",
+      "frameworks": ["cte:902"]
+    },
+    {
+      "id": "who-asked",
+      "ask": "One host wanted the MAC address of {target_ip}. What is the IP address of the host that asked?",
+      "answer": "asker_ip",
+      "hint": "Look for \"Who has {target_ip}?\" in the Info column.",
+      "explain": "Frame {request_frame} says: Who has {target_ip}? Tell {asker_ip}. The \"Tell\" address is the one asking. In the ARP part of the frame it is the Sender IP address.",
+      "frameworks": ["cte:503"]
+    },
+    {
+      "id": "request-goes-to",
+      "ask": "The request for {target_ip} goes to which Ethernet destination MAC address?",
+      "answer": "request_eth_dst",
+      "hint": "Open the Ethernet II part of the request. The asker does not know who has the answer yet, so who should hear the question?",
+      "explain": "A request goes to the broadcast address {request_eth_dst}, so every host on the network gets it. Only the host that has {target_ip} answers.",
+      "frameworks": ["cte:503", "cte:801"]
+    },
+    {
+      "id": "who-answered",
+      "ask": "Which MAC address answered the request for {target_ip}?",
+      "answer": "target_mac",
+      "hint": "Replies have opcode 2. Try the filter arp.opcode == 2.",
+      "explain": "Frame {reply_frame} is the reply: {target_ip} is at {target_mac}. The answer is the Sender MAC address in the ARP part of the reply.",
+      "points": 2,
+      "frameworks": ["cte:503"]
+    },
+    {
+      "id": "reply-frame",
+      "ask": "In which frame does {asker_ip} get its answer about {target_ip}?",
+      "answer": "reply_frame",
+      "hint": "Find the request first. The reply comes very soon after it.",
+      "explain": "The request is frame {request_frame} and the reply is frame {reply_frame}. On a local network a reply usually comes back in a few milliseconds."
+    },
+    {
+      "id": "reply-sent-to",
+      "ask": "The reply about {target_ip} goes to which Ethernet destination MAC address?",
+      "answer": "reply_eth_dst",
+      "hint": "A reply is not shouted to everyone. Who needs it?",
+      "explain": "Replies are not broadcast. The request already said who was asking, so the reply goes straight to the asker's MAC address, {reply_eth_dst}.",
+      "frameworks": ["cte:503", "cte:801"]
+    },
+    {
+      "id": "vendor",
+      "ask": "Which company made the network card that has {target_ip}?",
+      "answer": "target_vendor",
+      "hint": "Wireshark puts the maker's name in front of a MAC address. Look at the Source column of the reply.",
+      "explain": "The first half of a MAC address names the company that made the card. {target_mac} belongs to {target_vendor}. Wireshark shows the name in the Source column and in the Ethernet II part.",
+      "frameworks": ["cte:503"]
+    },
+    {
+      "id": "never-answered",
+      "ask": "One IP address was asked for again and again, but nobody answered. Which IP address?",
+      "answer": "unanswered_ip",
+      "hint": "Look for the same \"Who has\" question more than once, with no reply after it.",
+      "explain": "{unanswered_asker_ip} asked for {unanswered_ip} {unanswered_tries} times and got no reply. Either no host on this network has that address, or that host is turned off. This is how a missing device looks in a capture.",
+      "points": 2,
+      "frameworks": ["cte:902"]
+    },
+    {
+      "id": "reply-opcode",
+      "ask": "What opcode number does an ARP reply have?",
+      "answer": "reply_opcode",
+      "hint": "Open the ARP part of any reply.",
+      "explain": "Opcode 1 means request and opcode 2 means reply. It is the field right after the hardware and protocol sizes in the ARP header.",
+      "frameworks": ["cte:801"]
+    }
+  ]
+}

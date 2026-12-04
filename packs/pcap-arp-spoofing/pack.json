@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "pcap-arp-spoofing",
+  "type": "pcap",
+  "title": "Read a capture: ARP spoofing",
+  "summary": "Find an ARP spoofing attack in a packet capture: which IP address is claimed twice, the real MAC, the attacker's MAC and IP, and the victim. Do Read a capture: ARP first. A new capture every try.",
+  "version": "1.0.0",
+  "level": "core",
+  "minutes": 25,
+  "frameworks": [
+    "attack:T1557.002",
+    "cte:902",
+    "cte:1006"
+  ],
+  "tags": [
+    "networking",
+    "pcap",
+    "wireshark",
+    "arp",
+    "spoofing"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

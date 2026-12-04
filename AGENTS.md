@@ -1,10 +1,12 @@
 # Instructions for AI tools
 
-You are helping write learning content for this repo: flash card packs for a high school
-computer networking and security class. This file is your checklist. Read these first, in order:
+You are helping write learning content for this repo: flash card packs and packet capture (PCAP)
+exercises for a high school computer networking and security class. This file is your checklist.
+Read these first, in order:
 
 1. [AUTHORING.md](AUTHORING.md): how cards are written (voice, reading level, card shape, safety, framework IDs).
 2. [packs/README.md](packs/README.md): the file format and the rules that protect student progress.
+   For a PCAP exercise, also [PCAP-AUTHORING.md](PCAP-AUTHORING.md).
 3. [README.md](README.md): framework ID prefixes and the list of packs that exist.
 4. Two finished packs, as examples of the style: `packs/ports-and-services/` and `packs/defend-and-detect/`.
 
@@ -29,9 +31,27 @@ computer networking and security class. This file is your checklist. Read these 
 7. **Open a pull request**: one pack (or one small group of related packs) per pull request.
    In the description, list what the pack covers and paste the output of the three checks.
 
+## Making a PCAP exercise
+
+A PCAP exercise is a pack of type `pcap`. ForgeRange makes a new capture for every student and every try;
+you write the questions as templates. Read [PCAP-AUTHORING.md](PCAP-AUTHORING.md) and the example
+`packs/pcap-arp-basics/`, then:
+
+1. **Pick a scenario** from `schema/pcap-scenarios.json` (the kinds of traffic ForgeRange can make).
+   If the traffic the teacher wants isn't there, stop and tell the teacher: a new scenario is ForgeRange code,
+   not something you can add here. Don't fake it with a flash card pack.
+2. **Make the folder** `packs/<id>/` with `pack.json` (`"type": "pcap"`) and `exercise.json`.
+3. **Set options**: turn on the options whose facts you need (`"spoof": true`); use `{"min": a, "max": b}`
+   for numbers so every try looks different.
+4. **Write the questions**: `answer` is a fact NAME from that scenario. The `ask` must point at exactly one thing
+   in the capture, using other facts (`{target_ip}`), and must never show the answer. Every question gets
+   an `explain`; most get a `hint` that says where to look or what to filter.
+5. **Run the checks** (below) and `python tools/validate.py --show <id>`. Read every question as a student would.
+6. **Add the pack** to the "Packet capture exercises" table in README.md.
+
 ## Changing an existing pack
 
-- **Never change an `id`**, of a pack or a card. Student progress is stored under it.
+- **Never change an `id`**, of a pack, a card or a question. Student progress is stored under it.
 - Fix wording freely. Add new cards with new ids.
 - Bump `version`: fix = `1.0.1`, new cards = `1.1.0`, rework = `2.0.0`.
 
@@ -41,3 +61,4 @@ computer networking and security class. This file is your checklist. Read these 
 - Don't add SVG pictures, HTML, or links in card text.
 - Don't add real names, school names, student data, passwords or real internal addresses.
 - Don't change `schema/` or `tools/` unless the teacher asks: ForgeRange reads the same format.
+  `schema/pcap-scenarios.json` is made by ForgeRange; never edit it.
