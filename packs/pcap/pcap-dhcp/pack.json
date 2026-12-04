@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "pcap-dhcp",
+  "type": "pcap",
+  "title": "Read a capture: DHCP",
+  "summary": "A laptop joins the network and gets its address with DHCP: Discover, Offer, Request, ACK. Find the offered address, the server, the router, the lease time and more. A new capture every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "intro",
+  "minutes": 20,
+  "frameworks": [
+    "cte:501",
+    "cte:503",
+    "cte:902"
+  ],
+  "tags": [
+    "networking",
+    "pcap",
+    "wireshark",
+    "dhcp",
+    "udp"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

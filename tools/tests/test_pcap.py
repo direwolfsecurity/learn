@@ -12,7 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from packs import check_all  # noqa: E402
-from pcap import load_scenarios, sample  # noqa: E402
+from pcap import kit_manifest, load_scenarios, sample  # noqa: E402
 
 
 def write(path: Path, data: object) -> None:
@@ -69,17 +69,17 @@ def with_question(**change) -> dict:
 
 
 @pytest.mark.parametrize("doc, message", [
-    ({**exercise(), "scenario": "dns"}, "is not one ForgeRange has"),
+    ({**exercise(), "scenario": "dns"}, "scenario must be one of"),
     ({**exercise(), "options": {"noise_pairs": 99}}, "noise_pairs must be a whole number"),
     ({**exercise(), "options": {"noise_pairs": {"min": 4, "max": 1}}}, "min is bigger than max"),
     ({**exercise(), "options": {"loud": True}}, "has no option"),
     ({**exercise(), "options": {"spoof": "yes"}}, "is not valid under any of the given schemas"),
     ({**exercise(), "options": {"spoof": 1}}, "must be true or false"),
-    (with_question(answer="mac_of_target"), "is not a fact of arp"),
-    (with_question(answer="attacker_mac"), "needs \"spoof\": true"),
+    (with_question(answer="mac_of_target"), "answer must name a fact of the arp scenario"),
+    (with_question(answer="attacker_mac"), "needs the option spoof: true"),
     (with_question(ask="Which MAC is {target_mac}?"), "which is the answer"),
     (with_question(hint="It is {target_mac}."), "which is the answer"),
-    (with_question(ask="Who has {nothing}?"), "{nothing}, which is not a fact"),
+    (with_question(ask="Who has {nothing}?"), "{nothing} is not a fact of the arp scenario"),
     (with_question(ask="Who has { this?"), "not a {fact_name}"),
     (with_question(explain="<b>bold</b>"), "HTML tag"),
     (with_question(points=9), "9 is greater than the maximum"),
@@ -96,7 +96,63 @@ def test_question_ids_are_unique(tmp_path):
     assert any("used twice" in e for e in check(tmp_path, doc))
 
 
-def test_sample_fills_in_examples():
-    text = sample(exercise())
-    assert "Which MAC address answered the request for 192.168.1.40?" in text
-    assert "answer (example): b8:27:eb:5d:02:e1" in text
+def test_scenario_list_matches_the_kit():
+    """schema/pcap-scenarios.json and tools/pcapkit both come from ForgeRange.
+    If this fails, copy both again (see tools/pcapkit/README.md)."""
+    on_disk = json.loads((Path(__file__).resolve().parents[2] / "schema" / "pcap-scenarios.json").read_text())
+    assert on_disk == kit_manifest()
+
+
+def test_sample_is_a_real_try(tmp_path):
+    out = tmp_path / "try.pcap"
+    text = sample(exercise(), seed=5, out=out)
+    assert text.startswith("seed 5: ") and "answer:  " in text and "where:   frame " in text
+    assert out.read_bytes()[:4] == bytes.fromhex("d4c3b2a1")
+    assert sample(exercise(), seed=5).strip() == text.split("wrote")[0].strip()
+    assert sample(exercise(), seed=6) != sample(exercise(), seed=5)
+
+
+def recipe_exercise() -> dict:
+    return {
+        "intro": "A login over plain HTTP.",
+        "traffic": {
+            "hosts": {"pc": {"os": "windows"}, "web": {"name": "intranet.northwind.example"}},
+            "values": {"user": {"words": "usernames"}, "pass": {"words": "passwords"}},
+            "steps": [
+                {"do": "dns", "name": "lookup", "from": "pc", "query": "{web.name}"},
+                {"do": "http", "name": "login", "from": "pc", "to": "web", "method": "POST", "path": "/login",
+                 "headers": {"Content-Type": "application/x-www-form-urlencoded"},
+                 "body": "user={user}&pass={pass}", "status": 302},
+            ],
+            "facts": {
+                "password": {"value": "{pass}", "frame": "login.request", "field": "urlencoded-form.value"},
+                "web_ip": {"kind": "ip", "frame": "lookup.response", "field": "dns.a"},
+            },
+        },
+        "questions": [
+            {"id": "password", "ask": "What password was sent?", "answer": "password",
+             "explain": "The form says {password}."},
+            {"id": "web-ip", "ask": "What IP did DNS give for the intranet?", "answer": "web_ip",
+             "explain": "{web_ip}."},
+        ],
+    }
+
+
+def test_a_recipe_exercise(tmp_path):
+    assert check(tmp_path, recipe_exercise()) == []
+    text = sample(recipe_exercise(), seed=2)
+    assert "[login.request]" in text and "POST /login HTTP/1.1" in text
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda d: d.update(scenario="arp"), "not both"),
+    (lambda d: d["traffic"]["steps"].append({"do": "smtp"}), "is not one of"),
+    (lambda d: d["traffic"]["steps"][1].update(to="nobody"), "names no host ('nobody')"),
+    (lambda d: d["traffic"]["facts"]["password"].update(field="http.host"), "is not in http.host"),
+    (lambda d: d["questions"][0].update(ask="Was it {password}?"), "which is the answer"),
+])
+def test_bad_recipe_exercises(tmp_path, change, message):
+    doc = recipe_exercise()
+    change(doc)
+    errors = check(tmp_path, doc)
+    assert any(message in e for e in errors), errors

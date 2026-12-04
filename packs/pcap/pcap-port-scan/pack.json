@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "pcap-port-scan",
+  "type": "pcap",
+  "title": "Read a capture: a port scan",
+  "summary": "Spot a TCP connect scan: who is scanning, which ports are closed (RST), and the one port that is open (SYN-ACK). A new capture every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "core",
+  "minutes": 20,
+  "frameworks": [
+    "cte:502",
+    "cte:902",
+    "cte:1006"
+  ],
+  "tags": [
+    "networking",
+    "pcap",
+    "wireshark",
+    "tcp",
+    "scanning"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

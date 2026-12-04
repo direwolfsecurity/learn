@@ -1,0 +1,208 @@
+{
+  "intro": "Download your capture and open it in Wireshark. A Windows computer pings its gateway, pings a server on the internet, and then runs tracert to that server. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "traffic": {
+    "hosts": {
+      "pc": {
+        "os": "windows"
+      },
+      "far": {
+        "internet": true,
+        "os": "linux",
+        "name": "{site}"
+      }
+    },
+    "values": {
+      "site": {
+        "pick": [
+          "time.clock.example",
+          "www.library.example",
+          "games.arcade.example"
+        ]
+      },
+      "pings": {
+        "number": [
+          3,
+          6
+        ]
+      }
+    },
+    "steps": [
+      {
+        "do": "noise",
+        "count": [
+          3,
+          6
+        ],
+        "kinds": [
+          "arp",
+          "dns"
+        ]
+      },
+      {
+        "do": "ping",
+        "name": "near",
+        "from": "pc",
+        "to": "gateway",
+        "count": 4,
+        "gap_ms": [
+          500,
+          1500
+        ]
+      },
+      {
+        "do": "dns",
+        "name": "lookup",
+        "from": "pc",
+        "query": "{site}",
+        "gap_ms": [
+          1000,
+          3000
+        ]
+      },
+      {
+        "do": "ping",
+        "name": "far",
+        "from": "pc",
+        "to": "far",
+        "count": "{pings}"
+      },
+      {
+        "do": "traceroute",
+        "name": "trace",
+        "from": "pc",
+        "to": "far",
+        "gap_ms": [
+          2000,
+          5000
+        ]
+      }
+    ],
+    "facts": {
+      "gateway_ip": {
+        "kind": "ip",
+        "frame": "near.request1",
+        "field": "ip.dst",
+        "filter": "icmp"
+      },
+      "far_ip": {
+        "kind": "ip",
+        "frame": "lookup.response",
+        "field": "dns.a"
+      },
+      "far_requests": {
+        "count": {
+          "step": "far",
+          "label": "request*"
+        },
+        "filter": "icmp.type == 8"
+      },
+      "request_type": {
+        "kind": "number",
+        "frame": "near.request1",
+        "field": "icmp.type"
+      },
+      "reply_type": {
+        "kind": "number",
+        "frame": "near.reply1",
+        "field": "icmp.type"
+      },
+      "far_ttl": {
+        "kind": "number",
+        "frame": "far.reply1",
+        "field": "ip.ttl",
+        "filter": "icmp.type == 0"
+      },
+      "routers": {
+        "kind": "number",
+        "value": "{far.hops}"
+      },
+      "hop2": {
+        "kind": "ip",
+        "frame": "trace.hop2-1",
+        "field": "ip.src",
+        "filter": "icmp.type == 11"
+      },
+      "expired_type": {
+        "kind": "number",
+        "frame": "trace.hop1-1",
+        "field": "icmp.type",
+        "filter": "icmp.type == 11"
+      },
+      "first_probe_ttl": {
+        "kind": "number",
+        "frame": "trace.probe1-1",
+        "field": "ip.ttl"
+      },
+      "first_probe_frame": {
+        "frame_number": "trace.probe1-1"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "gateway",
+      "ask": "The computer first pings its default gateway. What is the gateway's IP address?",
+      "answer": "gateway_ip",
+      "hint": "Type icmp in the filter bar and look at the first requests.",
+      "explain": "The first echo requests go to {gateway_ip}, the router between this network and the internet."
+    },
+    {
+      "id": "request-type",
+      "ask": "What ICMP type number is an echo request (a ping)?",
+      "answer": "request_type",
+      "explain": "A ping is ICMP type {request_type} (echo request). The answer is type {reply_type} (echo reply).",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "count",
+      "ask": "How many echo requests did the computer send to {far_ip}, before the traceroute?",
+      "answer": "far_requests",
+      "hint": "Filter icmp.type == 8 && ip.dst == {far_ip}, and leave out the traceroute probes at the end (their TTL is low).",
+      "explain": "There are {far_requests} pings to the internet server before tracert starts."
+    },
+    {
+      "id": "far-ttl",
+      "ask": "What IP TTL does the reply from {far_ip} have when it reaches the computer?",
+      "answer": "far_ttl",
+      "hint": "Open an echo reply from that server and look at Time to Live in the IP layer.",
+      "explain": "The reply arrives with TTL {far_ttl}. Each router on the way took 1 off.",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "routers",
+      "ask": "The server is a Linux machine, and Linux starts its TTL at 64. How many routers did the reply cross on its way?",
+      "answer": "routers",
+      "hint": "Start at 64 and take away the TTL that arrived.",
+      "explain": "64 - {far_ttl} = {routers}. The traceroute agrees: {routers} routers answer before the server itself.",
+      "points": 2
+    },
+    {
+      "id": "expired",
+      "ask": "During the traceroute, routers answer the probes with an ICMP error. What ICMP type is it?",
+      "answer": "expired_type",
+      "hint": "Look at the replies from the routers.",
+      "explain": "Type {expired_type} is Time-to-live exceeded. A router sends it when a packet's TTL reaches 0, and that is how traceroute finds each router.",
+      "frameworks": [
+        "cte:901"
+      ]
+    },
+    {
+      "id": "hop2",
+      "ask": "Which IP address is hop 2 of the traceroute?",
+      "answer": "hop2",
+      "hint": "Find the probes with TTL 2 and look at who answers them.",
+      "explain": "The probes with TTL 2 die at the second router, {hop2}, which sends back Time-to-live exceeded. (Hop 1 is the gateway, {gateway_ip}.)",
+      "points": 2
+    },
+    {
+      "id": "first-ttl",
+      "ask": "Frame {first_probe_frame} is the first traceroute probe. What IP TTL does it have?",
+      "answer": "first_probe_ttl",
+      "explain": "TTL {first_probe_ttl}: the first probe only reaches the first router. Each next round adds 1."
+    }
+  ]
+}

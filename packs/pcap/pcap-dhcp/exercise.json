@@ -1,0 +1,177 @@
+{
+  "intro": "Download your capture and open it in Wireshark. A laptop joins the network and asks a DHCP server for its settings. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "traffic": {
+    "hosts": {
+      "laptop": {
+        "name": "{host}"
+      },
+      "dc": {
+        "os": "windows",
+        "vendor": "Dell"
+      }
+    },
+    "values": {
+      "host": {
+        "words": "hostnames"
+      },
+      "lease": {
+        "pick": [
+          "3600",
+          "28800",
+          "86400",
+          "604800"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "do": "noise",
+        "count": [
+          4,
+          8
+        ],
+        "kinds": [
+          "arp",
+          "dns"
+        ]
+      },
+      {
+        "do": "dhcp",
+        "name": "join",
+        "client": "laptop",
+        "server": "dc",
+        "lease": "{lease}",
+        "gap_ms": [
+          500,
+          2000
+        ]
+      },
+      {
+        "do": "arp",
+        "name": "gw",
+        "from": "laptop",
+        "to": "gateway"
+      }
+    ],
+    "facts": {
+      "offered_ip": {
+        "kind": "ip",
+        "frame": "join.offer",
+        "field": "dhcp.ip.your",
+        "filter": "dhcp"
+      },
+      "server_ip": {
+        "kind": "ip",
+        "frame": "join.offer",
+        "field": "dhcp.option.dhcp_server_id",
+        "filter": "dhcp"
+      },
+      "router": {
+        "kind": "ip",
+        "frame": "join.ack",
+        "field": "dhcp.option.router",
+        "filter": "dhcp"
+      },
+      "lease": {
+        "kind": "number",
+        "frame": "join.ack",
+        "field": "dhcp.option.ip_address_lease_time"
+      },
+      "mask": {
+        "kind": "ip",
+        "frame": "join.ack",
+        "field": "dhcp.option.subnet_mask"
+      },
+      "xid": {
+        "kind": "text",
+        "frame": "join.discover",
+        "field": "dhcp.id",
+        "filter": "dhcp"
+      },
+      "discover_src": {
+        "kind": "ip",
+        "frame": "join.discover",
+        "field": "ip.src"
+      },
+      "discover_dst": {
+        "kind": "ip",
+        "frame": "join.discover",
+        "field": "ip.dst"
+      },
+      "hostname": {
+        "value": "{host}",
+        "frame": "join.discover",
+        "field": "dhcp.option.hostname"
+      },
+      "client_mac": {
+        "kind": "mac",
+        "frame": "join.discover",
+        "field": "dhcp.hw.mac_addr"
+      },
+      "ack_frame": {
+        "frame_number": "join.ack"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "discover-src",
+      "ask": "The laptop has no address yet when it sends its DHCP Discover. Which source IP address does the Discover use?",
+      "answer": "discover_src",
+      "hint": "Filter dhcp and open the first frame.",
+      "explain": "It uses {discover_src}: \"I have no address yet.\" It sends to {discover_dst}, everyone on the network.",
+      "frameworks": [
+        "cte:503"
+      ]
+    },
+    {
+      "id": "hostname",
+      "ask": "What host name does the laptop give in its Discover?",
+      "answer": "hostname",
+      "hint": "Open the DHCP options of the Discover.",
+      "explain": "Option 12 (Host Name) says {hostname}."
+    },
+    {
+      "id": "server",
+      "ask": "Which IP address is the DHCP server?",
+      "answer": "server_ip",
+      "explain": "The Offer comes from {server_ip}, and option 54 (DHCP Server Identifier) says so too."
+    },
+    {
+      "id": "offered",
+      "ask": "Which IP address does the server offer the laptop?",
+      "answer": "offered_ip",
+      "hint": "Look for Your (client) IP address in the Offer.",
+      "explain": "The Offer's Your (client) IP address is {offered_ip}. The ACK (frame {ack_frame}) confirms it.",
+      "points": 2
+    },
+    {
+      "id": "router",
+      "ask": "Which router (default gateway) does the server tell the laptop to use?",
+      "answer": "router",
+      "hint": "Open the DHCP options of the Offer or the ACK.",
+      "explain": "Option 3 (Router) in the ACK says {router}."
+    },
+    {
+      "id": "mask",
+      "ask": "What subnet mask does the laptop get?",
+      "answer": "mask",
+      "explain": "Option 1 (Subnet Mask) says {mask}.",
+      "frameworks": [
+        "cte:503"
+      ]
+    },
+    {
+      "id": "lease",
+      "ask": "How many seconds is the lease? (How long the laptop may keep the address.)",
+      "answer": "lease",
+      "explain": "Option 51 says {lease} seconds. Before it runs out, the laptop asks to renew."
+    },
+    {
+      "id": "xid",
+      "ask": "All four DHCP messages share one transaction ID. What is it? Answer like 0x1a2b3c4d.",
+      "answer": "xid",
+      "explain": "The transaction ID is {xid}. It ties the Discover, Offer, Request and ACK together."
+    }
+  ]
+}

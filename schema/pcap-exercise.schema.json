@@ -2,29 +2,116 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/direwolfsecurity/learn/schema/pcap-exercise.schema.json",
   "title": "PCAP exercise",
-  "description": "packs/<id>/exercise.json for a pack of type pcap. ForgeRange makes a new capture for every try from the scenario and options; the questions are templates whose {fact} names are filled in from that capture. The scenarios and their facts are listed in schema/pcap-scenarios.json. See PCAP-AUTHORING.md.",
+  "description": "packs/pcap/<id>/exercise.json for a pack of type pcap. ForgeRange makes a new capture for every try, either from a built-in scenario and its options, or from the pack's own traffic recipe. The questions are templates whose {fact} names are filled in from that capture. Scenarios, their facts, and every recipe block are listed in schema/pcap-scenarios.json. See PCAP-AUTHORING.md. python tools/validate.py runs ForgeRange's own checks on it.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["scenario", "questions"],
+  "required": [
+    "questions"
+  ],
   "properties": {
     "scenario": {
       "type": "string",
-      "description": "Which kind of traffic ForgeRange makes. One of the keys in schema/pcap-scenarios.json, like arp."
+      "description": "A built-in kind of traffic: one of the keys in schema/pcap-scenarios.json, like arp. Or use traffic instead."
     },
     "options": {
       "type": "object",
       "description": "The scenario's options (see schema/pcap-scenarios.json). An int option is a number, or {\"min\": a, \"max\": b} for a new random number every try. A bool option is true or false. Options left out use their default.",
       "additionalProperties": {
         "anyOf": [
-          { "type": "boolean" },
-          { "type": "integer" },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "integer"
+          },
           {
             "type": "object",
             "additionalProperties": false,
-            "required": ["min", "max"],
-            "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } }
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer"
+              },
+              "max": {
+                "type": "integer"
+              }
+            }
           }
         ]
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "description": "A recipe: the pack's own traffic, instead of scenario + options. Hosts, random values, steps (blocks like dns, http, tcp) and the facts questions use. Every try runs it with new random addresses and values. The blocks, their frame labels and fields are in schema/pcap-scenarios.json under recipe; the rules are in PCAP-AUTHORING.md.",
+      "additionalProperties": false,
+      "required": [
+        "steps",
+        "facts"
+      ],
+      "properties": {
+        "network": {
+          "type": "string",
+          "description": "A private network like 192.168.50.0/24. Left out: a new random /24 every try (recommended)."
+        },
+        "hosts": {
+          "type": "object",
+          "description": "Host name -> {vendor, os, ip, mac, name, internet, hops}. A gateway (Cisco) is always there as \"gateway\".",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "values": {
+          "type": "object",
+          "description": "Value name -> one of {\"pick\": [...]}, {\"words\": list}, {\"number\": [low, high]}, {\"text\": template}, {\"base64\": template}, {\"hex\": bytes}. Picked again every try.",
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 80,
+          "items": {
+            "type": "object",
+            "required": [
+              "do"
+            ],
+            "properties": {
+              "do": {
+                "enum": [
+                  "arp",
+                  "ping",
+                  "traceroute",
+                  "udp",
+                  "tcp",
+                  "http",
+                  "dns",
+                  "dhcp",
+                  "tls",
+                  "noise"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+              }
+            }
+          }
+        },
+        "facts": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 80,
+          "description": "Fact name -> {kind, about, value, frame + field, frame_number, count, filter, choices}. Questions use these names.",
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
       }
     },
     "intro": {
@@ -40,7 +127,12 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "ask", "answer", "explain"],
+        "required": [
+          "id",
+          "ask",
+          "answer",
+          "explain"
+        ],
         "properties": {
           "id": {
             "type": "string",
@@ -70,8 +162,15 @@
             "maxLength": 800,
             "description": "Shown when the question closes: why that is the answer. May use any {fact}, the answer too. ForgeRange also shows the frame, field, filter and bytes."
           },
-          "points": { "type": "integer", "minimum": 1, "maximum": 5, "default": 1 },
-          "frameworks": { "$ref": "pack.schema.json#/$defs/frameworkIds" }
+          "points": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 1
+          },
+          "frameworks": {
+            "$ref": "pack.schema.json#/$defs/frameworkIds"
+          }
         }
       }
     }

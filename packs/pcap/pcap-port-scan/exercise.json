@@ -1,0 +1,153 @@
+{
+  "intro": "Download your capture and open it in Wireshark. One computer scans another for open TCP ports, one port after another. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "traffic": {
+    "hosts": {
+      "scanner": {
+        "os": "linux",
+        "vendor": "Raspberry Pi"
+      },
+      "target": {
+        "os": "windows",
+        "vendor": "Dell"
+      }
+    },
+    "values": {
+      "open": {
+        "pick": [
+          "21",
+          "22",
+          "23",
+          "25",
+          "80",
+          "443",
+          "445",
+          "3389"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "do": "noise",
+        "count": [
+          4,
+          8
+        ],
+        "kinds": [
+          "arp",
+          "dns",
+          "ping"
+        ]
+      },
+      {
+        "do": "tcp",
+        "name": "scan",
+        "from": "scanner",
+        "to": "target",
+        "port": "{n}",
+        "open": "refused",
+        "repeat": [
+          8,
+          20
+        ],
+        "gap_ms": [
+          1,
+          15
+        ]
+      },
+      {
+        "do": "tcp",
+        "name": "hit",
+        "from": "scanner",
+        "to": "target",
+        "port": "{open}",
+        "close": "rst",
+        "gap_ms": [
+          1,
+          15
+        ]
+      }
+    ],
+    "facts": {
+      "scanner_ip": {
+        "kind": "ip",
+        "frame": "scan.syn",
+        "field": "ip.src",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 0"
+      },
+      "target_ip": {
+        "kind": "ip",
+        "frame": "scan.syn",
+        "field": "ip.dst"
+      },
+      "open_port": {
+        "kind": "number",
+        "frame": "hit.syn-ack",
+        "field": "tcp.srcport",
+        "filter": "tcp.flags.syn == 1 && tcp.flags.ack == 1"
+      },
+      "closed_count": {
+        "count": {
+          "step": "scan",
+          "label": "rst"
+        },
+        "filter": "tcp.flags.reset == 1 && tcp.flags.ack == 1"
+      },
+      "rst_flags": {
+        "kind": "text",
+        "frame": "scan.rst",
+        "field": "tcp.flags"
+      },
+      "synack_frame": {
+        "frame_number": "hit.syn-ack"
+      },
+      "first_port": {
+        "kind": "number",
+        "frame": "scan.syn",
+        "field": "tcp.dstport"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "scanner",
+      "ask": "Which IP address is doing the scanning?",
+      "answer": "scanner_ip",
+      "hint": "Look for one host sending many SYNs, a few milliseconds apart.",
+      "explain": "{scanner_ip} sends SYN after SYN to {target_ip}, one port after another.",
+      "frameworks": [
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "first-port",
+      "ask": "Which port does the scan try first?",
+      "answer": "first_port",
+      "hint": "Look at the first SYN to the target.",
+      "explain": "The first SYN of the scan goes to port {first_port}."
+    },
+    {
+      "id": "closed",
+      "ask": "How many ports answered RST, ACK (closed)?",
+      "answer": "closed_count",
+      "hint": "Use a display filter and read Displayed at the bottom.",
+      "explain": "{closed_count} ports said no with RST, ACK. The filter tcp.flags.reset == 1 && tcp.flags.ack == 1 counts them in the status bar."
+    },
+    {
+      "id": "rst-flags",
+      "ask": "What is the tcp.flags value of a closed port's answer? Answer like 0x0002.",
+      "answer": "rst_flags",
+      "explain": "RST is 0x0004 and ACK is 0x0010, so a closed port answers {rst_flags}."
+    },
+    {
+      "id": "open",
+      "ask": "Which port is open?",
+      "answer": "open_port",
+      "hint": "Filter tcp.flags.syn == 1 && tcp.flags.ack == 1",
+      "explain": "Only port {open_port} answered with SYN, ACK (frame {synack_frame}). The scanner finished the handshake and then reset the connection.",
+      "points": 2,
+      "frameworks": [
+        "cte:502"
+      ]
+    }
+  ]
+}

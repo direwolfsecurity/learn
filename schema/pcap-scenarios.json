@@ -275,5 +275,602 @@
         }
       ]
     }
-  ]
+  ],
+  "recipe": {
+    "version": 1,
+    "limits": {
+      "hosts": 40,
+      "values": 60,
+      "steps": 80,
+      "repeat": 30,
+      "facts": 80,
+      "frames": 3000,
+      "message_bytes": 1400,
+      "messages": 40,
+      "template_characters": 2000
+    },
+    "vendors": [
+      "Apple",
+      "Cisco",
+      "Dell",
+      "Google",
+      "Raspberry Pi",
+      "VMware"
+    ],
+    "os": {
+      "windows": 128,
+      "linux": 64,
+      "macos": 64,
+      "cisco": 255
+    },
+    "words": {
+      "first_names": [
+        "alex",
+        "ana",
+        "ben",
+        "carlos",
+        "chen",
+        "dana",
+        "eli",
+        "fatima",
+        "grace",
+        "hiro",
+        "ivan",
+        "jada",
+        "kai",
+        "lena",
+        "maria",
+        "nadia",
+        "omar",
+        "priya",
+        "quinn",
+        "rosa",
+        "sam",
+        "tomas",
+        "uma",
+        "victor",
+        "wei",
+        "yuki",
+        "zara"
+      ],
+      "last_names": [
+        "adams",
+        "baker",
+        "chavez",
+        "diaz",
+        "evans",
+        "fischer",
+        "garcia",
+        "hughes",
+        "ivanova",
+        "jones",
+        "kim",
+        "lopez",
+        "moreno",
+        "nguyen",
+        "olsen",
+        "patel",
+        "reyes",
+        "smith",
+        "tanaka",
+        "walker"
+      ],
+      "usernames": [
+        "admin",
+        "alopez",
+        "bsmith",
+        "cdiaz",
+        "dkim",
+        "egarcia",
+        "fpatel",
+        "gnguyen",
+        "hreyes",
+        "jwalker",
+        "kmoreno",
+        "operator",
+        "rtanaka",
+        "service",
+        "support",
+        "tadams",
+        "webmaster"
+      ],
+      "passwords": [
+        "Summer2026!",
+        "Password1",
+        "letmein",
+        "qwerty123",
+        "Winter2025",
+        "dragon99",
+        "sunshine1",
+        "Welcome1!",
+        "football12",
+        "monkey123",
+        "changeme",
+        "P@ssw0rd",
+        "trustno1",
+        "iloveyou2",
+        "baseball7",
+        "hunter22",
+        "shadow88",
+        "master2026"
+      ],
+      "domains": [
+        "intranet.northwind.example",
+        "mail.northwind.example",
+        "portal.contoso.example",
+        "news.daily.example",
+        "shop.gadgets.example",
+        "cdn.static.example",
+        "api.weather.example",
+        "files.share.example",
+        "login.cloudapp.example",
+        "updates.software.example",
+        "www.library.example",
+        "video.stream.example",
+        "games.arcade.example",
+        "time.clock.example"
+      ],
+      "hostnames": [
+        "ws-101",
+        "ws-102",
+        "ws-207",
+        "laptop-14",
+        "lab-pc-03",
+        "lab-pc-11",
+        "front-desk",
+        "printer-2",
+        "nas-01",
+        "kiosk-4",
+        "camera-07",
+        "thermostat",
+        "dev-box",
+        "media-pc"
+      ],
+      "paths": [
+        "/",
+        "/index.html",
+        "/login",
+        "/admin",
+        "/about",
+        "/images/logo.png",
+        "/api/v1/status",
+        "/news/today",
+        "/shop/cart",
+        "/files/report.pdf",
+        "/search?q=router",
+        "/account/settings"
+      ],
+      "user_agents": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Safari/605.1.15",
+        "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+        "curl/8.5.0",
+        "python-requests/2.32.3",
+        "Wget/1.21.4"
+      ],
+      "web_servers": [
+        "Apache/2.4.58 (Ubuntu)",
+        "nginx/1.24.0",
+        "Microsoft-IIS/10.0",
+        "lighttpd/1.4.73",
+        "Caddy"
+      ],
+      "words": [
+        "apple",
+        "anchor",
+        "bridge",
+        "candle",
+        "castle",
+        "comet",
+        "falcon",
+        "forest",
+        "garden",
+        "harbor",
+        "island",
+        "lantern",
+        "maple",
+        "meadow",
+        "orbit",
+        "pepper",
+        "planet",
+        "river",
+        "rocket",
+        "silver",
+        "thunder",
+        "tiger",
+        "violet",
+        "willow",
+        "zebra"
+      ]
+    },
+    "blocks": {
+      "arp": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "optional": [
+          "answered"
+        ],
+        "about": "from asks who has to's IP; to replies (unless answered: false). Local hosts only.",
+        "labels": [
+          "request",
+          "reply"
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "arp.opcode",
+          "arp.src.hw_mac",
+          "arp.src.proto_ipv4",
+          "arp.dst.hw_mac",
+          "arp.dst.proto_ipv4"
+        ]
+      },
+      "ping": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "optional": [
+          "answered",
+          "count"
+        ],
+        "about": "ICMP echo, count times (default 4, 1 a second). answered: false = no replies.",
+        "labels": [
+          "request1, request2 ...",
+          "reply1, reply2 ..."
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "icmp.type",
+          "icmp.code",
+          "icmp.ident",
+          "icmp.seq"
+        ]
+      },
+      "traceroute": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "optional": [
+          "probes"
+        ],
+        "about": "Windows tracert: echo requests with TTL 1, 2, 3 ... Hop 1 is the gateway, then routers, then to answers. probes per hop: 1 to 3 (default 3).",
+        "labels": [
+          "probe<hop>-<probe>, like probe1-1",
+          "hop<hop>-<probe>: the answer (time exceeded from a router, or the echo reply from to)"
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "icmp.type",
+          "icmp.code",
+          "icmp.ident (probes)",
+          "icmp.seq (probes)"
+        ]
+      },
+      "udp": {
+        "required": [
+          "from",
+          "messages",
+          "port",
+          "to"
+        ],
+        "optional": [
+          "protocol",
+          "sport"
+        ],
+        "about": "UDP messages between from (client) and to (server) on port. Each message: from client or server, data (text) or hex, optional name, info and marks.",
+        "labels": [
+          "<message name> or data1, data2 ..."
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "udp.srcport",
+          "udp.dstport",
+          "udp.length",
+          "+ your marks"
+        ]
+      },
+      "tcp": {
+        "required": [
+          "from",
+          "port",
+          "to"
+        ],
+        "optional": [
+          "close",
+          "messages",
+          "open",
+          "protocol",
+          "sport"
+        ],
+        "about": "A TCP connection: handshake (or open: refused / filtered), messages, close (fin, server-fin, rst, none). protocol sets the Protocol column (FTP, Telnet ...).",
+        "labels": [
+          "syn",
+          "syn-ack",
+          "ack",
+          "<message name> or data1, data2 ...",
+          "ack1, ack2 ... (a bare ACK after message N)",
+          "fin",
+          "fin-ack",
+          "last-ack",
+          "rst (refused, or close: rst)",
+          "syn-retry (filtered)"
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "tcp.srcport",
+          "tcp.dstport",
+          "tcp.seq_raw",
+          "tcp.ack_raw",
+          "tcp.flags",
+          "tcp.window_size_value",
+          "tcp.options.mss_val (SYN, SYN-ACK)",
+          "tcp.payload",
+          "+ your marks"
+        ]
+      },
+      "http": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "optional": [
+          "body",
+          "close",
+          "headers",
+          "host",
+          "marks",
+          "method",
+          "path",
+          "port",
+          "reason",
+          "response_body",
+          "response_headers",
+          "response_marks",
+          "sport",
+          "status"
+        ],
+        "about": "One HTTP/1.1 request and response on its own TCP connection (port 80 unless set). A form body (Content-Type application/x-www-form-urlencoded) gets urlencoded-form fields.",
+        "labels": [
+          "syn",
+          "syn-ack",
+          "ack",
+          "<message name> or data1, data2 ...",
+          "ack1, ack2 ... (a bare ACK after message N)",
+          "fin",
+          "fin-ack",
+          "last-ack",
+          "rst (refused, or close: rst)",
+          "syn-retry (filtered)",
+          "request",
+          "response"
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "tcp.srcport",
+          "tcp.dstport",
+          "tcp.seq_raw",
+          "tcp.ack_raw",
+          "tcp.flags",
+          "tcp.window_size_value",
+          "tcp.options.mss_val (SYN, SYN-ACK)",
+          "tcp.payload",
+          "http.request.method",
+          "http.request.uri",
+          "http.request.version",
+          "http.accept",
+          "http.authorization",
+          "http.content_length_header",
+          "http.content_type",
+          "http.cookie",
+          "http.host",
+          "http.referer",
+          "http.user_agent",
+          "http.file_data",
+          "urlencoded-form.key",
+          "urlencoded-form.value",
+          "http.response.version",
+          "http.response.code",
+          "http.response.phrase",
+          "http.last_modified",
+          "http.location",
+          "http.server",
+          "http.set_cookie",
+          "http.www_authenticate",
+          "+ your marks and response_marks"
+        ]
+      },
+      "dns": {
+        "required": [
+          "from",
+          "query"
+        ],
+        "optional": [
+          "answer",
+          "nxdomain",
+          "server",
+          "ttl"
+        ],
+        "about": "A query for an A record from from to server (default the gateway), and the response. answer is an IP (default: the host whose name is the query); nxdomain: true = no such name.",
+        "labels": [
+          "query",
+          "response"
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "udp.srcport",
+          "udp.dstport",
+          "dns.id",
+          "dns.flags",
+          "dns.flags.rcode (response)",
+          "dns.qry.name",
+          "dns.qry.type",
+          "dns.resp.ttl",
+          "dns.a"
+        ]
+      },
+      "dhcp": {
+        "required": [
+          "client"
+        ],
+        "optional": [
+          "lease",
+          "server"
+        ],
+        "about": "Discover, Offer, Request, ACK: client gets its own IP from server (default the gateway). The offer and ACK carry mask, router, DNS server and lease.",
+        "labels": [
+          "discover",
+          "offer",
+          "request",
+          "ack"
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "dhcp.type",
+          "dhcp.id",
+          "dhcp.ip.your",
+          "dhcp.ip.server",
+          "dhcp.hw.mac_addr",
+          "dhcp.option.dhcp",
+          "dhcp.option.dhcp_server_id",
+          "dhcp.option.requested_ip_address",
+          "dhcp.option.ip_address_lease_time",
+          "dhcp.option.subnet_mask",
+          "dhcp.option.router",
+          "dhcp.option.domain_name_server",
+          "dhcp.option.hostname"
+        ]
+      },
+      "tls": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "optional": [
+          "close",
+          "port",
+          "records",
+          "sni",
+          "sport"
+        ],
+        "about": "TLS 1.2 to port 443: Client Hello (SNI = sni, default to's name), Server Hello, the key exchange, then records encrypted Application Data messages. Nothing inside can be read.",
+        "labels": [
+          "syn",
+          "syn-ack",
+          "ack",
+          "client-hello",
+          "server-hello",
+          "client-finish",
+          "server-finish",
+          "data1, data2 ...",
+          "ack1, ack2 ... (a bare ACK after message N)",
+          "fin",
+          "fin-ack",
+          "last-ack"
+        ],
+        "fields": [
+          "eth.dst",
+          "eth.src",
+          "eth.type",
+          "ip.len",
+          "ip.id",
+          "ip.ttl",
+          "ip.proto",
+          "ip.src",
+          "ip.dst",
+          "tcp.srcport",
+          "tcp.dstport",
+          "tcp.seq_raw",
+          "tcp.ack_raw",
+          "tcp.flags",
+          "tcp.window_size_value",
+          "tcp.options.mss_val (SYN, SYN-ACK)",
+          "tcp.payload",
+          "tls.record.content_type",
+          "tls.handshake.type",
+          "tls.handshake.extensions_server_name",
+          "tls.handshake.ciphersuite",
+          "tls.app_data"
+        ]
+      },
+      "noise": {
+        "required": [
+          "count"
+        ],
+        "optional": [
+          "kinds"
+        ],
+        "about": "count (or [low, high]) bits of other traffic (kinds: arp, dns, ping) between other hosts, spread over the whole capture. Its frames have no labels.",
+        "labels": [],
+        "fields": []
+      }
+    },
+    "common_step_keys": [
+      "do",
+      "gap_ms",
+      "name",
+      "repeat"
+    ]
+  }
 }

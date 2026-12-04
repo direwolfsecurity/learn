@@ -396,6 +396,213 @@
       "license": "CC-BY-SA-4.0",
       "path": "packs/pcap/pcap-arp-spoofing",
       "items": 7
+    },
+    {
+      "id": "pcap-dhcp",
+      "type": "pcap",
+      "title": "Read a capture: DHCP",
+      "summary": "A laptop joins the network and gets its address with DHCP: Discover, Offer, Request, ACK. Find the offered address, the server, the router, the lease time and more. A new capture every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:501",
+        "cte:503",
+        "cte:902"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "dhcp",
+        "udp"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/pcap/pcap-dhcp",
+      "items": 8
+    },
+    {
+      "id": "pcap-dns-lookups",
+      "type": "pcap",
+      "title": "Read a capture: DNS lookups",
+      "summary": "Follow DNS in a capture: which server answers, the address it gives for a name, the transaction ID, the TTL, and the name that does not exist. A new capture every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:902",
+        "cte:907"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "dns",
+        "udp"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/pcap/pcap-dns-lookups",
+      "items": 7
+    },
+    {
+      "id": "pcap-ftp-login",
+      "type": "pcap",
+      "title": "Read a capture: an FTP login",
+      "summary": "An FTP login with one wrong password and then the right one. Read the commands and reply codes, find both passwords and the server software. A new capture every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:902",
+        "cte:1006"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "ftp",
+        "passwords"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/pcap/pcap-ftp-login",
+      "items": 6
+    },
+    {
+      "id": "pcap-http-cleartext-login",
+      "type": "pcap",
+      "title": "Read a capture: a password over plain HTTP",
+      "summary": "Someone logs in to a web site over plain HTTP. Find the user name, the password, the session cookie and the web server software, and see why HTTPS matters. A new capture every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 25,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:902",
+        "cte:1006"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "http",
+        "passwords"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/pcap/pcap-http-cleartext-login",
+      "items": 8
+    },
+    {
+      "id": "pcap-ping-traceroute",
+      "type": "pcap",
+      "title": "Read a capture: ping and traceroute",
+      "summary": "Ping the gateway, ping a server on the internet, then trace the route to it. Read ICMP types, TTLs and the routers on the way. A new capture every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 25,
+      "frameworks": [
+        "cte:801",
+        "cte:901",
+        "cte:902"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "icmp",
+        "ping",
+        "traceroute"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/pcap/pcap-ping-traceroute",
+      "items": 8
+    },
+    {
+      "id": "pcap-port-scan",
+      "type": "pcap",
+      "title": "Read a capture: a port scan",
+      "summary": "Spot a TCP connect scan: who is scanning, which ports are closed (RST), and the one port that is open (SYN-ACK). A new capture every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "core",
+      "minutes": 20,
+      "frameworks": [
+        "cte:502",
+        "cte:902",
+        "cte:1006"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "tcp",
+        "scanning"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/pcap/pcap-port-scan",
+      "items": 5
+    },
+    {
+      "id": "pcap-tcp-handshake",
+      "type": "pcap",
+      "title": "Read a capture: the TCP handshake",
+      "summary": "Find a TCP connection in a capture: the three-way handshake (SYN, SYN-ACK, ACK), the ports, the sequence numbers, and the FIN that closes it. A new capture every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:501",
+        "cte:502",
+        "cte:801",
+        "cte:902"
+      ],
+      "tags": [
+        "networking",
+        "pcap",
+        "wireshark",
+        "tcp"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/pcap/pcap-tcp-handshake",
+      "items": 7
     }
   ]
 }

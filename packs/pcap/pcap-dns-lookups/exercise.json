@@ -1,0 +1,205 @@
+{
+  "intro": "Download your capture and open it in Wireshark. A computer looks up three names with DNS. One of them does not exist. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "traffic": {
+    "hosts": {
+      "pc": {
+        "os": "windows"
+      },
+      "site_a": {
+        "internet": true,
+        "name": "{name_a}"
+      },
+      "site_b": {
+        "internet": true,
+        "name": "{name_b}"
+      }
+    },
+    "values": {
+      "name_a": {
+        "pick": [
+          "mail.northwind.example",
+          "portal.contoso.example",
+          "news.daily.example",
+          "shop.gadgets.example"
+        ]
+      },
+      "name_b": {
+        "pick": [
+          "api.weather.example",
+          "files.share.example",
+          "video.stream.example",
+          "updates.software.example"
+        ]
+      },
+      "missing": {
+        "pick": [
+          "intranet.nothere.example",
+          "printer.oldoffice.example",
+          "wiki.typo.example",
+          "vpn.closed.example"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "do": "noise",
+        "count": [
+          4,
+          8
+        ],
+        "kinds": [
+          "arp",
+          "ping"
+        ]
+      },
+      {
+        "do": "dns",
+        "name": "first",
+        "from": "pc",
+        "query": "{name_a}",
+        "gap_ms": [
+          500,
+          2000
+        ]
+      },
+      {
+        "do": "dns",
+        "name": "second",
+        "from": "pc",
+        "query": "{name_b}",
+        "gap_ms": [
+          500,
+          2000
+        ]
+      },
+      {
+        "do": "dns",
+        "name": "typo",
+        "from": "pc",
+        "query": "{missing}",
+        "nxdomain": true,
+        "gap_ms": [
+          500,
+          2000
+        ]
+      }
+    ],
+    "facts": {
+      "dns_server": {
+        "kind": "ip",
+        "frame": "first.query",
+        "field": "ip.dst",
+        "filter": "dns"
+      },
+      "pc_ip": {
+        "kind": "ip",
+        "frame": "first.query",
+        "field": "ip.src",
+        "filter": "dns"
+      },
+      "name_a": {
+        "value": "{name_a}"
+      },
+      "name_b": {
+        "value": "{name_b}"
+      },
+      "a_ip": {
+        "kind": "ip",
+        "frame": "first.response",
+        "field": "dns.a",
+        "filter": "dns.qry.name == \"{name_a}\""
+      },
+      "a_ttl": {
+        "kind": "number",
+        "frame": "first.response",
+        "field": "dns.resp.ttl",
+        "filter": "dns.qry.name == \"{name_a}\""
+      },
+      "b_id": {
+        "kind": "text",
+        "frame": "second.query",
+        "field": "dns.id",
+        "filter": "dns.qry.name == \"{name_b}\""
+      },
+      "missing": {
+        "value": "{missing}",
+        "frame": "typo.response",
+        "field": "dns.qry.name",
+        "filter": "dns.flags.rcode == 3"
+      },
+      "dns_port": {
+        "kind": "number",
+        "frame": "first.query",
+        "field": "udp.dstport"
+      },
+      "query_count": {
+        "count": {
+          "label": "query"
+        },
+        "filter": "dns.flags.response == 0"
+      },
+      "a_response_frame": {
+        "frame_number": "first.response"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "server",
+      "ask": "Which IP address is the DNS server the computer asks?",
+      "answer": "dns_server",
+      "hint": "Type dns in the filter bar.",
+      "explain": "Every query goes to {dns_server}, and every response comes back from it.",
+      "frameworks": [
+        "cte:501"
+      ]
+    },
+    {
+      "id": "port",
+      "ask": "Which UDP port does the DNS server listen on?",
+      "answer": "dns_port",
+      "explain": "DNS servers listen on port {dns_port} (UDP, and TCP for big answers).",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "address",
+      "ask": "What IP address did the DNS server give for {name_a}?",
+      "answer": "a_ip",
+      "hint": "Open the response for that name and look in Answers.",
+      "explain": "Frame {a_response_frame} is the response. Its answer section says {name_a} is at {a_ip}.",
+      "points": 2
+    },
+    {
+      "id": "ttl",
+      "ask": "How many seconds may the computer keep the answer for {name_a}? (The TTL of the answer.)",
+      "answer": "a_ttl",
+      "hint": "It is in the answer, next to the address.",
+      "explain": "The answer's Time to live is {a_ttl} seconds. After that the computer must ask again."
+    },
+    {
+      "id": "transaction",
+      "ask": "What is the transaction ID of the query for {name_b}? Answer like 0x1a2b.",
+      "answer": "b_id",
+      "hint": "It is the first field of the DNS layer.",
+      "explain": "The query and its response share the ID {b_id}. That is how the computer matches them up."
+    },
+    {
+      "id": "missing",
+      "ask": "One name does not exist. Which name got a No such name answer?",
+      "answer": "missing",
+      "hint": "Try the filter dns.flags.rcode == 3",
+      "explain": "The server answered {missing} with No such name (rcode 3, NXDOMAIN).",
+      "frameworks": [
+        "cte:907"
+      ]
+    },
+    {
+      "id": "count",
+      "ask": "How many DNS queries (not responses) did the computer send?",
+      "answer": "query_count",
+      "explain": "There are {query_count} queries. The filter dns.flags.response == 0 shows only the queries."
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "intro": "Download your capture and open it in Wireshark. Someone logs in to an FTP server. The first password is wrong; the second works. Your capture is different from everyone else's, and you get a new one every time you try again.",
+  "traffic": {
+    "hosts": {
+      "pc": {
+        "os": "windows"
+      },
+      "ftp": {
+        "os": "linux",
+        "vendor": "Dell"
+      }
+    },
+    "values": {
+      "user": {
+        "words": "usernames"
+      },
+      "pass": {
+        "words": "passwords"
+      },
+      "wrong": {
+        "pick": [
+          "qwerty",
+          "123456",
+          "letmein1",
+          "admin123",
+          "spring2024"
+        ]
+      },
+      "banner": {
+        "pick": [
+          "(vsFTPd 3.0.5)",
+          "ProFTPD Server (Debian)",
+          "Microsoft FTP Service",
+          "FileZilla Server 1.8.0"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "do": "noise",
+        "count": [
+          4,
+          8
+        ],
+        "kinds": [
+          "arp",
+          "dns"
+        ]
+      },
+      {
+        "do": "tcp",
+        "name": "first",
+        "from": "pc",
+        "to": "ftp",
+        "port": 21,
+        "protocol": "FTP",
+        "gap_ms": [
+          500,
+          2000
+        ],
+        "messages": [
+          {
+            "from": "server",
+            "data": "220 {banner}\r\n",
+            "name": "banner",
+            "marks": {
+              "ftp.response.code": "220",
+              "ftp.response.arg": "{banner}"
+            }
+          },
+          {
+            "from": "client",
+            "data": "USER {user}\r\n",
+            "name": "user",
+            "marks": {
+              "ftp.request.command": "USER",
+              "ftp.request.arg": "{user}"
+            }
+          },
+          {
+            "from": "server",
+            "data": "331 Please specify the password.\r\n"
+          },
+          {
+            "from": "client",
+            "data": "PASS {wrong}\r\n",
+            "name": "pass",
+            "marks": {
+              "ftp.request.command": "PASS",
+              "ftp.request.arg": "{wrong}"
+            }
+          },
+          {
+            "from": "server",
+            "data": "530 Login incorrect.\r\n",
+            "name": "refused",
+            "marks": {
+              "ftp.response.code": "530"
+            }
+          },
+          {
+            "from": "client",
+            "data": "QUIT\r\n"
+          },
+          {
+            "from": "server",
+            "data": "221 Goodbye.\r\n"
+          }
+        ]
+      },
+      {
+        "do": "tcp",
+        "name": "second",
+        "from": "pc",
+        "to": "ftp",
+        "port": 21,
+        "protocol": "FTP",
+        "gap_ms": [
+          3000,
+          8000
+        ],
+        "messages": [
+          {
+            "from": "server",
+            "data": "220 {banner}\r\n"
+          },
+          {
+            "from": "client",
+            "data": "USER {user}\r\n"
+          },
+          {
+            "from": "server",
+            "data": "331 Please specify the password.\r\n"
+          },
+          {
+            "from": "client",
+            "data": "PASS {pass}\r\n",
+            "name": "pass",
+            "marks": {
+              "ftp.request.command": "PASS",
+              "ftp.request.arg": "{pass}"
+            }
+          },
+          {
+            "from": "server",
+            "data": "230 Login successful.\r\n",
+            "name": "ok",
+            "marks": {
+              "ftp.response.code": "230"
+            }
+          },
+          {
+            "from": "client",
+            "data": "SYST\r\n"
+          },
+          {
+            "from": "server",
+            "data": "215 UNIX Type: L8\r\n"
+          },
+          {
+            "from": "client",
+            "data": "QUIT\r\n"
+          },
+          {
+            "from": "server",
+            "data": "221 Goodbye.\r\n"
+          }
+        ]
+      }
+    ],
+    "facts": {
+      "server_ip": {
+        "kind": "ip",
+        "frame": "first.syn",
+        "field": "ip.dst",
+        "filter": "ftp"
+      },
+      "port": {
+        "kind": "number",
+        "frame": "first.syn",
+        "field": "tcp.dstport"
+      },
+      "user": {
+        "value": "{user}",
+        "frame": "first.user",
+        "field": "ftp.request.arg",
+        "filter": "ftp.request.command == \"USER\""
+      },
+      "wrong": {
+        "value": "{wrong}",
+        "frame": "first.pass",
+        "field": "ftp.request.arg",
+        "filter": "ftp.request.command == \"PASS\""
+      },
+      "right": {
+        "value": "{pass}",
+        "frame": "second.pass",
+        "field": "ftp.request.arg",
+        "filter": "ftp.request.command == \"PASS\""
+      },
+      "fail_code": {
+        "kind": "number",
+        "frame": "first.refused",
+        "field": "ftp.response.code",
+        "filter": "ftp.response.code == 530"
+      },
+      "ok_code": {
+        "kind": "number",
+        "frame": "second.ok",
+        "field": "ftp.response.code",
+        "filter": "ftp.response.code == 230"
+      },
+      "banner": {
+        "value": "{banner}",
+        "frame": "first.banner",
+        "field": "ftp.response.arg",
+        "choices": [
+          "(vsFTPd 3.0.5)",
+          "ProFTPD Server (Debian)",
+          "Microsoft FTP Service",
+          "FileZilla Server 1.8.0"
+        ],
+        "filter": "ftp.response.code == 220"
+      },
+      "right_frame": {
+        "frame_number": "second.pass"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "port",
+      "ask": "Which TCP port does the FTP server listen on for commands?",
+      "answer": "port",
+      "explain": "FTP commands use port {port}. (Port 20, or a random port, carries the files.)",
+      "frameworks": [
+        "cte:502"
+      ]
+    },
+    {
+      "id": "user",
+      "ask": "Which user name logs in?",
+      "answer": "user",
+      "hint": "Type ftp in the filter bar and read the requests.",
+      "explain": "The USER command says {user}."
+    },
+    {
+      "id": "wrong",
+      "ask": "The first password is wrong. What was it?",
+      "answer": "wrong",
+      "hint": "Look for PASS commands. There are two.",
+      "explain": "The first PASS command sends {wrong}, and the server answers {fail_code} Login incorrect."
+    },
+    {
+      "id": "fail-code",
+      "ask": "What reply code does the server send when the password is wrong?",
+      "answer": "fail_code",
+      "explain": "{fail_code} means the login failed. Codes that start with 5 are errors."
+    },
+    {
+      "id": "right",
+      "ask": "What password worked?",
+      "answer": "right",
+      "explain": "Frame {right_frame} sends PASS {right}, and the server answers {ok_code} Login successful. FTP sends passwords in plain text; SFTP or FTPS would hide them.",
+      "points": 2,
+      "frameworks": [
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "banner",
+      "ask": "Which FTP server software is it? (It says so when you connect.)",
+      "answer": "banner",
+      "hint": "Read the first thing the server sends.",
+      "explain": "The 220 greeting says {banner}."
+    }
+  ]
+}
