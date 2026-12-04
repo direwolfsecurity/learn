@@ -1,0 +1,328 @@
+{
+  "cards": [
+    {
+      "id": "l1",
+      "front": "OSI layer 1",
+      "back": "Physical\n\nThe signals themselves: voltage on copper, light in fiber, radio waves. Cables, connectors, hubs.",
+      "hint": "Things you can touch",
+      "frameworks": [
+        "cte:801",
+        "cte:601"
+      ]
+    },
+    {
+      "id": "l2",
+      "front": "OSI layer 2",
+      "back": "Data Link\n\nMoves frames between devices on the same local network, using MAC addresses. Ethernet, Wi-Fi, switches.",
+      "hint": "Switches live here",
+      "frameworks": [
+        "cte:801",
+        "cte:606"
+      ]
+    },
+    {
+      "id": "l3",
+      "front": "OSI layer 3",
+      "back": "Network\n\nMoves packets between networks, using IP addresses. Routers pick the path.",
+      "hint": "Routers live here",
+      "frameworks": [
+        "cte:801",
+        "cte:506"
+      ]
+    },
+    {
+      "id": "l4",
+      "front": "OSI layer 4",
+      "back": "Transport\n\nGets data from one program to another, using port numbers. TCP (reliable) and UDP (fast).",
+      "hint": "Ports live here",
+      "frameworks": [
+        "cte:801",
+        "cte:502"
+      ]
+    },
+    {
+      "id": "l5",
+      "front": "OSI layer 5",
+      "back": "Session\n\nStarts, keeps up and ends a conversation between two programs.",
+      "hint": "Opening and closing the conversation",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "l6",
+      "front": "OSI layer 6",
+      "back": "Presentation\n\nPuts data in a shape both sides understand: character sets, compression, encryption.",
+      "hint": "Translator",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "l7",
+      "front": "OSI layer 7",
+      "back": "Application\n\nWhere network programs talk: HTTP, DNS, SMTP, SSH. Not the app itself, but the protocol it uses.",
+      "hint": "Closest to the user",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "mnemonic",
+      "front": "A way to remember the OSI layers, 1 to 7",
+      "back": "Please Do Not Throw Sausage Pizza Away\n\nPhysical, Data Link, Network, Transport, Session, Presentation, Application.",
+      "hint": "Food",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "tcpip-layers",
+      "front": "The four layers of the TCP/IP model, bottom to top",
+      "back": "Link (Network Access), Internet, Transport, Application\n\nThe TCP/IP model is what the internet really runs on. OSI is the teaching model.",
+      "hint": "Four, not seven",
+      "frameworks": [
+        "cte:801",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "tcpip-link",
+      "front": "TCP/IP Link layer = which OSI layers?",
+      "back": "OSI layers 1 and 2\n\nPhysical and Data Link: cables, signals, Ethernet frames, MAC addresses.",
+      "hint": "The bottom two",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "tcpip-internet",
+      "front": "TCP/IP Internet layer = which OSI layer?",
+      "back": "OSI layer 3, Network\n\nIP, ICMP and routing.",
+      "hint": "Where routers work",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "tcpip-transport",
+      "front": "TCP/IP Transport layer = which OSI layer?",
+      "back": "OSI layer 4, Transport\n\nTCP and UDP.",
+      "hint": "Same name",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "tcpip-app",
+      "front": "TCP/IP Application layer = which OSI layers?",
+      "back": "OSI layers 5, 6 and 7\n\nSession, Presentation and Application, all in one.",
+      "hint": "The top three",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "pdu-l1",
+      "front": "What is data called at layer 1?",
+      "back": "Bits\n\nOnes and zeros as signals on the wire or in the air.",
+      "hint": "Smallest unit",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "pdu-l2",
+      "front": "What is data called at layer 2?",
+      "back": "A frame\n\nIt has a header with the source and destination MAC address, and a trailer that checks for errors.",
+      "hint": "Picture frame around the packet",
+      "frameworks": [
+        "cte:801",
+        "cte:606"
+      ]
+    },
+    {
+      "id": "pdu-l3",
+      "front": "What is data called at layer 3?",
+      "back": "A packet\n\nIt has a header with the source and destination IP address.",
+      "hint": "Mail with an address on it",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "pdu-l4",
+      "front": "What is data called at layer 4?",
+      "back": "A segment (TCP) or a datagram (UDP)\n\nIt has a header with the source and destination port.",
+      "hint": "TCP cuts data into pieces",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "encapsulation",
+      "front": "What is encapsulation?",
+      "back": "Each layer wraps the data from the layer above in its own header, like envelopes inside envelopes. The receiver opens them in the opposite order (de-encapsulation).",
+      "hint": "Envelopes inside envelopes",
+      "frameworks": [
+        "cte:801"
+      ]
+    },
+    {
+      "id": "addr-l2",
+      "front": "Which address does layer 2 use?",
+      "back": "A MAC address\n\n48 bits, written like 3c:52:82:1a:9f:04. Burned into the network card, but easy to change (spoof).",
+      "hint": "Hardware address",
+      "frameworks": [
+        "cte:801",
+        "cte:503"
+      ]
+    },
+    {
+      "id": "addr-l3",
+      "front": "Which address does layer 3 use?",
+      "back": "An IP address\n\nIPv4 like 192.168.1.10, or IPv6 like 2001:db8::10. It says which network and which host.",
+      "hint": "Logical address",
+      "frameworks": [
+        "cte:801",
+        "cte:503"
+      ]
+    },
+    {
+      "id": "addr-l4",
+      "front": "Which address does layer 4 use?",
+      "back": "A port number\n\n0 to 65535. It says which program on the host gets the data.",
+      "hint": "Which door on the building",
+      "frameworks": [
+        "cte:801",
+        "cte:502"
+      ]
+    },
+    {
+      "id": "dev-hub",
+      "front": "A hub works at which layer?",
+      "back": "Layer 1\n\nIt repeats every signal out every port. Everyone sees everything, so sniffing is easy.",
+      "hint": "Not smart at all",
+      "frameworks": [
+        "cte:801",
+        "cte:701"
+      ]
+    },
+    {
+      "id": "dev-switch",
+      "front": "A switch works at which layer?",
+      "back": "Layer 2\n\nIt learns which MAC address is on which port and sends frames only where they need to go. A multilayer switch can also route (layer 3).",
+      "hint": "Learns MAC addresses",
+      "frameworks": [
+        "cte:801",
+        "cte:701",
+        "cte:702"
+      ]
+    },
+    {
+      "id": "dev-router",
+      "front": "A router works at which layer?",
+      "back": "Layer 3\n\nIt moves packets between networks, using IP addresses and its routing table.",
+      "hint": "Connects networks",
+      "frameworks": [
+        "cte:801",
+        "cte:701",
+        "cte:506"
+      ]
+    },
+    {
+      "id": "dev-firewall",
+      "front": "A firewall works at which layers?",
+      "back": "Layers 3 and 4 for a basic firewall (IP addresses and ports). A next-generation firewall also looks at layer 7, the application traffic itself.",
+      "hint": "Depends how smart it is",
+      "frameworks": [
+        "cte:801",
+        "cte:1002"
+      ]
+    },
+    {
+      "id": "proto-arp",
+      "front": "ARP: what does it do, and at what layer?",
+      "back": "ARP finds the MAC address that goes with an IP address on the local network. It sits between layers 2 and 3, and most books put it at layer 2.",
+      "hint": "\"Who has 192.168.1.1?\"",
+      "frameworks": [
+        "cte:801",
+        "cte:503"
+      ]
+    },
+    {
+      "id": "proto-icmp",
+      "front": "ICMP: what is it, and at what layer?",
+      "back": "Error and test messages for IP, at layer 3. Ping and traceroute use it.",
+      "hint": "Ping",
+      "frameworks": [
+        "cte:801",
+        "cte:901"
+      ]
+    },
+    {
+      "id": "proto-tcp-udp",
+      "front": "TCP and UDP sit at which layer?",
+      "back": "Layer 4, Transport",
+      "hint": "Ports",
+      "frameworks": [
+        "cte:801",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "proto-http-dns",
+      "front": "HTTP, DNS and SSH sit at which layer?",
+      "back": "Layer 7, Application",
+      "hint": "What programs speak",
+      "frameworks": [
+        "cte:801",
+        "cte:501"
+      ]
+    },
+    {
+      "id": "sec-l1",
+      "front": "Attack at layer 1: give an example.",
+      "back": "Cutting a cable, jamming Wi-Fi, or plugging a tap or a rogue device into an open network jack. Physical security is layer 1 security.",
+      "hint": "Hands on the hardware",
+      "frameworks": [
+        "cte:801",
+        "cte:1005"
+      ]
+    },
+    {
+      "id": "sec-arp",
+      "front": "ARP spoofing attacks which layer?",
+      "back": "Layer 2\n\nThe attacker sends fake ARP replies so traffic for the gateway goes to them first (man in the middle).",
+      "hint": "Lying about MAC addresses",
+      "frameworks": [
+        "cte:801",
+        "attack:T1557.002",
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "sec-syn",
+      "front": "A SYN flood attacks which layer?",
+      "back": "Layer 4\n\nThe attacker starts thousands of TCP handshakes and never finishes them, so the server runs out of room for real connections.",
+      "hint": "Half-open handshakes",
+      "frameworks": [
+        "cte:801",
+        "attack:T1499.001",
+        "cte:1006"
+      ]
+    },
+    {
+      "id": "sec-sniff",
+      "front": "Wireshark shows you which layers?",
+      "back": "All of them that are in the capture: frames (2), packets (3), segments (4) and the application data (7), unless it is encrypted.",
+      "hint": "It peels the envelopes",
+      "frameworks": [
+        "cte:801",
+        "attack:T1040",
+        "cte:804",
+        "cte:902"
+      ]
+    }
+  ]
+}

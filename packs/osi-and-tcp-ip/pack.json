@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "osi-and-tcp-ip",
+  "type": "flashcards",
+  "title": "OSI and TCP/IP layers",
+  "summary": "The seven OSI layers, the four TCP/IP layers, what data and addresses are called at each one, which devices work where, and attacks by layer.",
+  "version": "1.0.0",
+  "level": "intro",
+  "minutes": 15,
+  "frameworks": [
+    "cte:801",
+    "cte:501",
+    "cte:503"
+  ],
+  "tags": [
+    "networking",
+    "osi",
+    "tcp-ip"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}
