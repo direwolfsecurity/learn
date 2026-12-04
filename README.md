@@ -45,7 +45,9 @@ has a newer version and updates it only when the teacher says so.
 | `catalog.json` | Every pack, made by `tools/validate.py --write`. Don't edit by hand. |
 | `packs/<id>/` | One pack. See [packs/README.md](packs/README.md) to write one. |
 | `schema/` | JSON Schemas: `pack`, `flashcards`, `catalog`. |
-| `tools/` | The checker and its tests. CI runs it on every pull request. |
+| `tools/` | The checkers and their tests. CI runs `validate.py` on every pull request; run `check_attack.py` yourself. |
+| `AUTHORING.md` | How cards are written: voice, reading level, card shape, safety, framework IDs. |
+| `AGENTS.md` | Step-by-step for an AI tool writing a pack. |
 
 ## Framework IDs
 
@@ -83,7 +85,13 @@ and flags any it does not know.
 pip install -r tools/requirements.txt
 python -m pytest -q tools/tests
 python tools/validate.py
+python tools/check_attack.py     # are the ATT&CK IDs still current? (needs internet)
 ```
+
+## Write a pack
+
+Start with [AUTHORING.md](AUTHORING.md). Using an AI tool? Point it at this repo and tell it to follow
+[AGENTS.md](AGENTS.md).
 
 ## License
 
