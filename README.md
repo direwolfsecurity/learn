@@ -16,6 +16,7 @@ In ForgeRange, students see **Learn / Practice / Compete**:
 |---|---|---|
 | [The ATT&CK tactics](packs/attack-tactics/) | intro | 20 |
 | [Defend and detect](packs/defend-and-detect/) | core | 22 |
+| [IP addressing and subnetting](packs/ip-addressing/) | core | 34 |
 | [Linux command line basics](packs/linux-command-line/) | intro | 39 |
 | [Linux folders](packs/linux-folders/) | intro | 27 |
 | [Linux for defenders](packs/linux-for-defenders/) | core | 23 |

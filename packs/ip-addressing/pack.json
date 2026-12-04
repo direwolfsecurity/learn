@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "ip-addressing",
+  "type": "flashcards",
+  "title": "IP addressing and subnetting",
+  "summary": "IPv4 and IPv6 addresses, MAC addresses, private ranges, CIDR and subnet masks, how many hosts fit, NAT and PAT, and unicast, multicast and broadcast.",
+  "version": "1.0.0",
+  "level": "core",
+  "minutes": 25,
+  "frameworks": [
+    "cte:503",
+    "cte:504"
+  ],
+  "tags": [
+    "networking",
+    "ip",
+    "subnetting"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}

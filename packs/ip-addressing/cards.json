@@ -1,0 +1,312 @@
+{
+  "cards": [
+    {
+      "id": "ipv4",
+      "front": "How big is an IPv4 address, and how is it written?",
+      "back": "32 bits, written as four numbers from 0 to 255 with dots: 192.168.1.10. Each number is 8 bits (an octet).",
+      "hint": "Four octets",
+      "frameworks": [
+        "cte:503"
+      ]
+    },
+    {
+      "id": "ipv6",
+      "front": "How big is an IPv6 address, and how is it written?",
+      "back": "128 bits, written as eight groups of four hex digits with colons: 2001:0db8:0000:0000:0000:0000:0000:0010.",
+      "hint": "Eight groups of hex",
+      "frameworks": [
+        "cte:503"
+      ]
+    },
+    {
+      "id": "ipv6-short",
+      "front": "How do you shorten an IPv6 address?",
+      "back": "Drop leading zeros in each group, and replace ONE run of all-zero groups with ::\n2001:0db8:0000:0000:0000:0000:0000:0010 becomes 2001:db8::10",
+      "hint": "The double colon",
+      "frameworks": [
+        "cte:503"
+      ]
+    },
+    {
+      "id": "mac",
+      "front": "How big is a MAC address, and how is it written?",
+      "back": "48 bits, written as six pairs of hex digits: 3c:52:82:1a:9f:04 (Windows uses dashes). The first half names the maker (the OUI).",
+      "hint": "Six hex pairs",
+      "frameworks": [
+        "cte:503"
+      ]
+    },
+    {
+      "id": "network-host",
+      "front": "An IP address has two parts. What are they?",
+      "back": "The network part (which network) and the host part (which device on it). The subnet mask or /prefix says where one ends and the other starts.",
+      "hint": "Street and house number",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "mask",
+      "front": "What does a subnet mask like 255.255.255.0 do?",
+      "back": "Its 1 bits mark the network part. 255.255.255.0 is 24 ones, so the first three octets are the network and the last octet is the host.",
+      "hint": "Ones = network",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "cidr",
+      "front": "What does /24 mean in 192.168.1.0/24?",
+      "back": "CIDR notation: the first 24 bits are the network. It means the same as the mask 255.255.255.0.",
+      "hint": "Count the ones",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "masks-list",
+      "front": "/8, /16, /24: what are their masks?",
+      "back": "/8 = 255.0.0.0\n/16 = 255.255.0.0\n/24 = 255.255.255.0",
+      "hint": "One 255 for each 8 bits",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "mask-values",
+      "front": "Which numbers can one octet of a subnet mask be?",
+      "back": "0, 128, 192, 224, 240, 248, 252, 254, 255. Each one adds one more 1 bit from the left.",
+      "hint": "128, 64, 32... added up",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "hosts-formula",
+      "front": "How many usable hosts fit in a subnet?",
+      "back": "2 to the power of the host bits, minus 2. The first address is the network address and the last is the broadcast address.",
+      "hint": "2^h - 2",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "hosts-24",
+      "front": "How many usable hosts in a /24?",
+      "back": "254\n(32 - 24 = 8 host bits; 2^8 = 256; 256 - 2 = 254)",
+      "hint": "8 host bits",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "hosts-25",
+      "front": "How many usable hosts in a /25?",
+      "back": "126\n(7 host bits; 2^7 = 128; 128 - 2 = 126). Mask 255.255.255.128.",
+      "hint": "Half of a /24",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "hosts-26",
+      "front": "How many usable hosts in a /26?",
+      "back": "62\n(6 host bits; 64 - 2). Mask 255.255.255.192.",
+      "hint": "A quarter of a /24",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "hosts-27",
+      "front": "How many usable hosts in a /27?",
+      "back": "30\n(5 host bits; 32 - 2). Mask 255.255.255.224.",
+      "hint": "32 addresses",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "hosts-28",
+      "front": "How many usable hosts in a /28?",
+      "back": "14\n(4 host bits; 16 - 2). Mask 255.255.255.240.",
+      "hint": "16 addresses",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "hosts-30",
+      "front": "How many usable hosts in a /30, and what is it used for?",
+      "back": "2\n(2 host bits; 4 - 2). Mask 255.255.255.252. Used for a link between two routers.",
+      "hint": "Point to point",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "network-addr",
+      "front": "192.168.1.77/26: what is its network address?",
+      "back": "192.168.1.64\nA /26 makes blocks of 64: .0, .64, .128, .192. 77 falls in the block that starts at 64.",
+      "hint": "Blocks of 64",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "broadcast-addr",
+      "front": "192.168.1.77/26: what is its broadcast address?",
+      "back": "192.168.1.127\nThe block is .64 to .127. The last address is the broadcast. Usable hosts: .65 to .126.",
+      "hint": "One before the next block",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "block-size",
+      "front": "Quick trick: how big is each subnet block?",
+      "back": "256 minus the interesting mask octet. Mask 255.255.255.224: 256 - 224 = 32, so the blocks start at .0, .32, .64, .96...",
+      "hint": "256 minus the mask",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "same-subnet",
+      "front": "Are 10.1.1.20/27 and 10.1.1.40/27 on the same subnet?",
+      "back": "No. /27 blocks are 32 wide: .0-.31 and .32-.63. 20 is in the first, 40 in the second, so they need a router to talk.",
+      "hint": "Check the blocks",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "private",
+      "front": "The three private IPv4 ranges",
+      "back": "10.0.0.0/8\n172.16.0.0/12 (172.16.0.0 to 172.31.255.255)\n192.168.0.0/16\nThey are not routed on the internet, so NAT is needed to get out.",
+      "hint": "RFC 1918",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "loopback",
+      "front": "127.0.0.1 and ::1",
+      "back": "Loopback: the computer talking to itself. Traffic never leaves the machine. Also called localhost.",
+      "hint": "Me, myself",
+      "frameworks": [
+        "cte:503"
+      ]
+    },
+    {
+      "id": "apipa",
+      "front": "169.254.0.0/16",
+      "back": "APIPA / link-local: a PC gives itself one of these when DHCP doesn't answer. It can talk only to its local network.",
+      "hint": "No DHCP answer",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "classful",
+      "front": "Classful vs classless addressing",
+      "back": "Old classful rules fixed the mask by the first number (Class A /8, B /16, C /24). Classless (CIDR) lets you use any prefix length. Today everything is classless.",
+      "hint": "The old way",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "class-ranges",
+      "front": "Class A, B and C: what were the first-octet ranges?",
+      "back": "A: 1-126 (/8)\nB: 128-191 (/16)\nC: 192-223 (/24)\n(127 is loopback; D 224-239 is multicast.)",
+      "hint": "Still on tests",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "public-private",
+      "front": "Public vs private IP address",
+      "back": "A public address is unique on the whole internet. A private address (10.x, 172.16-31.x, 192.168.x) can be reused in every home and school, behind NAT.",
+      "hint": "Internet vs inside",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "nat",
+      "front": "What does NAT do?",
+      "back": "Network Address Translation: the router swaps private inside addresses for a public one on the way out, and swaps them back on the way in.",
+      "hint": "Address swap",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "pat",
+      "front": "What is PAT (NAT overload)?",
+      "back": "Many inside devices share ONE public address. The router keeps them apart by giving each connection its own port number. It is what home routers do.",
+      "hint": "Many to one, by port",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "snat",
+      "front": "What is SNAT?",
+      "back": "Source NAT: changing the SOURCE address of outgoing traffic (that is what PAT does). Its opposite, DNAT or port forwarding, changes the DESTINATION so outsiders can reach an inside server.",
+      "hint": "Source vs destination",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "unicast",
+      "front": "Unicast",
+      "back": "One sender to one receiver. Most traffic: browsing, SSH, file copies.",
+      "hint": "One to one",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "broadcast",
+      "front": "Broadcast",
+      "back": "One sender to every device on the local network (for example 192.168.1.255, or ff:ff:ff:ff:ff:ff). ARP and DHCP use it. Routers don't forward broadcasts.",
+      "hint": "One to all",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "multicast",
+      "front": "Multicast",
+      "back": "One sender to a group of receivers who asked to join (IPv4 224.0.0.0 to 239.255.255.255). Used for video streams and routing protocols. IPv6 uses multicast instead of broadcast.",
+      "hint": "One to many who signed up",
+      "frameworks": [
+        "cte:504"
+      ]
+    },
+    {
+      "id": "gateway",
+      "front": "What is the default gateway?",
+      "back": "The router a device sends traffic to when the destination is NOT on its own subnet. Wrong gateway = can reach the local network but not the internet.",
+      "hint": "The way out",
+      "frameworks": [
+        "cte:504",
+        "cte:907"
+      ]
+    },
+    {
+      "id": "dhcp-dora",
+      "front": "DHCP's four steps (DORA)",
+      "back": "Discover (client broadcasts: anyone?)\nOffer (server: here's an address)\nRequest (client: I'll take it)\nAcknowledge (server: it's yours)",
+      "hint": "D-O-R-A",
+      "frameworks": [
+        "cte:501",
+        "cte:504"
+      ]
+    }
+  ]
+}
