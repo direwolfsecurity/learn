@@ -7,6 +7,7 @@
       "title": "The ATT&CK tactics",
       "summary": "The 15 tactics of MITRE ATT&CK Enterprise: the attacker's goal at each step, in plain words, with an example of each.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 15,
       "frameworks": [
@@ -32,6 +33,11 @@
         "mitre",
         "threats"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/attack-tactics",
       "items": 20
     },
@@ -41,6 +47,7 @@
       "title": "Defend and detect",
       "summary": "Common attacks, each with how to stop it and how to spot it. Uses ATT&CK techniques and mitigations.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "core",
       "minutes": 25,
       "frameworks": [
@@ -55,6 +62,11 @@
         "blue-team",
         "attack"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/defend-and-detect",
       "items": 22
     },
@@ -64,6 +76,7 @@
       "title": "IP addressing and subnetting",
       "summary": "IPv4 and IPv6 addresses, MAC addresses, private ranges, CIDR and subnet masks, how many hosts fit, NAT and PAT, and unicast, multicast and broadcast.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "core",
       "minutes": 25,
       "frameworks": [
@@ -75,6 +88,11 @@
         "ip",
         "subnetting"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/ip-addressing",
       "items": 34
     },
@@ -84,6 +102,7 @@
       "title": "Linux command line basics",
       "summary": "The everyday Linux commands: moving around, files, permissions, networking, programs and packages, with their most-used options.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 20,
       "frameworks": [
@@ -96,6 +115,11 @@
         "linux",
         "command-line"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/linux-command-line",
       "items": 39
     },
@@ -105,6 +129,7 @@
       "title": "Linux folders",
       "summary": "The Linux folder tree: where the system, programs, settings, users, logs and temporary files live, and the files defenders check first.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 15,
       "frameworks": [
@@ -115,6 +140,11 @@
         "linux",
         "file-system"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/linux-folders",
       "items": 27
     },
@@ -124,6 +154,7 @@
       "title": "Linux for defenders",
       "summary": "Commands a defender uses on a Linux box: who is logged in, what is running, what is listening, what changed, and where the logs are.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "core",
       "minutes": 20,
       "frameworks": [
@@ -138,6 +169,11 @@
         "defense",
         "logs"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/linux-for-defenders",
       "items": 23
     },
@@ -147,6 +183,7 @@
       "title": "OSI and TCP/IP layers",
       "summary": "The seven OSI layers, the four TCP/IP layers, what data and addresses are called at each one, which devices work where, and attacks by layer.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 15,
       "frameworks": [
@@ -159,6 +196,11 @@
         "osi",
         "tcp-ip"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/osi-and-tcp-ip",
       "items": 33
     },
@@ -168,6 +210,7 @@
       "title": "Ports and services",
       "summary": "Match common port numbers to the services that use them, and learn why each one matters to attackers and defenders.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 15,
       "frameworks": [
@@ -181,6 +224,11 @@
         "ports",
         "recon"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/ports-and-services",
       "items": 27
     },
@@ -190,6 +238,7 @@
       "title": "Recon and scanning",
       "summary": "Passive and active recon, nmap's most-used options, port states, and how to read a scan. Only scan networks you have permission to scan.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "core",
       "minutes": 20,
       "frameworks": [
@@ -203,6 +252,11 @@
         "nmap",
         "scanning"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/recon-and-scanning",
       "items": 27
     },
@@ -212,6 +266,7 @@
       "title": "Service to port",
       "summary": "The reverse of Ports and services: see the service, name its port.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 10,
       "frameworks": [
@@ -223,6 +278,11 @@
         "ports",
         "recon"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/service-ports",
       "items": 24
     },
@@ -232,6 +292,7 @@
       "title": "Windows command line basics",
       "summary": "ipconfig, ping, tracert, arp, netstat, nslookup, net and friends, with their most-used switches. Many of them are also what attackers run first after getting in.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 20,
       "frameworks": [
@@ -245,6 +306,11 @@
         "command-line",
         "networking"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/windows-command-line",
       "items": 39
     },
@@ -254,6 +320,7 @@
       "title": "Windows folders",
       "summary": "Where Windows keeps the system, programs, user files, settings, logs and evidence, and the shortcuts (%APPDATA%...) that point to them.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 15,
       "frameworks": [
@@ -265,6 +332,11 @@
         "file-system",
         "forensics"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/flashcards/windows-folders",
       "items": 22
     },
@@ -274,6 +346,7 @@
       "title": "Read a capture: ARP",
       "summary": "Open a packet capture in Wireshark and find ARP requests and replies: who asked, who answered, which MAC addresses, and which question never got an answer. A new capture every try.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "intro",
       "minutes": 20,
       "frameworks": [
@@ -287,6 +360,11 @@
         "wireshark",
         "arp"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/pcap/pcap-arp-basics",
       "items": 10
     },
@@ -296,6 +374,7 @@
       "title": "Read a capture: ARP spoofing",
       "summary": "Find an ARP spoofing attack in a packet capture: which IP address is claimed twice, the real MAC, the attacker's MAC and IP, and the victim. Do Read a capture: ARP first. A new capture every try.",
       "version": "1.0.0",
+      "released": "2026-12-04",
       "level": "core",
       "minutes": 25,
       "frameworks": [
@@ -310,6 +389,11 @@
         "arp",
         "spoofing"
       ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
       "path": "packs/pcap/pcap-arp-spoofing",
       "items": 7
     }

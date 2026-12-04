@@ -5,6 +5,7 @@
   "title": "Linux command line basics",
   "summary": "The everyday Linux commands: moving around, files, permissions, networking, programs and packages, with their most-used options.",
   "version": "1.0.0",
+  "released": "2026-12-04",
   "level": "intro",
   "minutes": 20,
   "frameworks": [
@@ -19,5 +20,14 @@
   ],
   "authors": [
     "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
   ]
 }

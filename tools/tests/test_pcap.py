@@ -22,7 +22,9 @@ def write(path: Path, data: object) -> None:
 
 def pack() -> dict:
     return {"schema": 1, "id": "test-arp", "type": "pcap", "title": "Test ARP", "summary": "Only for the tests.",
-            "version": "1.0.0", "level": "intro", "minutes": 5, "frameworks": ["cte:902"]}
+            "version": "1.0.0", "level": "intro", "minutes": 5, "frameworks": ["cte:902"],
+            "released": "2026-12-04", "publisher": "Test School",
+            "changes": [{"version": "1.0.0", "date": "2026-12-04", "notes": "First release."}]}
 
 
 def exercise() -> dict:

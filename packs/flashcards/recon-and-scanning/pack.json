@@ -5,6 +5,7 @@
   "title": "Recon and scanning",
   "summary": "Passive and active recon, nmap's most-used options, port states, and how to read a scan. Only scan networks you have permission to scan.",
   "version": "1.0.0",
+  "released": "2026-12-04",
   "level": "core",
   "minutes": 20,
   "frameworks": [
@@ -20,5 +21,14 @@
   ],
   "authors": [
     "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
   ]
 }

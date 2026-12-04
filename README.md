@@ -48,7 +48,35 @@ No internet on the range? Download a release's `.zip` from the Releases page
 (or **Code → Download ZIP**), carry it over, and upload it in the Content library.
 
 **Releases** are git tags (`v0.1.0`, `v0.2.0`, ...). ForgeRange shows when a loaded pack
-has a newer version and updates it only when the teacher says so.
+has a newer version, with its change notes, and updates it only when the teacher says so.
+
+Every pack says who put it out and when, like any published content: `publisher`, `authors`,
+`version`, `released`, `license` and `changes` (what changed in each version). See [packs/README.md](packs/README.md).
+
+## Your own packs
+
+Teachers can write their own packs (by hand, or with an AI tool: point it at [AGENTS.md](AGENTS.md)) and
+use them in their own ForgeRange. Two ways, pick one:
+
+**Keep them for your classroom.** Nothing comes back to Dire Wolf.
+
+1. **Fork** this repo on GitHub (it must stay public: ForgeRange downloads it without a login).
+   Or just download it and work in a folder on your computer.
+2. Write packs in your copy. Set `publisher` to your school or your name, and map packs to **your own**
+   task list in `frameworks/` with your own key (the `cte:` list is Pennsylvania's). Run the checks in [AGENTS.md](AGENTS.md).
+3. Load them into your ForgeRange, either way:
+   - **From your fork:** on the ForgeRange server, set `FORGERANGE_LEARN_REPO=yourname/learn` in
+     `/opt/forgerange/.env` and restart (`sudo systemctl restart forgerange`). The Content library then lists your
+     fork's releases (tags) and `main`. Dire Wolf's packs stay in your fork, so you keep getting them: pull our
+     changes into your fork (GitHub's **Sync fork** button) whenever you like.
+   - **As a zip:** zip your repo folder (it must contain `packs/`) and use **Upload a release zip** in the Content library.
+     Works with no internet and no GitHub account.
+4. Bump `version` and add to `changes` whenever you change a pack, so ForgeRange offers the update.
+
+**Share them with everyone.** Open a pull request here (see [AGENTS.md](AGENTS.md)): one pack, CC BY-SA 4.0,
+`publisher` `Dire Wolf Security`, and you in `authors`. Once it is in a release, every ForgeRange can load it.
+
+Pack ids must be unique on a server: if you load your own packs and ours, don't reuse one of our ids for a different pack.
 
 ## Layout
 
