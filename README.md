@@ -48,7 +48,18 @@ Write them as `framework:ID`, using MITRE's own ID:
 | `capec:` | CAPEC | `capec:CAPEC-66` |
 | `cwe:` | CWE | `cwe:CWE-79` |
 
-The checker tests the format. ForgeRange checks each ID against the MITRE catalogs it has loaded
+**Your own frameworks.** Any other short lowercase key works too, for a framework you load into
+ForgeRange yourself from a CSV (**Frameworks → Add a framework**): a state task list, a course outline,
+certification objectives. A card can list MITRE IDs and your own side by side.
+
+| Prefix | Framework | Examples |
+|---|---|---|
+| `cte:` | The CTE competency task list for Computer Systems Networking and Telecommunications (CIP 11.0901), by task number | `cte:502` (common TCP and UDP ports), `cte:1006` (common security threats) |
+
+To report on `cte:` IDs, load the task list into ForgeRange with the key `cte`.
+If your program uses a different list, give it its own key.
+
+The checker tests the format. ForgeRange checks each ID against the catalogs it has loaded
 and flags any it does not know.
 
 ## Check your work

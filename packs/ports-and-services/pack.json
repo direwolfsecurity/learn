@@ -7,7 +7,18 @@
   "version": "1.0.0",
   "level": "intro",
   "minutes": 15,
-  "frameworks": ["attack:T1046", "attack:TA0007"],
-  "tags": ["networking", "ports", "recon"],
-  "authors": ["Tim Rosenberg"]
+  "frameworks": [
+    "attack:T1046",
+    "attack:TA0007",
+    "cte:501",
+    "cte:502"
+  ],
+  "tags": [
+    "networking",
+    "ports",
+    "recon"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
 }

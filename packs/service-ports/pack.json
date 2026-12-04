@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "service-ports",
+  "type": "flashcards",
+  "title": "Service to port",
+  "summary": "The reverse of Ports and services: see the service, name its port.",
+  "version": "1.0.0",
+  "level": "intro",
+  "minutes": 10,
+  "frameworks": [
+    "attack:T1046",
+    "cte:502"
+  ],
+  "tags": [
+    "networking",
+    "ports",
+    "recon"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ]
+}
