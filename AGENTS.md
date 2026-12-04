@@ -1,12 +1,12 @@
 # Instructions for AI tools
 
-You are helping write learning content for this repo: flash card packs and packet capture (PCAP)
-exercises for a high school computer networking and security class. This file is your checklist.
+You are helping write learning content for this repo: flash card packs, packet capture (PCAP)
+exercises and network map exercises for a high school computer networking and security class. This file is your checklist.
 Read these first, in order:
 
 1. [AUTHORING.md](AUTHORING.md): how cards are written (voice, reading level, card shape, safety, framework IDs).
 2. [packs/README.md](packs/README.md): the file format and the rules that protect student progress.
-   For a PCAP exercise, also [PCAP-AUTHORING.md](PCAP-AUTHORING.md).
+   For a PCAP exercise, also [PCAP-AUTHORING.md](PCAP-AUTHORING.md). For a network map, [NETMAP-AUTHORING.md](NETMAP-AUTHORING.md).
 3. [README.md](README.md): framework ID prefixes and the list of packs that exist.
 4. Two finished packs, as examples of the style: `packs/flashcards/ports-and-services/` and `packs/flashcards/defend-and-detect/`.
 
@@ -74,6 +74,26 @@ example in `packs/pcap/` that is close to what the teacher wants, then:
    in every seed. Fix anything that could mean two things.
 6. **Add the pack** to the "Packet capture exercises" table in README.md.
 
+## Making a network map exercise
+
+A network map is a pack of type `netmap` (`packs/netmap/<id>/pack.json` and `map.json`). Read
+[NETMAP-AUTHORING.md](NETMAP-AUTHORING.md) and the example closest to what the teacher wants
+(`netmap-home-network`, `netmap-team-network` to read; `netmap-build-dmz` to build), then:
+
+1. **Pick the mode.** `read` for questions about a map (gateway, mask, network and broadcast addresses,
+   DNS, zones, which device has an address). `build` for dragging parts into zones and cabling them.
+2. **Keep it classroom sized**: an edge, a firewall, a DMZ, team or home networks. No campus, MAN or WAN.
+   Inside networks use private addresses; anything "on the Internet" uses 198.51.100.0/24, 203.0.113.0/24
+   or 192.0.2.0/24. Never real addresses of a school, company or home.
+3. **Read maps: make every try different.** Put `values` in network `cidr`s (`192.168.{team}.0/{size}`),
+   use `{"min": a, "max": b}` hosts, mark the student's device `"you": true`.
+   Then `python tools/validate.py --facts <id>` lists every fact you can ask about.
+4. **Write the questions** (read) or **goals** (build). An `answer` is a fact NAME (`you.gateway`); a
+   `device` fact is answered by clicking the map. A build map needs a `solution` that meets every goal.
+5. **Run the checks** (below), then `python tools/validate.py --show <id> --seed N` for a few seeds and read
+   every question as a student would. The engine is ForgeRange's own (`tools/netmapkit/`).
+6. **Add the pack** to the "Network maps" table in README.md.
+
 ## Changing an existing pack
 
 - **Never change an `id`**, of a pack, a card or a question. Student progress is stored under it.
@@ -89,4 +109,4 @@ example in `packs/pcap/` that is close to what the teacher wants, then:
 - Don't add SVG pictures, HTML, or links in card text.
 - Don't add real names, school names, student data, passwords or real internal addresses.
 - Don't change `schema/` or `tools/` unless the teacher asks: ForgeRange reads the same format.
-  `schema/pcap-scenarios.json` and `tools/pcapkit/` are made by ForgeRange; never edit them.
+  `schema/pcap-scenarios.json`, `tools/pcapkit/` and `tools/netmapkit/` are made by ForgeRange; never edit them.

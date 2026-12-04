@@ -32,9 +32,10 @@
     "type": {
       "enum": [
         "flashcards",
-        "pcap"
+        "pcap",
+        "netmap"
       ],
-      "description": "flashcards: cards.json. pcap: exercise.json, a packet capture made new for every try, with questions (see PCAP-AUTHORING.md)."
+      "description": "flashcards: cards.json. pcap: exercise.json, a packet capture made new for every try, with questions (see PCAP-AUTHORING.md). netmap: map.json, a network map to read (new addresses every try) or to build (see NETMAP-AUTHORING.md)."
     },
     "title": {
       "type": "string",

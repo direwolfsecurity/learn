@@ -6,6 +6,10 @@
                                         # one real try of a PCAP exercise: frames, questions, answers
     python tools/validate.py --show pcap-arp-basics --seed 7 --out try7.pcap
                                         # another try, and save its capture for Wireshark
+    python tools/validate.py --show netmap-team-network --seed 3
+                                        # one try of a network map: addresses, questions, answers
+    python tools/validate.py --facts netmap-team-network
+                                        # every {fact} a read map's questions can use
 
 Exit code 0 = all good, 1 = something to fix (listed).
 """
@@ -19,6 +23,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from packs import ROOT, catalog_text, check_all, load_json  # noqa: E402
+from netmap import facts as map_facts  # noqa: E402
+from netmap import sample as map_sample  # noqa: E402
 from pcap import sample  # noqa: E402
 
 
@@ -26,10 +32,21 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help="rewrite catalog.json from the packs")
     parser.add_argument("--root", type=Path, default=ROOT, help="repo folder (for tests)")
-    parser.add_argument("--show", metavar="PACK", help="make one try of a PCAP exercise and print it")
+    parser.add_argument("--show", metavar="PACK", help="make one try of a PCAP exercise or network map and print it")
+    parser.add_argument("--facts", metavar="PACK", help="list every fact a network map's questions can use")
     parser.add_argument("--seed", type=int, default=1, help="with --show: which try (any number)")
     parser.add_argument("--out", type=Path, help="with --show: also write the capture (.pcap) here")
     args = parser.parse_args()
+
+    if args.facts or (args.show and (args.root / "packs" / "netmap" / args.show / "map.json").is_file()):
+        found = args.root / "packs" / "netmap" / (args.facts or args.show) / "map.json"
+        if not found.is_file():
+            print(f"ERROR no network map {args.facts!r} (looked for {found})")
+            return 1
+        doc = load_json(found)
+        text = map_facts(doc, args.seed) if args.facts else map_sample(doc, args.seed)
+        print(text)
+        return 1 if text.startswith("ERROR") else 0
 
     if args.show:
         found = sorted((args.root / "packs").glob(f"*/{args.show}/exercise.json"))

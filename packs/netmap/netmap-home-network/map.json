@@ -1,0 +1,93 @@
+{
+  "mode": "read",
+  "intro": "A home network like the one many of us have: the Internet provider's line, one home router that also does Wi-Fi, and the devices in the house. You are the laptop with the ring. Every try has new addresses.",
+  "values": {
+    "home": { "pick": [0, 1, 10, 50, 68, 100] },
+    "wan": { "min": 2, "max": 250 }
+  },
+  "zones": [
+    { "id": "internet", "name": "Internet", "area": [0, 0, 4, 8] },
+    { "id": "home", "name": "Home", "area": [4, 0, 8, 8] }
+  ],
+  "networks": [
+    { "id": "isp-net", "name": "Internet provider", "cidr": "198.51.100.0/24" },
+    { "id": "home-net", "name": "Home", "cidr": "192.168.{home}.0/24" }
+  ],
+  "devices": [
+    { "id": "internet", "kind": "internet", "name": "Internet", "at": [1, 1] },
+    { "id": "isp", "kind": "router", "name": "Provider", "at": [1, 4],
+      "ports": [ { "net": "isp-net", "host": 1 } ] },
+    { "id": "router", "kind": "router", "name": "Home router", "at": [5, 4],
+      "ports": [ { "net": "isp-net", "host": "{wan}" }, { "net": "home-net", "host": 1 } ] },
+    { "id": "wifi", "kind": "wireless", "name": "Wi-Fi", "at": [8, 2] },
+    { "id": "laptop", "kind": "laptop", "name": "Laptop", "at": [10, 1], "you": true, "dns": "router",
+      "ports": [ { "net": "home-net", "host": { "min": 100, "max": 199 } } ] },
+    { "id": "tv", "kind": "iot", "name": "Smart TV", "at": [10, 3], "dns": "router",
+      "ports": [ { "net": "home-net", "host": { "min": 100, "max": 199 } } ] },
+    { "id": "desktop", "kind": "pc", "name": "Desktop", "at": [8, 6], "dns": "router",
+      "ports": [ { "net": "home-net", "host": { "min": 100, "max": 199 } } ] },
+    { "id": "printer", "kind": "printer", "name": "Printer", "at": [10, 6],
+      "ports": [ { "net": "home-net", "host": { "min": 2, "max": 99 } } ] }
+  ],
+  "links": [
+    ["internet", "isp"], ["isp", "router"], ["router", "wifi"], ["wifi", "laptop"], ["wifi", "tv"],
+    ["router", "desktop"], ["router", "printer"]
+  ],
+  "questions": [
+    {
+      "id": "default-gateway",
+      "ask": "You are the {you.name}. What is your default gateway?",
+      "answer": "you.gateway",
+      "hint": "The Wi-Fi only carries your traffic to the device that can reach other networks. Use that device's address on the Home network.",
+      "explain": "The {you.gateway_device} is the only way from {home-net.cidr} to the Internet. Its home address, {you.gateway}, is your default gateway.",
+      "frameworks": ["cte:504", "cte:506", "cte:803"]
+    },
+    {
+      "id": "click-gateway",
+      "ask": "Click the device that is your default gateway.",
+      "answer": "you.gateway_device",
+      "hint": "The Wi-Fi box passes frames along but does not route.",
+      "explain": "The {you.gateway_device} joins the Home network to the provider's network, so it is everyone's gateway.",
+      "frameworks": ["cte:701", "cte:704"]
+    },
+    {
+      "id": "dns-server",
+      "ask": "Home routers often answer DNS questions too. Your laptop is set to use the {you.dns_device} for DNS. What DNS server address is in its settings?",
+      "answer": "you.dns",
+      "hint": "Use the router's address on the network your laptop is on.",
+      "explain": "Your laptop sends DNS questions to {you.dns}, the router's home address. The router asks the Internet for you.",
+      "frameworks": ["cte:501", "cte:803"]
+    },
+    {
+      "id": "public-address",
+      "ask": "Websites don't see your laptop's private address. What address do they see your home coming from?",
+      "answer": "router.isp-net.ip",
+      "hint": "Look for the router's address that is NOT in 192.168.x.x.",
+      "explain": "The router swaps your private address for its own public one, {router.isp-net.ip} (that swap is NAT). Every device in the house shares it.",
+      "frameworks": ["cte:504"]
+    },
+    {
+      "id": "click-printer",
+      "ask": "You want to print. The printer's setup sheet says {printer.ip}. Click the printer on the map.",
+      "answer": "printer.device",
+      "hint": "Match the address under each device.",
+      "explain": "{printer.ip} belongs to the {printer.name}. It is on your own network, so your print job goes straight to it with no router.",
+      "frameworks": ["cte:212", "cte:803"]
+    },
+    {
+      "id": "home-hosts",
+      "ask": "Your home network is {home-net.cidr}. How many devices could it hold at most?",
+      "answer": "home-net.hosts",
+      "hint": "A /24 leaves 8 host bits. 2 to the 8th, minus the network and broadcast addresses.",
+      "explain": "256 addresses, minus {home-net.network} (the network) and {home-net.broadcast} (the broadcast), is {home-net.hosts}.",
+      "frameworks": ["cte:504"]
+    },
+    {
+      "id": "tv-zone",
+      "ask": "Is the {tv.name} in the Home zone or on the Internet?",
+      "answer": "tv.zone",
+      "explain": "The {tv.name} has a private 192.168 address, so it lives in the Home zone, behind the router.",
+      "frameworks": ["cte:504"]
+    }
+  ]
+}
