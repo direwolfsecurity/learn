@@ -74,14 +74,15 @@ use them in their own ForgeRange. Two ways, pick one:
 3. Load them into your ForgeRange, either way:
    - **From your fork:** on the ForgeRange server, set `FORGERANGE_LEARN_REPO=yourname/learn` in
      `/opt/forgerange/.env` and restart (`sudo systemctl restart forgerange`). The Content library then lists your
-     fork's releases (tags) and `main`. Dire Wolf's packs stay in your fork, so you keep getting them: pull our
+     fork's releases (tags), `main`, and its other branches, so you can try new packs from a branch before
+     you merge them. Dire Wolf's packs stay in your fork, so you keep getting them: pull our
      changes into your fork (GitHub's **Sync fork** button) whenever you like.
    - **As a zip:** zip your repo folder (it must contain `packs/`) and use **Upload a release zip** in the Content library.
      Works with no internet and no GitHub account.
 4. Bump `version` and add to `changes` whenever you change a pack, so ForgeRange offers the update.
 
 **Share them with everyone.** Open a pull request here (see [AGENTS.md](AGENTS.md)): one pack, CC BY-SA 4.0,
-`publisher` `Dire Wolf Security`, and you in `authors`. Once it is in a release, every ForgeRange can load it.
+`publisher` `Dire Wolf Security`, and you stay in `authors` (you keep the credit). Once it is in a release, every ForgeRange can load it.
 
 Pack ids must be unique on a server: if you load your own packs and ours, don't reuse one of our ids for a different pack.
 
