@@ -16,18 +16,18 @@ In ForgeRange, students see **Learn / Practice / Compete**:
 
 | Pack | Level | Cards |
 |---|---|---|
-| [The ATT&CK tactics](packs/attack-tactics/) | intro | 20 |
-| [Defend and detect](packs/defend-and-detect/) | core | 22 |
-| [IP addressing and subnetting](packs/ip-addressing/) | core | 34 |
-| [Linux command line basics](packs/linux-command-line/) | intro | 39 |
-| [Linux folders](packs/linux-folders/) | intro | 27 |
-| [Linux for defenders](packs/linux-for-defenders/) | core | 23 |
-| [OSI and TCP/IP layers](packs/osi-and-tcp-ip/) | intro | 33 |
-| [Ports and services](packs/ports-and-services/) | intro | 27 |
-| [Recon and scanning](packs/recon-and-scanning/) | core | 27 |
-| [Service to port](packs/service-ports/) | intro | 24 |
-| [Windows command line basics](packs/windows-command-line/) | intro | 39 |
-| [Windows folders](packs/windows-folders/) | intro | 22 |
+| [The ATT&CK tactics](packs/flashcards/attack-tactics/) | intro | 20 |
+| [Defend and detect](packs/flashcards/defend-and-detect/) | core | 22 |
+| [IP addressing and subnetting](packs/flashcards/ip-addressing/) | core | 34 |
+| [Linux command line basics](packs/flashcards/linux-command-line/) | intro | 39 |
+| [Linux folders](packs/flashcards/linux-folders/) | intro | 27 |
+| [Linux for defenders](packs/flashcards/linux-for-defenders/) | core | 23 |
+| [OSI and TCP/IP layers](packs/flashcards/osi-and-tcp-ip/) | intro | 33 |
+| [Ports and services](packs/flashcards/ports-and-services/) | intro | 27 |
+| [Recon and scanning](packs/flashcards/recon-and-scanning/) | core | 27 |
+| [Service to port](packs/flashcards/service-ports/) | intro | 24 |
+| [Windows command line basics](packs/flashcards/windows-command-line/) | intro | 39 |
+| [Windows folders](packs/flashcards/windows-folders/) | intro | 22 |
 
 ### Packet capture exercises
 
@@ -36,8 +36,8 @@ How to write one: [PCAP-AUTHORING.md](PCAP-AUTHORING.md).
 
 | Pack | Level | Questions |
 |---|---|---|
-| [Read a capture: ARP](packs/pcap-arp-basics/) | intro | 10 |
-| [Read a capture: ARP spoofing](packs/pcap-arp-spoofing/) | core | 7 |
+| [Read a capture: ARP](packs/pcap/pcap-arp-basics/) | intro | 10 |
+| [Read a capture: ARP spoofing](packs/pcap/pcap-arp-spoofing/) | core | 7 |
 
 ## How a teacher gets the content
 
@@ -55,7 +55,7 @@ has a newer version and updates it only when the teacher says so.
 | Path | What |
 |---|---|
 | `catalog.json` | Every pack, made by `tools/validate.py --write`. Don't edit by hand. |
-| `packs/<id>/` | One pack. See [packs/README.md](packs/README.md) to write one. |
+| `packs/<type>/<id>/` | One pack, in the folder for its kind (`flashcards`, `pcap`). See [packs/README.md](packs/README.md) to write one. |
 | `schema/` | JSON Schemas: `pack`, `flashcards`, `pcap-exercise`, `catalog`; `pcap-scenarios.json` (made by ForgeRange: the kinds of traffic and their facts). |
 | `tools/` | The checkers and their tests. CI runs `validate.py` on every pull request; run `check_attack.py` yourself. |
 | `frameworks/` | Task lists (CSV) for your own frameworks, like `cte:`. |

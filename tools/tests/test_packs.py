@@ -36,7 +36,7 @@ def good_cards() -> dict:
 
 
 def make_repo(tmp_path: Path, pack: dict, cards: dict | None) -> Path:
-    folder = tmp_path / "packs" / "test-deck"
+    folder = tmp_path / "packs" / "flashcards" / "test-deck"
     folder.mkdir(parents=True)
     write(folder / "pack.json", pack)
     if cards is not None:
@@ -55,7 +55,7 @@ def test_good_pack_makes_catalog_entry(tmp_path):
     assert errors == []
     assert catalog["packs"][0]["id"] == "test-deck"
     assert catalog["packs"][0]["items"] == 1
-    assert catalog["packs"][0]["path"] == "packs/test-deck"
+    assert catalog["packs"][0]["path"] == "packs/flashcards/test-deck"
 
 
 def test_folder_must_match_id(tmp_path):
@@ -132,7 +132,7 @@ def test_unknown_field_refused(tmp_path):
 def test_pictures_must_be_real(tmp_path):
     cards = {"cards": [{"id": "x", "front": "a", "back": "b", "image": "images/net.png", "image_alt": "A net"}]}
     repo = make_repo(tmp_path, good_pack(), cards)
-    picture = repo / "packs" / "test-deck" / "images" / "net.png"
+    picture = repo / "packs" / "flashcards" / "test-deck" / "images" / "net.png"
     picture.parent.mkdir()
     picture.write_bytes(b"<html>not a picture</html>")
     _, errors = check_all(repo)
@@ -146,3 +146,23 @@ def test_svg_refused(tmp_path):
     cards = {"cards": [{"id": "x", "front": "a", "back": "b", "image": "images/net.svg", "image_alt": "A net"}]}
     _, errors = check_all(make_repo(tmp_path, good_pack(), cards))
     assert errors
+
+
+def test_type_must_match_its_folder(tmp_path):
+    pack = good_pack()
+    pack["type"] = "pcap"
+    _, errors = check_all(make_repo(tmp_path, pack, good_cards()))
+    assert any("Move it to packs/pcap/" in e for e in errors)
+
+
+def test_old_layout_is_refused_with_a_hint(tmp_path):
+    write(tmp_path / "packs" / "old-deck" / "pack.json", good_pack("old-deck"))
+    _, errors = check_all(tmp_path)
+    assert any("packs/old-deck: not a pack type" in e and "packs/<type>/<id>/" in e for e in errors)
+
+
+def test_pack_ids_are_unique_across_types(tmp_path):
+    make_repo(tmp_path, good_pack(), good_cards())
+    write(tmp_path / "packs" / "pcap" / "test-deck" / "pack.json", good_pack())
+    _, errors = check_all(tmp_path)
+    assert any("must be unique" in e for e in errors)

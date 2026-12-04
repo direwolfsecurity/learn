@@ -8,13 +8,13 @@ Read these first, in order:
 2. [packs/README.md](packs/README.md): the file format and the rules that protect student progress.
    For a PCAP exercise, also [PCAP-AUTHORING.md](PCAP-AUTHORING.md).
 3. [README.md](README.md): framework ID prefixes and the list of packs that exist.
-4. Two finished packs, as examples of the style: `packs/ports-and-services/` and `packs/defend-and-detect/`.
+4. Two finished packs, as examples of the style: `packs/flashcards/ports-and-services/` and `packs/flashcards/defend-and-detect/`.
 
 ## Making a new pack
 
 1. **Pick one topic** the teacher asked for. Check README.md's pack table so you don't repeat a pack.
    If a topic overlaps an existing pack, cover what it does not.
-2. **Make the folder** `packs/<id>/` with `pack.json` and `cards.json`. The id is lowercase words and dashes.
+2. **Make the folder** `packs/flashcards/<id>/` with `pack.json` and `cards.json`. The id is lowercase words and dashes.
    `version` starts at `1.0.0`. `authors`: whoever the teacher says.
 3. **Write the cards** following AUTHORING.md. Write every card from scratch.
    Check facts that change over time (ATT&CK, OS and tool versions) against the real source.
@@ -35,12 +35,12 @@ Read these first, in order:
 
 A PCAP exercise is a pack of type `pcap`. ForgeRange makes a new capture for every student and every try;
 you write the questions as templates. Read [PCAP-AUTHORING.md](PCAP-AUTHORING.md) and the example
-`packs/pcap-arp-basics/`, then:
+`packs/pcap/pcap-arp-basics/`, then:
 
 1. **Pick a scenario** from `schema/pcap-scenarios.json` (the kinds of traffic ForgeRange can make).
    If the traffic the teacher wants isn't there, stop and tell the teacher: a new scenario is ForgeRange code,
    not something you can add here. Don't fake it with a flash card pack.
-2. **Make the folder** `packs/<id>/` with `pack.json` (`"type": "pcap"`) and `exercise.json`.
+2. **Make the folder** `packs/pcap/<id>/` with `pack.json` (`"type": "pcap"`) and `exercise.json`.
 3. **Set options**: turn on the options whose facts you need (`"spoof": true`); use `{"min": a, "max": b}`
    for numbers so every try looks different.
 4. **Write the questions**: `answer` is a fact NAME from that scenario. The `ask` must point at exactly one thing

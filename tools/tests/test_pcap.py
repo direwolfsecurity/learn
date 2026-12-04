@@ -41,7 +41,7 @@ def exercise() -> dict:
 
 
 def check(tmp_path: Path, doc: dict) -> list[str]:
-    folder = tmp_path / "packs" / "test-arp"
+    folder = tmp_path / "packs" / "pcap" / "test-arp"
     write(folder / "pack.json", pack())
     write(folder / "exercise.json", doc)
     _, errors = check_all(tmp_path)

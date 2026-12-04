@@ -32,7 +32,7 @@
         "mitre",
         "threats"
       ],
-      "path": "packs/attack-tactics",
+      "path": "packs/flashcards/attack-tactics",
       "items": 20
     },
     {
@@ -55,7 +55,7 @@
         "blue-team",
         "attack"
       ],
-      "path": "packs/defend-and-detect",
+      "path": "packs/flashcards/defend-and-detect",
       "items": 22
     },
     {
@@ -75,7 +75,7 @@
         "ip",
         "subnetting"
       ],
-      "path": "packs/ip-addressing",
+      "path": "packs/flashcards/ip-addressing",
       "items": 34
     },
     {
@@ -96,7 +96,7 @@
         "linux",
         "command-line"
       ],
-      "path": "packs/linux-command-line",
+      "path": "packs/flashcards/linux-command-line",
       "items": 39
     },
     {
@@ -115,7 +115,7 @@
         "linux",
         "file-system"
       ],
-      "path": "packs/linux-folders",
+      "path": "packs/flashcards/linux-folders",
       "items": 27
     },
     {
@@ -138,7 +138,7 @@
         "defense",
         "logs"
       ],
-      "path": "packs/linux-for-defenders",
+      "path": "packs/flashcards/linux-for-defenders",
       "items": 23
     },
     {
@@ -159,8 +159,114 @@
         "osi",
         "tcp-ip"
       ],
-      "path": "packs/osi-and-tcp-ip",
+      "path": "packs/flashcards/osi-and-tcp-ip",
       "items": 33
+    },
+    {
+      "id": "ports-and-services",
+      "type": "flashcards",
+      "title": "Ports and services",
+      "summary": "Match common port numbers to the services that use them, and learn why each one matters to attackers and defenders.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "attack:T1046",
+        "attack:TA0007",
+        "cte:501",
+        "cte:502"
+      ],
+      "tags": [
+        "networking",
+        "ports",
+        "recon"
+      ],
+      "path": "packs/flashcards/ports-and-services",
+      "items": 27
+    },
+    {
+      "id": "recon-and-scanning",
+      "type": "flashcards",
+      "title": "Recon and scanning",
+      "summary": "Passive and active recon, nmap's most-used options, port states, and how to read a scan. Only scan networks you have permission to scan.",
+      "version": "1.0.0",
+      "level": "core",
+      "minutes": 20,
+      "frameworks": [
+        "attack:TA0043",
+        "attack:T1595",
+        "attack:T1046",
+        "cte:902"
+      ],
+      "tags": [
+        "recon",
+        "nmap",
+        "scanning"
+      ],
+      "path": "packs/flashcards/recon-and-scanning",
+      "items": 27
+    },
+    {
+      "id": "service-ports",
+      "type": "flashcards",
+      "title": "Service to port",
+      "summary": "The reverse of Ports and services: see the service, name its port.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 10,
+      "frameworks": [
+        "attack:T1046",
+        "cte:502"
+      ],
+      "tags": [
+        "networking",
+        "ports",
+        "recon"
+      ],
+      "path": "packs/flashcards/service-ports",
+      "items": 24
+    },
+    {
+      "id": "windows-command-line",
+      "type": "flashcards",
+      "title": "Windows command line basics",
+      "summary": "ipconfig, ping, tracert, arp, netstat, nslookup, net and friends, with their most-used switches. Many of them are also what attackers run first after getting in.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 20,
+      "frameworks": [
+        "cte:901",
+        "cte:407",
+        "cte:409",
+        "cte:907"
+      ],
+      "tags": [
+        "windows",
+        "command-line",
+        "networking"
+      ],
+      "path": "packs/flashcards/windows-command-line",
+      "items": 39
+    },
+    {
+      "id": "windows-folders",
+      "type": "flashcards",
+      "title": "Windows folders",
+      "summary": "Where Windows keeps the system, programs, user files, settings, logs and evidence, and the shortcuts (%APPDATA%...) that point to them.",
+      "version": "1.0.0",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "cte:406",
+        "cte:1008"
+      ],
+      "tags": [
+        "windows",
+        "file-system",
+        "forensics"
+      ],
+      "path": "packs/flashcards/windows-folders",
+      "items": 22
     },
     {
       "id": "pcap-arp-basics",
@@ -181,7 +287,7 @@
         "wireshark",
         "arp"
       ],
-      "path": "packs/pcap-arp-basics",
+      "path": "packs/pcap/pcap-arp-basics",
       "items": 10
     },
     {
@@ -204,114 +310,8 @@
         "arp",
         "spoofing"
       ],
-      "path": "packs/pcap-arp-spoofing",
+      "path": "packs/pcap/pcap-arp-spoofing",
       "items": 7
-    },
-    {
-      "id": "ports-and-services",
-      "type": "flashcards",
-      "title": "Ports and services",
-      "summary": "Match common port numbers to the services that use them, and learn why each one matters to attackers and defenders.",
-      "version": "1.0.0",
-      "level": "intro",
-      "minutes": 15,
-      "frameworks": [
-        "attack:T1046",
-        "attack:TA0007",
-        "cte:501",
-        "cte:502"
-      ],
-      "tags": [
-        "networking",
-        "ports",
-        "recon"
-      ],
-      "path": "packs/ports-and-services",
-      "items": 27
-    },
-    {
-      "id": "recon-and-scanning",
-      "type": "flashcards",
-      "title": "Recon and scanning",
-      "summary": "Passive and active recon, nmap's most-used options, port states, and how to read a scan. Only scan networks you have permission to scan.",
-      "version": "1.0.0",
-      "level": "core",
-      "minutes": 20,
-      "frameworks": [
-        "attack:TA0043",
-        "attack:T1595",
-        "attack:T1046",
-        "cte:902"
-      ],
-      "tags": [
-        "recon",
-        "nmap",
-        "scanning"
-      ],
-      "path": "packs/recon-and-scanning",
-      "items": 27
-    },
-    {
-      "id": "service-ports",
-      "type": "flashcards",
-      "title": "Service to port",
-      "summary": "The reverse of Ports and services: see the service, name its port.",
-      "version": "1.0.0",
-      "level": "intro",
-      "minutes": 10,
-      "frameworks": [
-        "attack:T1046",
-        "cte:502"
-      ],
-      "tags": [
-        "networking",
-        "ports",
-        "recon"
-      ],
-      "path": "packs/service-ports",
-      "items": 24
-    },
-    {
-      "id": "windows-command-line",
-      "type": "flashcards",
-      "title": "Windows command line basics",
-      "summary": "ipconfig, ping, tracert, arp, netstat, nslookup, net and friends, with their most-used switches. Many of them are also what attackers run first after getting in.",
-      "version": "1.0.0",
-      "level": "intro",
-      "minutes": 20,
-      "frameworks": [
-        "cte:901",
-        "cte:407",
-        "cte:409",
-        "cte:907"
-      ],
-      "tags": [
-        "windows",
-        "command-line",
-        "networking"
-      ],
-      "path": "packs/windows-command-line",
-      "items": 39
-    },
-    {
-      "id": "windows-folders",
-      "type": "flashcards",
-      "title": "Windows folders",
-      "summary": "Where Windows keeps the system, programs, user files, settings, logs and evidence, and the shortcuts (%APPDATA%...) that point to them.",
-      "version": "1.0.0",
-      "level": "intro",
-      "minutes": 15,
-      "frameworks": [
-        "cte:406",
-        "cte:1008"
-      ],
-      "tags": [
-        "windows",
-        "file-system",
-        "forensics"
-      ],
-      "path": "packs/windows-folders",
-      "items": 22
     }
   ]
 }
