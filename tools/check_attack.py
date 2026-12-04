@@ -72,7 +72,7 @@ def read_catalog(stix_dir: Path | None) -> tuple[dict[str, tuple[str, bool]], di
 def used_ids(root: Path) -> dict[str, list[str]]:
     """attack ID -> where it is used (pack/card)."""
     used: dict[str, list[str]] = {}
-    for pack_dir in sorted((root / "packs").iterdir()):
+    for pack_dir in sorted((root / "packs").glob("*/*")):
         if not pack_dir.is_dir():
             continue
         for name in ("pack.json", "cards.json", "exercise.json"):

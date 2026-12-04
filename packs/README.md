@@ -1,23 +1,30 @@
 # Packs
 
-One folder per pack. The folder name is the pack's `id`.
+Packs are sorted by kind, the same way ForgeRange's Learn page shows them: one folder per
+pack **type** (`flashcards`, `pcap`, ...), and inside it one folder per pack. The pack folder's
+name is the pack's `id`, and its type folder must match `"type"` in `pack.json`. Pack ids are
+unique across every type (ForgeRange keeps each student's progress by id, so never rename one).
 
 ```
 packs/
-  ports-and-services/          a flash card pack
-    pack.json      what the pack is (schema/pack.schema.json)
-    cards.json     the cards (schema/flashcards.schema.json)
-    images/        pictures the cards use (optional: PNG, JPEG or WebP, 1 MB each at most)
-  pcap-arp-basics/             a PCAP exercise
-    pack.json      "type": "pcap"
-    exercise.json  scenario, options and questions (schema/pcap-exercise.schema.json)
+  flashcards/                    flash card packs
+    ports-and-services/
+      pack.json      what the pack is (schema/pack.schema.json)
+      cards.json     the cards (schema/flashcards.schema.json)
+      images/        pictures the cards use (optional: PNG, JPEG or WebP, 1 MB each at most)
+  pcap/                          PCAP exercises
+    pcap-arp-basics/
+      pack.json      "type": "pcap"
+      exercise.json  scenario, options and questions (schema/pcap-exercise.schema.json)
 ```
+
+A new kind of activity gets its own type folder once ForgeRange can play it.
 
 A PCAP exercise is written differently: see [PCAP-AUTHORING.md](../PCAP-AUTHORING.md).
 
 ## Add a flash card pack
 
-1. Make a folder with a new id: lowercase words and dashes, like `ports-and-services`.
+1. Make a folder in `packs/flashcards/` with a new id: lowercase words and dashes, like `ports-and-services`.
 2. Write `pack.json`:
 
    ```json

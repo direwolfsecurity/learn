@@ -75,8 +75,9 @@ def text_errors(items: list[dict], where: str, fields=("front", "back", "hint", 
 
 
 def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
-    """Check one pack folder. Returns (summary for the catalog, errors)."""
-    where = pack_dir.name
+    """Check one pack folder (packs/<type>/<id>). Returns (summary for the catalog, errors)."""
+    kind = pack_dir.parent.name
+    where = f"{kind}/{pack_dir.name}"
     pack_file = pack_dir / "pack.json"
     if not pack_file.is_file():
         return None, [f"{where}: no pack.json"]
@@ -90,6 +91,10 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
         return None, errors
     if pack["id"] != pack_dir.name:
         errors.append(f"{where}/pack.json: id is {pack['id']!r} but the folder is {pack_dir.name!r}. They must match.")
+    if pack["type"] != kind:
+        errors.append(f"{where}/pack.json: type is {pack['type']!r} but the pack is in packs/{kind}/. "
+                      f"Move it to packs/{pack['type']}/.")
+        return None, errors
 
     items_name, items_schema, items_key = TYPE_FILES[pack["type"]]
     items_file = pack_dir / items_name
@@ -141,20 +146,41 @@ def _summary(pack: dict, pack_dir: Path, items: list) -> dict:
         "minutes": pack["minutes"],
         "frameworks": pack.get("frameworks", []),
         "tags": pack.get("tags", []),
-        "path": f"packs/{pack_dir.name}",
+        "path": f"packs/{pack_dir.parent.name}/{pack_dir.name}",
         "items": len(items),
     }
 
 
-def pack_dirs(packs_dir: Path) -> list[Path]:
-    return sorted(p for p in packs_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
+def _folders(parent: Path) -> list[Path]:
+    return sorted(p for p in parent.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+
+def pack_dirs(packs_dir: Path) -> tuple[list[Path], list[str]]:
+    """Every pack folder: packs/<type>/<id>. A folder in packs/ must be a pack type
+    (flashcards, pcap, ...). Returns (pack folders, errors)."""
+    found: list[Path] = []
+    errors: list[str] = []
+    for kind_dir in _folders(packs_dir):
+        if kind_dir.name not in TYPE_FILES:
+            hint = " (packs now go in packs/<type>/<id>/)" if (kind_dir / "pack.json").is_file() else ""
+            errors.append(f"packs/{kind_dir.name}: not a pack type. Use one of: {', '.join(TYPE_FILES)}{hint}")
+            continue
+        found += _folders(kind_dir)
+    return found, errors
 
 
 def check_all(root: Path = ROOT) -> tuple[dict, list[str]]:
     """Check every pack. Returns (the catalog it makes, all errors)."""
     packs = []
-    errors: list[str] = []
-    for pack_dir in pack_dirs(root / "packs"):
+    dirs, errors = pack_dirs(root / "packs")
+    ids: dict[str, str] = {}
+    for pack_dir in dirs:
+        # A pack id is unique across every type: ForgeRange keys packs by it.
+        if pack_dir.name in ids:
+            errors.append(f"{pack_dir.parent.name}/{pack_dir.name}: the id {pack_dir.name!r} is also used in "
+                          f"packs/{ids[pack_dir.name]}/. Pack ids must be unique.")
+            continue
+        ids[pack_dir.name] = pack_dir.parent.name
         summary, pack_errors = check_pack(pack_dir)
         errors += pack_errors
         if summary and not pack_errors:

@@ -24,7 +24,7 @@ def make(tmp_path, refs):
          "source_ref": "attack-pattern--2", "target_ref": "attack-pattern--3"},
     ]}
     (stix / "enterprise-attack.json").write_text(json.dumps(bundle))
-    pack = tmp_path / "repo" / "packs" / "demo"
+    pack = tmp_path / "repo" / "packs" / "flashcards" / "demo"
     pack.mkdir(parents=True)
     (pack / "pack.json").write_text(json.dumps({"frameworks": refs}))
     return subprocess.run([sys.executable, str(TOOL), "--stix", str(stix), "--root", str(tmp_path / "repo")],

@@ -32,7 +32,7 @@ The rest of the voice and reading level rules are the same as for flash cards: r
 ## The files
 
 ```
-packs/pcap-arp-basics/
+packs/pcap/pcap-arp-basics/
   pack.json       "type": "pcap" (everything else as for flash cards)
   exercise.json   scenario, options, intro, questions
 ```
@@ -150,7 +150,7 @@ Read the `--show` output out loud, like a student would. If a question could mea
 Have a ForgeRange checkout? Make a real capture with its answers (a different one for each seed):
 
 ```
-python scripts/pcap_exercise.py try ../learn/packs/<pack-id> --seed 7 --out /tmp/try.pcap
+python scripts/pcap_exercise.py try ../learn/packs/pcap/<pack-id> --seed 7 --out /tmp/try.pcap
 ```
 
 Or load the pack from `main` in ForgeRange's Content library and play it as a student.
