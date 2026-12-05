@@ -1,0 +1,117 @@
+{
+  "mode": "read",
+  "intro": "This is a team network like the one in our classroom: the classroom edge router, your team's firewall, a DMZ for servers the outside can reach, and your inside network. You are the PC with the ring. Every try has new addresses.",
+  "values": {
+    "team": { "min": 101, "max": 114 },
+    "size": { "pick": [24, 25, 26] }
+  },
+  "zones": [
+    { "id": "outside", "name": "Outside", "area": [0, 0, 3, 8] },
+    { "id": "edge", "name": "Edge", "area": [3, 0, 2, 8] },
+    { "id": "dmz", "name": "DMZ", "area": [5, 0, 7, 3] },
+    { "id": "inside", "name": "Inside", "area": [5, 3, 7, 5] }
+  ],
+  "networks": [
+    { "id": "classroom", "name": "Classroom", "cidr": "192.168.31.0/24" },
+    { "id": "dmz-net", "name": "DMZ", "cidr": "172.16.{team}.0/24" },
+    { "id": "inside-net", "name": "Inside", "cidr": "192.168.{team}.0/{size}" }
+  ],
+  "devices": [
+    { "id": "internet", "kind": "internet", "name": "Internet", "at": [1, 1] },
+    { "id": "edge-1", "kind": "router", "name": "EDGE-1", "at": [1, 4],
+      "ports": [ { "net": "classroom", "host": 1 } ] },
+    { "id": "fw", "kind": "firewall", "name": "FW-{team}", "at": [4, 4],
+      "ports": [ { "net": "classroom", "host": "{team}" }, { "net": "dmz-net", "host": 1 }, { "net": "inside-net", "host": 1 } ] },
+    { "id": "sw-dmz", "kind": "switch", "name": "SW-DMZ", "at": [7, 1] },
+    { "id": "web", "kind": "server", "name": "WEB-1", "at": [10, 1],
+      "ports": [ { "net": "dmz-net", "host": { "min": 10, "max": 200 } } ] },
+    { "id": "sw-in", "kind": "switch", "name": "SW-IN", "at": [8, 5] },
+    { "id": "dns", "kind": "server", "name": "DNS-1", "at": [10, 4],
+      "ports": [ { "net": "inside-net", "host": { "min": 2, "max": -2 } } ] },
+    { "id": "pc1", "kind": "pc", "name": "PC-1", "at": [6, 7], "dns": "dns",
+      "ports": [ { "net": "inside-net", "host": { "min": 2, "max": -2 } } ] },
+    { "id": "pc2", "kind": "pc", "name": "PC-2", "at": [8, 7], "you": true, "dns": "dns",
+      "ports": [ { "net": "inside-net", "host": { "min": 2, "max": -2 } } ] },
+    { "id": "pc3", "kind": "pc", "name": "PC-3", "at": [10, 7], "dns": "dns",
+      "ports": [ { "net": "inside-net", "host": { "min": 2, "max": -2 } } ] }
+  ],
+  "links": [
+    ["internet", "edge-1"], ["edge-1", "fw"], ["fw", "sw-dmz"], ["sw-dmz", "web"],
+    ["fw", "sw-in"], ["sw-in", "dns"], ["sw-in", "pc1"], ["sw-in", "pc2"], ["sw-in", "pc3"]
+  ],
+  "show_prefix": true,
+  "questions": [
+    {
+      "id": "default-gateway",
+      "ask": "You are {you.name}. What is your default gateway?",
+      "answer": "you.gateway",
+      "hint": "Switches don't route. Follow your cable past the switch to the first device that can send traffic to another network, and use its address on YOUR network.",
+      "explain": "{fw.name} is the only way off {you.net}. Its address on your network, {you.gateway}, is your default gateway.",
+      "frameworks": ["cte:504", "cte:506", "cte:803"]
+    },
+    {
+      "id": "click-gateway",
+      "ask": "Click the device that is your default gateway.",
+      "answer": "you.gateway_device",
+      "hint": "It sits between your inside network and every other zone.",
+      "explain": "{you.gateway_device} owns {you.gateway} on your network, so every packet for another network goes to it first.",
+      "frameworks": ["cte:701", "cte:803"]
+    },
+    {
+      "id": "subnet-mask",
+      "ask": "Your address ends in /{you.prefix}. What is your subnet mask?",
+      "answer": "you.mask",
+      "hint": "/{you.prefix} means the first {you.prefix} bits are 1s. Each 8 ones is 255.",
+      "explain": "{you.prefix} ones and then zeros, written as four numbers, is {you.mask}.",
+      "frameworks": ["cte:504"]
+    },
+    {
+      "id": "network-address",
+      "ask": "What is the network address (network ID) of your network?",
+      "answer": "you.network",
+      "hint": "Keep the bits the mask covers and set the rest to 0.",
+      "explain": "{you.ip} with mask {you.mask} is on network {you.net}. Its first address, {you.network}, names the network.",
+      "frameworks": ["cte:504"]
+    },
+    {
+      "id": "broadcast",
+      "ask": "What is the broadcast address of your network?",
+      "answer": "you.broadcast",
+      "hint": "It is the last address in your network: every host bit set to 1.",
+      "explain": "{you.net} ends at {you.broadcast}. A packet sent there goes to every host on the network.",
+      "frameworks": ["cte:504"]
+    },
+    {
+      "id": "usable-hosts",
+      "ask": "How many usable host addresses does your network have?",
+      "answer": "you.hosts",
+      "hint": "Count the host bits (32 minus {you.prefix}). Then 2 to that power, minus 2.",
+      "explain": "/{you.prefix} leaves {you.hosts} usable addresses: all of them minus the network address and the broadcast.",
+      "frameworks": ["cte:504"]
+    },
+    {
+      "id": "click-dns",
+      "ask": "Your PC asks {you.dns} to look up names. Click that device.",
+      "answer": "you.dns_device",
+      "hint": "Read the addresses under each device.",
+      "explain": "{you.dns_device} has {you.dns}. It is on your own network, so your PC reaches it without the gateway.",
+      "frameworks": ["cte:501", "cte:803"]
+    },
+    {
+      "id": "web-zone",
+      "ask": "Which zone is {web.name} in?",
+      "answer": "web.zone",
+      "hint": "Servers that people outside must reach are kept apart from your PCs.",
+      "explain": "{web.name} sits in the {web.zone}, on its own firewall port. If someone breaks into it, they are still not on the inside network.",
+      "frameworks": ["cte:702", "cte:803"]
+    },
+    {
+      "id": "firewall-outside",
+      "ask": "What address does {fw.name} use on the {classroom.name} network ({classroom.cidr})?",
+      "answer": "fw.classroom.ip",
+      "hint": "The firewall has one address on every network it touches. Find the one inside {classroom.cidr}.",
+      "explain": "Of {fw.name}'s addresses, only {fw.classroom.ip} is inside {classroom.cidr}. That is the address EDGE-1 sees.",
+      "frameworks": ["cte:504", "cte:803"]
+    }
+  ]
+}

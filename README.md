@@ -46,6 +46,17 @@ How to write one: [PCAP-AUTHORING.md](PCAP-AUTHORING.md).
 | [Read a capture: DHCP](packs/pcap/pcap-dhcp/) | intro | 8 |
 | [Read a capture: a port scan](packs/pcap/pcap-port-scan/) | core | 5 |
 
+### Network maps
+
+Read a small network's map (new addresses every try) or build one by dragging parts into zones and cabling them.
+How to write one: [NETMAP-AUTHORING.md](NETMAP-AUTHORING.md).
+
+| Pack | Level | Mode | Tasks |
+|---|---|---|---|
+| [Read a map: a home network](packs/netmap/netmap-home-network/) | intro | read | 7 questions |
+| [Read a map: your team's network](packs/netmap/netmap-team-network/) | intro | read | 9 questions |
+| [Build it: small office with a DMZ](packs/netmap/netmap-build-dmz/) | intro | build | 7 goals |
+
 ### Packet builder
 
 The student sees a packet (a SYN, a ping, an ARP request, a DNS query) and builds the reply: drag the values into
@@ -106,12 +117,13 @@ Pack ids must be unique on a server: if you load your own packs and ours, don't 
 | Path | What |
 |---|---|
 | `catalog.json` | Every pack, made by `tools/validate.py --write`. Don't edit by hand. |
-| `packs/<type>/<id>/` | One pack, in the folder for its kind (`flashcards`, `pcap`, `packets`). See [packs/README.md](packs/README.md) to write one. |
-| `schema/` | JSON Schemas: `pack`, `flashcards`, `pcap-exercise`, `packet-builder`, `catalog`; `pcap-scenarios.json` and `packet-builder.json` (made by ForgeRange: the built-in scenarios and recipe blocks; the packet builder's layers, fields and choices). |
-| `tools/` | The checkers and their tests. CI runs `validate.py` on every pull request; run `check_attack.py` yourself. `tools/pcapkit/` and `tools/packetkit/` are copies of ForgeRange's capture engine and packet builder engine (don't edit them here). |
+| `packs/<type>/<id>/` | One pack, in the folder for its kind (`flashcards`, `pcap`, `netmap`, `packets`). See [packs/README.md](packs/README.md) to write one. |
+| `schema/` | JSON Schemas: `pack`, `flashcards`, `pcap-exercise`, `netmap`, `packet-builder`, `catalog`; `pcap-scenarios.json` and `packet-builder.json` (made by ForgeRange: the built-in scenarios and every recipe block; the packet builder's layers, fields and choices). |
+| `tools/` | The checkers and their tests. CI runs `validate.py` on every pull request; run `check_attack.py` yourself. `tools/pcapkit/`, `tools/netmapkit/` and `tools/packetkit/` are copies of ForgeRange's capture, network map and packet builder engines (don't edit them here). |
 | `frameworks/` | Task lists (CSV) for your own frameworks, like `cte:`. |
 | `AUTHORING.md` | How cards are written: voice, reading level, card shape, safety, framework IDs. |
 | `PCAP-AUTHORING.md` | How PCAP exercises are written: scenarios, facts, question templates, hints, explanations. |
+| `NETMAP-AUTHORING.md` | How network map exercises are written: the grid, zones, addresses per try, facts, questions, build goals. |
 | `PACKET-BUILDER-AUTHORING.md` | How packet builder puzzles are written: hosts, values, given packets, the reply, the tray. |
 | `AGENTS.md` | Step-by-step for an AI tool writing a pack. |
 

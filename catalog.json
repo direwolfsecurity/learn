@@ -341,6 +341,98 @@
       "items": 22
     },
     {
+      "id": "netmap-build-dmz",
+      "type": "netmap",
+      "title": "Build it: small office with a DMZ",
+      "summary": "Drag a router, firewall, switches, a web server and PCs into Outside, Edge, DMZ and Inside, then cable them so every zone is kept apart by the firewall.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 10,
+      "frameworks": [
+        "cte:603",
+        "cte:701",
+        "cte:702",
+        "cte:802"
+      ],
+      "tags": [
+        "networking",
+        "network-maps",
+        "firewalls",
+        "dmz"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/netmap/netmap-build-dmz",
+      "items": 7
+    },
+    {
+      "id": "netmap-home-network",
+      "type": "netmap",
+      "title": "Read a map: a home network",
+      "summary": "One home router, Wi-Fi and the devices in a house. Find your gateway, DNS server, public address and printer, and count the addresses. New addresses every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 10,
+      "frameworks": [
+        "cte:212",
+        "cte:501",
+        "cte:504",
+        "cte:506",
+        "cte:701",
+        "cte:704",
+        "cte:803"
+      ],
+      "tags": [
+        "networking",
+        "network-maps",
+        "home-network",
+        "nat"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/netmap/netmap-home-network",
+      "items": 7
+    },
+    {
+      "id": "netmap-team-network",
+      "type": "netmap",
+      "title": "Read a map: your team's network",
+      "summary": "A team network like our classroom's: edge router, firewall, DMZ and inside network. Find your default gateway, mask, network and broadcast addresses, DNS server and zones. New addresses every try.",
+      "version": "1.0.0",
+      "released": "2026-12-04",
+      "level": "intro",
+      "minutes": 15,
+      "frameworks": [
+        "cte:501",
+        "cte:504",
+        "cte:506",
+        "cte:701",
+        "cte:702",
+        "cte:803"
+      ],
+      "tags": [
+        "networking",
+        "subnetting",
+        "network-maps",
+        "firewalls"
+      ],
+      "publisher": "Dire Wolf Security",
+      "authors": [
+        "Tim Rosenberg"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "path": "packs/netmap/netmap-team-network",
+      "items": 9
+    },
+    {
       "id": "packets-arp",
       "type": "packets",
       "title": "Build it: ARP replies",
