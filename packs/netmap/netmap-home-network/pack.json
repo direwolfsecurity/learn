@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "netmap-home-network",
+  "type": "netmap",
+  "title": "Read a map: a home network",
+  "summary": "One home router, Wi-Fi and the devices in a house. Find your gateway, DNS server, public address and printer, and count the addresses. New addresses every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "intro",
+  "minutes": 10,
+  "frameworks": [
+    "cte:212",
+    "cte:501",
+    "cte:504",
+    "cte:506",
+    "cte:701",
+    "cte:704",
+    "cte:803"
+  ],
+  "tags": [
+    "networking",
+    "network-maps",
+    "home-network",
+    "nat"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

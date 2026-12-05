@@ -16,11 +16,16 @@ packs/
     pcap-arp-basics/
       pack.json      "type": "pcap"
       exercise.json  scenario, options and questions (schema/pcap-exercise.schema.json)
+  netmap/                        network map exercises
+    netmap-team-network/
+      pack.json      "type": "netmap"
+      map.json       a map to read or to build (schema/netmap.schema.json)
 ```
 
 A new kind of activity gets its own type folder once ForgeRange can play it.
 
 A PCAP exercise is written differently: see [PCAP-AUTHORING.md](../PCAP-AUTHORING.md).
+So is a network map: see [NETMAP-AUTHORING.md](../NETMAP-AUTHORING.md).
 
 ## Add a flash card pack
 

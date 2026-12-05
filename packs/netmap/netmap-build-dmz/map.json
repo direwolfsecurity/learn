@@ -1,0 +1,93 @@
+{
+  "mode": "build",
+  "intro": "Build a small office network with a DMZ. Drag each part onto the map, then click two devices to run a cable between them. Check your network when you think it meets every goal. You have 3 checks.",
+  "zones": [
+    { "id": "outside", "name": "Outside", "area": [0, 0, 3, 8] },
+    { "id": "edge", "name": "Edge", "area": [3, 0, 2, 8] },
+    { "id": "dmz", "name": "DMZ", "area": [5, 0, 7, 3] },
+    { "id": "inside", "name": "Inside", "area": [5, 3, 7, 5] }
+  ],
+  "fixed": [
+    { "id": "internet", "kind": "internet", "name": "Internet", "at": [1, 1] }
+  ],
+  "parts": [
+    { "id": "router", "kind": "router", "name": "Router" },
+    { "id": "firewall", "kind": "firewall", "name": "Firewall" },
+    { "id": "switch-a", "kind": "switch", "name": "Switch A" },
+    { "id": "switch-b", "kind": "switch", "name": "Switch B" },
+    { "id": "web", "kind": "server", "name": "Web server" },
+    { "id": "pc1", "kind": "pc", "name": "PC-1" },
+    { "id": "pc2", "kind": "pc", "name": "PC-2" },
+    { "id": "pc3", "kind": "pc", "name": "PC-3" }
+  ],
+  "goals": [
+    {
+      "id": "router-to-firewall",
+      "text": "The router connects the Internet to the firewall.",
+      "rule": { "all": [ { "linked": ["internet", "router"] }, { "linked": ["router", "firewall"] } ] },
+      "hint": "Internet to router, router to firewall: one cable each.",
+      "frameworks": ["cte:701", "cte:802"]
+    },
+    {
+      "id": "edge-devices",
+      "text": "The router and the firewall sit in the Edge.",
+      "rule": { "in_zone": { "devices": ["router", "firewall"], "zone": "edge" } },
+      "hint": "The Edge is the grey column in the middle.",
+      "frameworks": ["cte:802"]
+    },
+    {
+      "id": "web-in-dmz",
+      "text": "The web server is in the DMZ.",
+      "rule": { "in_zone": { "devices": ["web"], "zone": "dmz" } },
+      "hint": "The DMZ is the area at the top right.",
+      "frameworks": ["cte:702", "cte:802"]
+    },
+    {
+      "id": "pcs-inside",
+      "text": "All three PCs are Inside.",
+      "rule": { "in_zone": { "devices": ["pc1", "pc2", "pc3"], "zone": "inside" } },
+      "hint": "Inside is the area at the bottom right.",
+      "frameworks": ["cte:802"]
+    },
+    {
+      "id": "hosts-use-switches",
+      "text": "Every PC and the web server plug into a switch, not straight into the firewall or router.",
+      "rule": { "plugs_into": { "devices": ["web", "pc1", "pc2", "pc3"], "kind": "switch" } },
+      "hint": "Give the DMZ its own switch, and the PCs theirs.",
+      "frameworks": ["cte:603", "cte:701"]
+    },
+    {
+      "id": "internet-through-firewall",
+      "text": "The web server and the PCs reach the Internet only through the firewall.",
+      "rule": { "all": [
+        { "only_through": { "from": "web", "to": "internet", "via": "firewall" } },
+        { "only_through": { "from": "pc1", "to": "internet", "via": "firewall" } },
+        { "only_through": { "from": "pc2", "to": "internet", "via": "firewall" } },
+        { "only_through": { "from": "pc3", "to": "internet", "via": "firewall" } }
+      ] },
+      "hint": "Every switch gets one uplink cable, and it goes to the firewall.",
+      "frameworks": ["cte:702", "cte:802"]
+    },
+    {
+      "id": "dmz-apart",
+      "text": "The PCs can't reach the web server without going through the firewall.",
+      "rule": { "only_through": { "from": "pc1", "to": "web", "via": "firewall" } },
+      "hint": "Don't cable Switch A to Switch B. The DMZ and Inside each get their own firewall port.",
+      "frameworks": ["cte:702", "cte:802"]
+    }
+  ],
+  "checks": 3,
+  "solution": {
+    "at": {
+      "router": [4, 1], "firewall": [4, 4],
+      "switch-a": [7, 1], "web": [10, 1],
+      "switch-b": [8, 5], "pc1": [6, 7], "pc2": [8, 7], "pc3": [10, 7]
+    },
+    "links": [
+      ["internet", "router"], ["router", "firewall"],
+      ["firewall", "switch-a"], ["switch-a", "web"],
+      ["firewall", "switch-b"], ["switch-b", "pc1"], ["switch-b", "pc2"], ["switch-b", "pc3"]
+    ]
+  },
+  "explain": "The firewall has three sides: outside (to the router), the DMZ and Inside. Each side is its own network on its own port. Anything going between them has to pass the firewall's rules. If the web server is broken into, the attacker is in the DMZ, not on the PCs' network."
+}
