@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 from netmap import map_errors
+from packets import builder_errors
 from pcap import exercise_errors
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,7 +25,8 @@ SCHEMA_DIR = ROOT / "schema"
 TYPE_FILES = {
     "flashcards": ("cards.json", "flashcards.schema.json", "cards"),
     "pcap": ("exercise.json", "pcap-exercise.schema.json", "questions"),
-    "netmap": ("map.json", "netmap.schema.json", "questions"),  # a build map has "goals" instead
+    "netmap": ("map.json", "netmap.schema.json", "questions"),
+    "packets": ("builder.json", "packet-builder.schema.json", "puzzles"),  # a build map has "goals" instead
 }
 
 MAX_IMAGE_BYTES = 1_000_000
@@ -143,6 +145,13 @@ def check_pack(pack_dir: Path) -> tuple[dict | None, list[str]]:
     if pack["type"] == "netmap":
         errors += map_errors(items_doc, f"{where}/{items_name}")
         errors += text_errors(items, f"{where}/{items_name}", ("ask", "hint", "explain", "text"), "question")
+        return _summary(pack, pack_dir, items), errors
+
+    if pack["type"] == "packets":
+        errors += builder_errors(items_doc, f"{where}/{items_name}")
+        errors += text_errors(items, f"{where}/{items_name}", ("title", "ask", "hint", "explain"), "puzzle")
+        if items_doc.get("intro") and HTML_TAG.search(items_doc["intro"]):
+            errors.append(f"{where}/{items_name}: intro has an HTML tag. Use plain text.")
         return _summary(pack, pack_dir, items), errors
 
     if pack["type"] == "pcap":

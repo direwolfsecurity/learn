@@ -10,6 +10,8 @@
                                         # one try of a network map: addresses, questions, answers
     python tools/validate.py --facts netmap-team-network
                                         # every {fact} a read map's questions can use
+    python tools/validate.py --show packets-tcp-handshake --seed 3
+                                        # one try of a packet builder pack, answers included
 
 Exit code 0 = all good, 1 = something to fix (listed).
 """
@@ -25,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from packs import ROOT, catalog_text, check_all, load_json  # noqa: E402
 from netmap import facts as map_facts  # noqa: E402
 from netmap import sample as map_sample  # noqa: E402
+from packets import sample as packets_sample  # noqa: E402
 from pcap import sample  # noqa: E402
 
 
@@ -32,7 +35,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help="rewrite catalog.json from the packs")
     parser.add_argument("--root", type=Path, default=ROOT, help="repo folder (for tests)")
-    parser.add_argument("--show", metavar="PACK", help="make one try of a PCAP exercise or network map and print it")
+    parser.add_argument("--show", metavar="PACK", help="make one try of a PCAP exercise, network map or packet builder pack and print it")
     parser.add_argument("--facts", metavar="PACK", help="list every fact a network map's questions can use")
     parser.add_argument("--seed", type=int, default=1, help="with --show: which try (any number)")
     parser.add_argument("--out", type=Path, help="with --show: also write the capture (.pcap) here")
@@ -45,6 +48,11 @@ def main() -> int:
             return 1
         doc = load_json(found)
         text = map_facts(doc, args.seed) if args.facts else map_sample(doc, args.seed)
+        print(text)
+        return 1 if text.startswith("ERROR") else 0
+
+    if args.show and (args.root / "packs" / "packets" / args.show / "builder.json").is_file():
+        text = packets_sample(load_json(args.root / "packs" / "packets" / args.show / "builder.json"), args.seed)
         print(text)
         return 1 if text.startswith("ERROR") else 0
 

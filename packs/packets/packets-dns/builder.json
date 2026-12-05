@@ -1,0 +1,182 @@
+{
+  "intro": "DNS turns names into addresses. A question goes to UDP port 53; the answer comes back from port 53.",
+  "hosts": {
+    "pc": {
+      "os": "windows",
+      "name": [
+        "laptop-3",
+        "laptop-7",
+        "lab-pc-12",
+        "lab-pc-20",
+        "desk-04"
+      ]
+    },
+    "resolver": {
+      "os": "linux",
+      "name": [
+        "ns1",
+        "dns-lab"
+      ]
+    },
+    "site": {
+      "internet": true,
+      "os": "linux",
+      "name": [
+        "portal.contoso.example",
+        "shop.gadgets.example",
+        "news.fabrikam.example"
+      ]
+    },
+    "files": {
+      "os": "linux",
+      "name": [
+        "files.northwind.example",
+        "intranet.northwind.example"
+      ]
+    }
+  },
+  "values": {
+    "eph": {
+      "number": [
+        49152,
+        65535
+      ]
+    },
+    "txid": {
+      "number": [
+        1,
+        65535
+      ]
+    },
+    "eph2": {
+      "number": [
+        49152,
+        65535
+      ]
+    },
+    "txid2": {
+      "number": [
+        1,
+        65535
+      ]
+    }
+  },
+  "puzzles": [
+    {
+      "id": "dns-answer",
+      "title": "Answer the question",
+      "points": 3,
+      "ask": "{pc.name} asks the DNS server {resolver.name} for the address of {site.name}. You are {resolver.name}. Build the response.",
+      "hint": "Keep the transaction ID, so the laptop can match the answer to its question. Swap the ports: the answer comes FROM port 53.",
+      "explain": "The response keeps transaction ID {txid}, comes from port 53 back to port {eph}, repeats the name {site.name}, and gives its address, {site.ip}.",
+      "given": [
+        {
+          "label": "DNS query",
+          "from": "pc",
+          "to": "resolver",
+          "layers": [
+            "eth",
+            "ip",
+            "udp",
+            "dns"
+          ],
+          "fields": {
+            "udp.sport": "{eph}",
+            "udp.dport": "53",
+            "dns.id": "{txid}",
+            "dns.qr": "query",
+            "dns.name": "{site.name}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "resolver",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "udp",
+          "dns"
+        ],
+        "fields": {
+          "udp.sport": "53",
+          "udp.dport": "{eph}",
+          "dns.id": "{txid}",
+          "dns.qr": "response",
+          "dns.name": "{site.name}",
+          "dns.answer": "{site.ip}"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto"
+        ],
+        "why": {
+          "dns.id": "Copied from the query.",
+          "dns.answer": "The address of {site.name}.",
+          "udp.sport": "DNS servers listen on port 53."
+        }
+      },
+      "decoys": [
+        "{resolver.ip}",
+        "{gateway.ip}",
+        "{txid+1}",
+        "443"
+      ]
+    },
+    {
+      "id": "pick-layers",
+      "title": "Pick the layers too",
+      "points": 3,
+      "ask": "{pc.name} asks for {files.name}. You are {resolver.name}. Add the layers your response needs, then fill them in.",
+      "hint": "DNS questions and answers ride on UDP, which rides on IP, which rides on Ethernet.",
+      "explain": "A DNS response is Ethernet, IPv4, UDP and DNS. Small DNS messages use UDP (big ones, like zone transfers, use TCP).",
+      "frameworks": [
+        "cte:501",
+        "cte:801"
+      ],
+      "given": [
+        {
+          "label": "DNS query",
+          "from": "pc",
+          "to": "resolver",
+          "layers": [
+            "eth",
+            "ip",
+            "udp",
+            "dns"
+          ],
+          "fields": {
+            "udp.sport": "{eph2}",
+            "udp.dport": "53",
+            "dns.id": "{txid2}",
+            "dns.qr": "query",
+            "dns.name": "{files.name}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "resolver",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "udp",
+          "dns"
+        ],
+        "build_layers": true,
+        "fields": {
+          "udp.sport": "53",
+          "udp.dport": "{eph2}",
+          "dns.id": "{txid2}",
+          "dns.qr": "response",
+          "dns.name": "{files.name}",
+          "dns.answer": "{files.ip}"
+        }
+      },
+      "decoys": [
+        "{resolver.ip}",
+        "{txid2+1}"
+      ]
+    }
+  ]
+}

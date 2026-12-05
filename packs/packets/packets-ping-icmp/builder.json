@@ -1,0 +1,244 @@
+{
+  "intro": "Ping uses ICMP, which rides right on IP: no ports. Build each reply.",
+  "hosts": {
+    "pc": {
+      "os": "windows",
+      "name": [
+        "laptop-3",
+        "laptop-7",
+        "lab-pc-12",
+        "lab-pc-20",
+        "desk-04"
+      ]
+    },
+    "pi": {
+      "vendor": "Raspberry Pi",
+      "name": [
+        "pi-train",
+        "pi-kiosk",
+        "pi-sensor"
+      ]
+    },
+    "dns": {
+      "internet": true,
+      "os": "linux",
+      "name": "a public DNS server"
+    }
+  },
+  "values": {
+    "id": {
+      "number": [
+        1,
+        65535
+      ]
+    },
+    "seq": {
+      "number": [
+        1,
+        300
+      ]
+    },
+    "id2": {
+      "number": [
+        1,
+        65535
+      ]
+    },
+    "seq2": {
+      "number": [
+        1,
+        300
+      ]
+    },
+    "eph": {
+      "number": [
+        49152,
+        65535
+      ]
+    },
+    "udp_closed": {
+      "pick": [
+        69,
+        161,
+        514,
+        1900,
+        5353
+      ]
+    }
+  },
+  "puzzles": [
+    {
+      "id": "echo-reply",
+      "title": "Answer the ping",
+      "points": 2,
+      "ask": "{pc.name} pings {pi.name}. Here is the echo request. You are {pi.name} (Linux). Build the echo reply.",
+      "hint": "An echo reply is ICMP type 0. Keep the identifier and sequence number the same, so the pinger can match the reply to its request.",
+      "explain": "The echo reply (type 0, code 0) swaps the addresses and copies the identifier ({id}) and the sequence number ({seq}). That is how ping knows which request each reply answers.",
+      "given": [
+        {
+          "label": "Echo request",
+          "from": "pc",
+          "to": "pi",
+          "layers": [
+            "eth",
+            "ip",
+            "icmp"
+          ],
+          "fields": {
+            "icmp.type": "Echo request",
+            "icmp.code": "0",
+            "icmp.id": "{id}",
+            "icmp.seq": "{seq}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "pi",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "icmp"
+        ],
+        "fields": {
+          "icmp.type": "Echo reply",
+          "icmp.code": "0",
+          "icmp.id": "{id}",
+          "icmp.seq": "{seq}"
+        },
+        "show": [
+          "eth.type"
+        ],
+        "why": {
+          "icmp.type": "0 = echo reply. The request was 8.",
+          "icmp.id": "Copied from the request.",
+          "icmp.seq": "Copied from the request.",
+          "ip.ttl": "The Pi runs Linux: 64.",
+          "ip.proto": "ICMP is protocol 1."
+        }
+      },
+      "decoys": [
+        "{seq+1}",
+        "128",
+        "8"
+      ]
+    },
+    {
+      "id": "outside-reply",
+      "title": "A reply from the internet",
+      "points": 2,
+      "ask": "{pc.name} pings {dns.ip} on the internet. Build the echo reply the way it looks when it arrives on {pc.name}'s network. It came through {dns.hops} routers, the gateway included.",
+      "hint": "The reply comes off the gateway, so its source MAC is the gateway's. TTL starts at 64 (Linux) and every router takes 1 off.",
+      "explain": "The reply's source MAC is the gateway's ({gateway.mac}): MAC addresses change at every hop. Its TTL started at 64 and lost 1 at each of the {dns.hops} routers: 64 - {dns.hops} = {dns.ttl_here}.",
+      "frameworks": [
+        "cte:503",
+        "cte:801",
+        "cte:901"
+      ],
+      "given": [
+        {
+          "label": "Echo request, leaving the laptop",
+          "from": "pc",
+          "to": "dns",
+          "layers": [
+            "eth",
+            "ip",
+            "icmp"
+          ],
+          "fields": {
+            "icmp.type": "Echo request",
+            "icmp.code": "0",
+            "icmp.id": "{id2}",
+            "icmp.seq": "{seq2}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "dns",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "icmp"
+        ],
+        "fields": {
+          "icmp.type": "Echo reply",
+          "icmp.code": "0",
+          "icmp.id": "{id2}",
+          "icmp.seq": "{seq2}"
+        },
+        "show": [
+          "eth.type",
+          "ip.proto"
+        ],
+        "why": {
+          "eth.src": "The gateway's MAC: the router hands the reply to the laptop.",
+          "ip.ttl": "64 minus one for each router: {dns.ttl_here}."
+        }
+      },
+      "decoys": [
+        "64",
+        "{gateway.ip}",
+        "{dns.ttl_here+1}",
+        "128"
+      ]
+    },
+    {
+      "id": "port-unreachable",
+      "title": "Port unreachable",
+      "points": 2,
+      "ask": "{pc.name} sends a UDP packet to {pi.name} on port {udp_closed}. Nothing listens there. You are {pi.name}. Build the ICMP message it sends back.",
+      "hint": "UDP has no RST. A closed UDP port is answered by ICMP: type 3 (destination unreachable), code 3 (port unreachable).",
+      "explain": "UDP can't refuse a packet itself, so the computer answers with ICMP destination unreachable (type 3), code 3 = port unreachable. A UDP port scanner reads this as \"closed\". No answer at all might mean open, or a firewall.",
+      "frameworks": [
+        "cte:501",
+        "cte:902"
+      ],
+      "given": [
+        {
+          "label": "UDP to a closed port",
+          "from": "pc",
+          "to": "pi",
+          "layers": [
+            "eth",
+            "ip",
+            "udp"
+          ],
+          "fields": {
+            "udp.sport": "{eph}",
+            "udp.dport": "{udp_closed}"
+          }
+        }
+      ],
+      "reply": {
+        "from": "pi",
+        "to": "pc",
+        "layers": [
+          "eth",
+          "ip",
+          "icmp"
+        ],
+        "fields": {
+          "icmp.type": "Destination unreachable",
+          "icmp.code": "3",
+          "icmp.id": "0",
+          "icmp.seq": "0"
+        },
+        "show": [
+          "eth.type",
+          "icmp.id",
+          "icmp.seq"
+        ],
+        "why": {
+          "ip.proto": "The reply is ICMP (1), not UDP.",
+          "icmp.code": "Code 3 = port unreachable. (Code 1 is host, code 0 is network.)"
+        }
+      },
+      "decoys": [
+        "0",
+        "1",
+        "{udp_closed}"
+      ]
+    }
+  ]
+}

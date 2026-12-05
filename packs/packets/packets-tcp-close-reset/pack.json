@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "packets-tcp-close-reset",
+  "type": "packets",
+  "title": "Build it: closing and refusing TCP",
+  "summary": "Build the packets that end a TCP connection (FIN, ACK) and the RST a computer sends when nothing listens on a port, the way a port scanner sees a closed port. New values every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "core",
+  "minutes": 15,
+  "frameworks": [
+    "cte:501",
+    "cte:502",
+    "cte:801",
+    "cte:902"
+  ],
+  "tags": [
+    "networking",
+    "tcp",
+    "scanning",
+    "packet-builder"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

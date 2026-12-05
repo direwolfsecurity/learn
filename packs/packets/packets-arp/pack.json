@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "packets-arp",
+  "type": "packets",
+  "title": "Build it: ARP replies",
+  "summary": "Build ARP replies: who has this IP? Answer with your MAC. Then pick the layers yourself: ARP has no IP layer at all. New values every try.",
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "level": "intro",
+  "minutes": 10,
+  "frameworks": [
+    "cte:501",
+    "cte:503",
+    "cte:801"
+  ],
+  "tags": [
+    "networking",
+    "arp",
+    "packet-builder"
+  ],
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "notes": "First release."
+    }
+  ]
+}

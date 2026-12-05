@@ -1,0 +1,307 @@
+{
+  "engine": "packets@1",
+  "layers": [
+    {
+      "key": "eth",
+      "name": "Ethernet",
+      "fields": [
+        {
+          "id": "eth.src",
+          "label": "Source MAC",
+          "kind": "mac",
+          "wireshark": "eth.src"
+        },
+        {
+          "id": "eth.dst",
+          "label": "Destination MAC",
+          "kind": "mac",
+          "wireshark": "eth.dst"
+        },
+        {
+          "id": "eth.type",
+          "label": "Type",
+          "kind": "choice",
+          "wireshark": "eth.type",
+          "choices": [
+            "IPv4 (0x0800)",
+            "ARP (0x0806)"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arp",
+      "name": "ARP",
+      "fields": [
+        {
+          "id": "arp.op",
+          "label": "Opcode",
+          "kind": "choice",
+          "wireshark": "arp.opcode",
+          "choices": [
+            "request (1)",
+            "reply (2)"
+          ]
+        },
+        {
+          "id": "arp.sender_mac",
+          "label": "Sender MAC",
+          "kind": "mac",
+          "wireshark": "arp.src.hw_mac"
+        },
+        {
+          "id": "arp.sender_ip",
+          "label": "Sender IP",
+          "kind": "ip",
+          "wireshark": "arp.src.proto_ipv4"
+        },
+        {
+          "id": "arp.target_mac",
+          "label": "Target MAC",
+          "kind": "mac",
+          "wireshark": "arp.dst.hw_mac"
+        },
+        {
+          "id": "arp.target_ip",
+          "label": "Target IP",
+          "kind": "ip",
+          "wireshark": "arp.dst.proto_ipv4"
+        }
+      ]
+    },
+    {
+      "key": "ip",
+      "name": "IPv4",
+      "fields": [
+        {
+          "id": "ip.src",
+          "label": "Source IP",
+          "kind": "ip",
+          "wireshark": "ip.src"
+        },
+        {
+          "id": "ip.dst",
+          "label": "Destination IP",
+          "kind": "ip",
+          "wireshark": "ip.dst"
+        },
+        {
+          "id": "ip.ttl",
+          "label": "TTL",
+          "kind": "number",
+          "wireshark": "ip.ttl",
+          "low": 0,
+          "high": 255
+        },
+        {
+          "id": "ip.proto",
+          "label": "Protocol",
+          "kind": "choice",
+          "wireshark": "ip.proto",
+          "choices": [
+            "ICMP (1)",
+            "TCP (6)",
+            "UDP (17)"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "icmp",
+      "name": "ICMP",
+      "fields": [
+        {
+          "id": "icmp.type",
+          "label": "Type",
+          "kind": "choice",
+          "wireshark": "icmp.type",
+          "choices": [
+            "Echo reply (0)",
+            "Destination unreachable (3)",
+            "Echo request (8)",
+            "Time exceeded (11)"
+          ]
+        },
+        {
+          "id": "icmp.code",
+          "label": "Code",
+          "kind": "number",
+          "wireshark": "icmp.code",
+          "low": 0,
+          "high": 255
+        },
+        {
+          "id": "icmp.id",
+          "label": "Identifier",
+          "kind": "number",
+          "wireshark": "icmp.ident",
+          "low": 0,
+          "high": 65535
+        },
+        {
+          "id": "icmp.seq",
+          "label": "Sequence number",
+          "kind": "number",
+          "wireshark": "icmp.seq",
+          "low": 0,
+          "high": 65535
+        }
+      ]
+    },
+    {
+      "key": "tcp",
+      "name": "TCP",
+      "fields": [
+        {
+          "id": "tcp.sport",
+          "label": "Source port",
+          "kind": "number",
+          "wireshark": "tcp.srcport",
+          "low": 0,
+          "high": 65535
+        },
+        {
+          "id": "tcp.dport",
+          "label": "Destination port",
+          "kind": "number",
+          "wireshark": "tcp.dstport",
+          "low": 0,
+          "high": 65535
+        },
+        {
+          "id": "tcp.seq",
+          "label": "Sequence number",
+          "kind": "number",
+          "wireshark": "tcp.seq_raw",
+          "low": 0,
+          "high": 4294967295
+        },
+        {
+          "id": "tcp.ack",
+          "label": "Acknowledgment number",
+          "kind": "number",
+          "wireshark": "tcp.ack_raw",
+          "low": 0,
+          "high": 4294967295
+        },
+        {
+          "id": "tcp.flags",
+          "label": "Flags",
+          "kind": "flags",
+          "wireshark": "tcp.flags",
+          "choices": [
+            "SYN",
+            "ACK",
+            "FIN",
+            "RST",
+            "PSH",
+            "URG"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "udp",
+      "name": "UDP",
+      "fields": [
+        {
+          "id": "udp.sport",
+          "label": "Source port",
+          "kind": "number",
+          "wireshark": "udp.srcport",
+          "low": 0,
+          "high": 65535
+        },
+        {
+          "id": "udp.dport",
+          "label": "Destination port",
+          "kind": "number",
+          "wireshark": "udp.dstport",
+          "low": 0,
+          "high": 65535
+        }
+      ]
+    },
+    {
+      "key": "dns",
+      "name": "DNS",
+      "fields": [
+        {
+          "id": "dns.id",
+          "label": "Transaction ID",
+          "kind": "number",
+          "wireshark": "dns.id",
+          "low": 0,
+          "high": 65535
+        },
+        {
+          "id": "dns.qr",
+          "label": "Query or response",
+          "kind": "choice",
+          "wireshark": "dns.flags.response",
+          "choices": [
+            "query (0)",
+            "response (1)"
+          ]
+        },
+        {
+          "id": "dns.name",
+          "label": "Name asked for",
+          "kind": "text",
+          "wireshark": "dns.qry.name"
+        },
+        {
+          "id": "dns.answer",
+          "label": "Answer (address)",
+          "kind": "ip",
+          "wireshark": "dns.a",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "stacks": [
+    [
+      "eth",
+      "arp"
+    ],
+    [
+      "eth",
+      "ip",
+      "icmp"
+    ],
+    [
+      "eth",
+      "ip",
+      "tcp"
+    ],
+    [
+      "eth",
+      "ip",
+      "udp"
+    ],
+    [
+      "eth",
+      "ip",
+      "udp",
+      "dns"
+    ],
+    [
+      "ip",
+      "icmp"
+    ],
+    [
+      "ip",
+      "tcp"
+    ],
+    [
+      "ip",
+      "udp"
+    ],
+    [
+      "ip",
+      "udp",
+      "dns"
+    ]
+  ]
+}
