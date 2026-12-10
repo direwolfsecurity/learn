@@ -11,6 +11,13 @@ Read these first, in order:
 3. [README.md](README.md): framework ID prefixes and the list of packs that exist.
 4. Two finished packs, as examples of the style: `packs/flashcards/ports-and-services/` and `packs/flashcards/defend-and-detect/`.
 
+Hands-on labs on virtual machines (a Kali box and a target) are **not** here: they belong in the
+[labs](https://github.com/direwolfsecurity/labs) repo, which has its own AGENTS.md.
+
+**Before your first commit**, run `git config user.email`. If it is a school or work address, stop and tell the
+teacher: a public repo keeps it in its history forever. Suggest their GitHub "noreply" address
+(GitHub Settings → Emails → "Keep my email addresses private").
+
 ## First: whose repo is this?
 
 Ask the teacher, if you can't tell from `git remote -v`, and remember the answer:
@@ -124,10 +131,24 @@ the teacher wants, then:
   plain sentences on what changed. Teachers read it before they update. Never edit or remove old entries.
 - Keep `publisher`, and add yourself to `authors` if you wrote part of it. Keep the license of a pack you changed.
 
+## When ForgeRange can't do it yet
+
+If the content needs something the format doesn't have (a new question kind, a new pack type, a new recipe
+block), **stop. Don't change ForgeRange or `tools/` from here, and don't write content that only works with a
+change that isn't merged.**
+
+1. Open an issue in [direwolfsecurity/forgerange](https://github.com/direwolfsecurity/forgerange/issues) titled
+   "Content request: ...". Say what the content needs, a small example of the JSON you'd like to write, and why
+   the existing pieces don't work.
+2. Tell the teacher what you asked for, and offer a version that works today, if there is one.
+3. When ForgeRange has it, the checks here pass and you can finish.
+
 ## Don't
 
 - Don't edit `catalog.json` by hand. `validate.py --write` makes it.
 - Don't add SVG pictures, HTML, or links in card text.
-- Don't add real names, school names, student data, passwords or real internal addresses.
+- Don't add real names, school names, student data, passwords or real internal addresses. That includes
+  sample passwords and examples.
+- Don't merge your own pull request. A person merges after the checks pass.
 - Don't change `schema/` or `tools/` unless the teacher asks: ForgeRange reads the same format.
   `schema/pcap-scenarios.json`, `tools/pcapkit/` and `tools/netmapkit/` are made by ForgeRange; never edit them.
