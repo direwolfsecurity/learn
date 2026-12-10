@@ -1,0 +1,96 @@
+# Tier 10: SOC
+
+**Draft.**
+
+| | |
+|---|---|
+| **Phase** | Team |
+| **Comes after** | Tier 9 |
+| **Leads into** | Red v Blue, last week of April |
+| **Time** | 2 days of training, 3 to 4 days of building, then the staged intrusion |
+| **CIP 11.0901** | 804, 902, 1006, 1008, 1102 |
+
+## The story
+
+> A customer says their records showed up online. Somebody has been in our network, maybe for weeks. Find out
+> how they got in, what they touched, and whether they're still here. Then make sure we'd catch it next time.
+
+## What the team can show at the end
+
+- Logs from every server and the firewall land in one place, with alerts.
+- An IDS watches the traffic coming in from the internet.
+- A decoy server catches anyone poking around.
+- The team found the staged intrusion and wrote it up with a timeline and evidence.
+
+## Learn first
+
+| Pack | Type | Status |
+|---|---|---|
+| `linux-for-defenders` Linux for defenders | Cards | exists |
+| `defend-and-detect` Defend and detect | Cards | exists |
+| `pcap-arp-spoofing` Read a capture: ARP spoofing | PCAP | exists |
+| **Incident response: steps, evidence, chain of custody** | Cards | **new** (1008) |
+| **Read a capture: find the intruder** | PCAP | **new** |
+
+## Try it (optional)
+
+| Lab | Status | What |
+|---|---|---|
+| **Something happened here** | **new** | An Investigate lab: a box that was broken into; find how, when and what was taken |
+
+## Build
+
+### Server owner
+
+**S1. Central logs and alerts.** Wazuh (manager, indexer and dashboard from its official packages, no Docker) on an inside VM, 4 to 8 GB.
+Agents on every server; the Firepower sends syslog to it as well as to the range.
+Expect: a failed SSH login on any server shows in the dashboard within a minute.
+
+**S2. The IDS.** Suricata on a small VM that receives a copy of the outside traffic, with its alerts sent to Wazuh.
+Expect: an nmap scan of the public addresses from the Kali box (through the outside) raises alerts.
+
+### Network owner
+
+**N1. Copy the traffic.** Mirror the outside switch port on the Firepower to the IDS's port (`switchport monitor`).
+
+**N2. The decoy.** A fake Telnet server (Cowrie) on a DMZ container at 10.9.9.23, published as .23 with TCP 23 open.
+Expect: anything that touches it raises an alert. Nothing real ever talks to it.
+Hint: A decoy has no business use, so every connection to it is suspicious. That makes its alerts the easiest ones to trust.
+
+**N3. Save.** `write memory`
+
+### Security lead
+
+**L1. The runbook.** One page: who is called, what is collected first, how evidence is hashed and stored, who may
+restore a server and when.
+
+### Everyone
+
+**E1. The staged intrusion.** Red cell plays a full intrusion against the company at a time the team doesn't know.
+The team detects it, follows the runbook, and writes the report: timeline, entry point, what was touched,
+evidence with hashes, what was fixed.
+
+## Check
+
+| # | Check | How |
+|---|---|---|
+| C1 | Logs arrive | check.lab triggers a failed login on each public server; each shows in Wazuh |
+| C2 | The IDS sees scans | check.lab's scan of the public range raises a Suricata alert |
+| C3 | The decoy alerts | check.lab touches .23; an alert appears |
+| C4 | The intrusion report | Graded against the red ledger: entry point, timeline and touched systems match (instructor) |
+
+**All pass:** "We'd catch it." Save point `tier-10`. The decoy is checked but never scored as a service.
+
+## Consequences (red cell)
+
+From here, red cell's full plays run against every company. Each one is an incident to investigate and close
+with a written answer (1008, 1102). Then the final **Red v Blue** in the last week of April, with the automated plays
+running as background noise.
+
+## Instructor notes
+
+- **Before the tier:** the staged intrusion scripted per team, with every action written to the red ledger.
+- **Common mistakes:** the Wazuh indexer starved of memory; the mirror copying the inside port instead of outside;
+  the decoy left reachable from inside (it is a DMZ box: only the outside should see it).
+- **Memory:** about 6 to 10 GB (Wazuh, IDS, decoy). This is the tier to check each team's Proxmox box can hold.
+- **Hand in:** the runbook and the intrusion report.
