@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Phase** | Individual |
+| **Phase** | Individual. The Apache container is a pair group assignment on the shared Proxmox (see Tier 1) |
 | **Comes after** | Tier 1 |
 | **Unlocks** | Tier 3 |
 | **Time** | 1 to 2 days of training, 2 days of building |

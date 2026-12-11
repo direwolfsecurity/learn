@@ -67,7 +67,11 @@ Do: remove `permit icmp any any` from `OUTSIDE_IN` and `icmp permit any outside`
 Expect: ping from GREY to 192.168.{seat}.1 and the public servers gets no reply; monitoring still sees everything.
 Hint: Monitoring now does ping's job. This is the last step of the lockdown plan.
 
-**N4. Save.** `write memory`
+**N4. Watch the router too.** An SNMPv3 user on the team router for Zabbix, and the router's log sent to the
+team's monitoring as well as to the range.
+Expect: Zabbix shows the router's two interfaces; unplugging the firewall's cable raises a problem.
+
+**N5. Save.** `write memory` on the firewall and on the router.
 
 ### Security lead
 

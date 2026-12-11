@@ -4,7 +4,7 @@ Written against a seat's real Firepower config (FPR-1010, ASA 9.20).
 
 | | |
 |---|---|
-| **Phase** | Individual (each student on their own Firepower) |
+| **Phase** | Individual (each student on their own Firepower). The server owner steps are a pair group assignment on the pair's shared Proxmox |
 | **Comes after** | Tier 0 and the Basics |
 | **Unlocks** | Tier 2 |
 | **Time** | 1 to 2 days of training, 2 days of building |
@@ -83,6 +83,10 @@ Hint: In Tier 6 the domain controller (.10) becomes the office's DNS server, and
 **N6. Save.** `write memory`
 
 ### Server owner
+
+Group assignment: in the individual phase, the two students at a pair of seats do S1 to S3 together on their shared
+Proxmox, which is cabled to the odd seat's firewall. The even-seat student checks their own firewall with a laptop
+on its inside port (it should get a DHCP address and pass S3's pings).
 
 **S1. Check the trunk.**
 Goal: Proxmox can put a machine on any of the three networks.
