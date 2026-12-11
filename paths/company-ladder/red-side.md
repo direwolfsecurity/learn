@@ -1,7 +1,5 @@
 # The red side
 
-**Draft.**
-
 Red starts as an automated red cell. The students take it over once the class learns pen testing at the end
 of the year. Until then, the house red team keeps every company honest and gives the defense tiers something real to find.
 

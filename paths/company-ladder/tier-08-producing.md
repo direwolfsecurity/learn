@@ -1,7 +1,5 @@
 # Tier 8: Producing
 
-**Draft.**
-
 | | |
 |---|---|
 | **Phase** | Team |

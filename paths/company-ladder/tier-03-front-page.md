@@ -1,8 +1,6 @@
 # Tier 3: Front page
 
-**Draft.** Based on the teacher-account Storefront draft (labs branch `fervent-babbage-v60hqk`), changed from a
-LAMP web store to a static company website at .80. A store or a populated e-commerce site can come back as a
-specialty (Tier 7).
+A static company website at .80. A store or a populated e-commerce site can come back as a specialty (Tier 7).
 
 | | |
 |---|---|
@@ -166,6 +164,8 @@ leak ticket proves whose server leaked. `DW_SITE_CLEAN=1` installs it clean, for
 
 ## Instructor notes
 
+- **Source:** based on the teacher-account Storefront draft (labs branch `fervent-babbage-v60hqk`), changed from
+  a LAMP web store to a static company website.
 - **Before the tier:** `.80` free in every seat network; check.lab's C1 to C5 for each team; `dw-site-starter`
   built and on the GREY package server.
 - **Common mistakes:** the access rule names `{web_public}` instead of the real address; the container's gateway

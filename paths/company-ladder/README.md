@@ -1,6 +1,7 @@
 # The company ladder
 
-**Draft. Design decided; the tiers are being written. Nothing here is built yet.**
+Version 1.0. Students and teachers read these pages in ForgeRange under **Paths**. Sections called
+"Instructor notes" show to teachers only.
 
 Each team builds its own company over ten tiers. It starts as an office with no internet and ends as a
 working business with its own servers, a spot on the Cyber City table, and a resource it produces for the city.

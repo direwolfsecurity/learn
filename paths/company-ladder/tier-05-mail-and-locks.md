@@ -1,7 +1,5 @@
 # Tier 5: Mail and locks
 
-**Draft.**
-
 | | |
 |---|---|
 | **Phase** | Battle buddy |

@@ -1,7 +1,5 @@
 # Tier 9: NOC
 
-**Draft.**
-
 | | |
 |---|---|
 | **Phase** | Team |
