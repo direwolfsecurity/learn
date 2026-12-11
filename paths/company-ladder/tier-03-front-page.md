@@ -4,7 +4,7 @@ A static company website at .80. A store or a populated e-commerce site can come
 
 | | |
 |---|---|
-| **Phase** | Battle buddy (pairs). First tier as a pair: the even seat's firewall goes off the desk |
+| **Phase** | Battle buddy (pairs). First tier as a pair: the partner's firewall goes off the network |
 | **Comes after** | Tier 2 |
 | **Unlocks** | Tier 4 |
 | **Time** | About 2 days of training, then 2 to 3 days of building |
@@ -28,8 +28,8 @@ That last sentence is the lesson: **the DMZ.**
 
 ## Pair-up (before the build)
 
-The company stays on the odd seat's firewall, the one with the pair's Proxmox and a team router in front of it.
-The even seat's firewall is powered down and taken off the desk. The team renames its company in the notebook and on the tile card.
+The company stays on the company network's firewall, the one with the pair's Proxmox. The partner's firewall is
+powered down and taken off the network. The team renames its company in the notebook and on the tile card.
 
 ## Learn first
 

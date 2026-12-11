@@ -84,9 +84,9 @@ Hint: In Tier 6 the domain controller (.10) becomes the office's DNS server, and
 
 ### Server owner
 
-Group assignment: in the individual phase, the two students at a pair of seats do S1 to S3 together on their shared
-Proxmox, which is cabled to the odd seat's firewall. The even-seat student checks their own firewall with a laptop
-on its inside port (it should get a DHCP address and pass S3's pings).
+Group assignment: in the individual phase, the two students who will become a pair do S1 to S3 together on their
+shared Proxmox, which is cabled to the firewall on their company network. The student whose firewall has no
+Proxmox checks it with a laptop on its inside port (it should get a DHCP address and pass S3's pings).
 
 **S1. Check the trunk.**
 Goal: Proxmox can put a machine on any of the three networks.

@@ -15,8 +15,8 @@
 
 ## Regroup (before the build)
 
-- The team picks which of its 2 companies becomes the final build. Its name, domain and seat carry forward. Both sit
-  behind a team router, so nothing is recabled.
+- The team keeps the company that sits behind a team router (if both do, the team picks). Its name, domain and
+  network carry forward, and nothing is recabled.
 - The other companies **stay up**, unscored, on the game network. They are old assets: red cell may use them to hide
   and hop. The team may harden them or leave them; it may not turn them off.
 - The team picks its specialty from the menu (first come, first served, one team per resource) and tells the teacher.
