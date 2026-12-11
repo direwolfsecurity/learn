@@ -1,7 +1,5 @@
 # Service checks
 
-**Draft.**
-
 One checker scores every team's services every 15 minutes (a scoring round), at four levels. Each level
 depends on the one before it:
 

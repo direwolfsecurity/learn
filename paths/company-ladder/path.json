@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "company-ladder",
+  "title": "The company ladder",
+  "summary": "Each team builds and defends its own company over ten tiers: online, a front door, a website, DNS, mail, a directory, a specialty server, production for the city, a NOC and a SOC.",
+  "version": "1.0.0",
+  "released": "2026-12-11",
+  "unit": "team",
+  "intro": "README.md",
+  "authors": [
+    "Tim Rosenberg"
+  ],
+  "publisher": "Dire Wolf Security",
+  "license": "CC-BY-SA-4.0",
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-11",
+      "notes": "First release: Tiers 0 to 10, service checks, the red side and the CIP crosswalk."
+    }
+  ],
+  "steps": [
+    {"id": "tier-0", "title": "Tier 0: Reset and the Basics", "phase": "Individual", "doc": "tier-00-reset.md",
+     "learn": ["osi-and-tcp-ip", "ip-addressing", "netmap-team-network"], "labs": []},
+    {"id": "tier-1", "title": "Tier 1: Online", "phase": "Individual", "doc": "tier-01-online.md",
+     "learn": ["ip-addressing", "pcap-dhcp", "pcap-dns-lookups", "pcap-ping-traceroute", "packets-arp", "netmap-home-network"],
+     "labs": ["linux-first-steps"]},
+    {"id": "tier-2", "title": "Tier 2: Front door", "phase": "Individual", "doc": "tier-02-front-door.md",
+     "learn": ["ports-and-services", "service-ports", "recon-and-scanning", "pcap-port-scan", "netmap-build-dmz"],
+     "labs": ["find-the-service", "know-your-ports"]},
+    {"id": "tier-3", "title": "Tier 3: Front page", "phase": "Battle buddy", "doc": "tier-03-front-page.md",
+     "learn": ["ports-and-services", "osi-and-tcp-ip", "pcap-tcp-handshake", "pcap-http-cleartext-login", "netmap-build-dmz"],
+     "labs": ["apache-path-traversal"]},
+    {"id": "tier-4", "title": "Tier 4: On the map", "phase": "Battle buddy", "doc": "tier-04-on-the-map.md",
+     "learn": ["pcap-dns-lookups", "packets-dns"], "labs": []},
+    {"id": "tier-5", "title": "Tier 5: Mail and locks", "phase": "Battle buddy", "doc": "tier-05-mail-and-locks.md",
+     "learn": ["pcap-http-cleartext-login", "pcap-ftp-login"], "labs": []},
+    {"id": "tier-6", "title": "Tier 6: Directory", "phase": "Battle buddy", "doc": "tier-06-directory.md",
+     "learn": ["windows-command-line"], "labs": []},
+    {"id": "tier-7", "title": "Tier 7: Open for business", "phase": "Team", "doc": "tier-07-open-for-business.md",
+     "learn": ["defend-and-detect", "attack-tactics"], "labs": ["pop-the-box", "apache-path-traversal"]},
+    {"id": "tier-8", "title": "Tier 8: Producing", "phase": "Team", "doc": "tier-08-producing.md",
+     "learn": [], "labs": []},
+    {"id": "tier-9", "title": "Tier 9: NOC", "phase": "Team", "doc": "tier-09-noc.md",
+     "learn": [], "labs": []},
+    {"id": "tier-10", "title": "Tier 10: SOC", "phase": "Team", "doc": "tier-10-soc.md",
+     "learn": ["linux-for-defenders", "defend-and-detect", "pcap-arp-spoofing"], "labs": []}
+  ],
+  "guides": [
+    {"id": "service-checks", "title": "Service checks", "doc": "service-checks.md", "audience": "everyone"},
+    {"id": "red-side", "title": "The red side", "doc": "red-side.md", "audience": "teachers"},
+    {"id": "crosswalk", "title": "CIP 11.0901 crosswalk", "doc": "crosswalk.md", "audience": "teachers"}
+  ]
+}

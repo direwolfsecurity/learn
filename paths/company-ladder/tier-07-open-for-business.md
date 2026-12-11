@@ -1,7 +1,5 @@
 # Tier 7: Open for business
 
-**Draft.**
-
 | | |
 |---|---|
 | **Phase** | Team (4 or 5 students). First tier as a team |

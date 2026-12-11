@@ -1,7 +1,5 @@
 # Tier 4: On the map
 
-**Draft.**
-
 | | |
 |---|---|
 | **Phase** | Battle buddy |

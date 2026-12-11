@@ -1,6 +1,6 @@
 # Tier 0: Reset
 
-**Draft.** The starting point every seat goes back to at the end of a year (or when the teacher resets a seat).
+The starting point every seat goes back to at the end of a year (or when the teacher resets a seat).
 Ansible pushes it to every Firepower. Everything else is the students' job.
 
 ## Kept (the teacher's, not the students')

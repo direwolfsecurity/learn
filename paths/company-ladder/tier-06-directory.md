@@ -1,7 +1,5 @@
 # Tier 6: Directory
 
-**Draft.**
-
 | | |
 |---|---|
 | **Phase** | Battle buddy (last tier as a pair) |

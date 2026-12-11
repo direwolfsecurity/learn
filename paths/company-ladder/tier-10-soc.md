@@ -1,7 +1,5 @@
 # Tier 10: SOC
 
-**Draft.**
-
 | | |
 |---|---|
 | **Phase** | Team |

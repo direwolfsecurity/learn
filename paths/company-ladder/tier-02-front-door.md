@@ -1,7 +1,5 @@
 # Tier 2: Front door
 
-**Draft.** Based on the teacher-account planning draft (labs branch `fervent-babbage-v60hqk`).
-
 | | |
 |---|---|
 | **Phase** | Individual |
@@ -128,6 +126,7 @@ C5 is a different kind of check: it reads the saved config, not the network. Oxi
 
 ## Instructor notes
 
+- **Source:** based on the teacher-account planning draft (labs branch `fervent-babbage-v60hqk`).
 - **Common mistakes:** removing the open rule before adding the ping rule; the DMZ deny placed after the final
   permit; the test container left on VLAN 10.
 - **Memory:** about 0.5 GB (the throwaway container).

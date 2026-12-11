@@ -1,6 +1,6 @@
 # CIP 11.0901 crosswalk
 
-**Draft.** Which tasks from Pennsylvania's CIP 11.0901 task list (`frameworks/cte-110901-tasks.csv`) each tier
+Which tasks from Pennsylvania's CIP 11.0901 task list (`frameworks/cte-110901-tasks.csv`) each tier
 gives evidence for. Reviewed by the instructor (2026-12-10); another teacher should still check it against their own pacing. A tier is evidence toward a task,
 not an exam for it.
 

@@ -1,7 +1,6 @@
 # Tier 1: Online
 
-**Draft.** Based on the teacher-account planning draft (labs branch `fervent-babbage-v60hqk`), written against
-a seat's real Firepower config (FPR-1010, ASA 9.20).
+Written against a seat's real Firepower config (FPR-1010, ASA 9.20).
 
 | | |
 |---|---|
@@ -126,6 +125,7 @@ None yet. Red cell's hourly scan of 192.168.{seat}.1 starts here, so the firewal
 
 ## Instructor notes
 
+- **Source:** based on the teacher-account planning draft (labs branch `fervent-babbage-v60hqk`).
 - **Common mistakes:** the route points at `.1` (the firewall itself) instead of `.254`; `dns domain-lookup`
   on the wrong interface; the Kali VM left on the default bridge with no VLAN tag.
 - **Memory:** about 2 GB (the Kali VM).
