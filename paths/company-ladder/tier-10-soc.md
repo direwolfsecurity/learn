@@ -55,7 +55,14 @@ Expect: an nmap scan of the public addresses from the Kali box (through the outs
 Expect: anything that touches it raises an alert. Nothing real ever talks to it.
 Hint: A decoy has no business use, so every connection to it is suspicious. That makes its alerts the easiest ones to trust.
 
-**N3. Save.** `write memory`
+**N3. Stop spoofed traffic at the router.** An inbound access list on the team router's uplink (Fa0/0) that
+drops packets from outside claiming to come from the company's own addresses: 192.168.{seat}.0/24, 10.10.10.0/24
+and 10.9.9.0/24. Log the drops.
+Expect: normal traffic still flows (the scored checks stay green); the drops show in the router's log.
+Hint: Only block what can never arrive from outside. The range's "internet" uses 172.16, 192.168 and 10.250
+addresses too, so a blanket "block private addresses" rule would cut the company off.
+
+**N4. Save.** `write memory` on the firewall and on the router.
 
 ### Security lead
 

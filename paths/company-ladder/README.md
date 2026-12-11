@@ -24,7 +24,7 @@ Every team has the same addresses.
 |---|---|---|---|---|
 | inside | 10 | 10.10.10.0/24 | 10.10.10.254 | The office. DHCP pool .50 to .79. Domain controller at .10. |
 | DMZ | 50 | 10.9.9.0/24 | 10.9.9.254 | Public servers |
-| outside | 100 | 192.168.{seat}.0/24 | 192.168.{seat}.1 | The edge router (the ISP) is .254 |
+| outside | 100 | 192.168.{seat}.0/24 | 192.168.{seat}.1 | The ISP router is .254: the team router on router networks, the edge on the others |
 
 **Class rule: NAT keeps the last octet.** DMZ `10.9.9.N` is public `192.168.{seat}.N`. Where it can,
 the last octet is the service's port number, a memory aid for ports (CIP 502).
@@ -45,17 +45,37 @@ Range servers appear as placeholders (`{resolver}`, `{mirror}`, `{range_syslog}`
 
 The class follows a training cycle: individual, then battle buddy, then team.
 
-| Phase | When | Unit | Firewalls (25 students) | Tiers |
-|---|---|---|---|---|
-| Individual | Start of the year | 1 student | 25 | Basics (SSH, ASDM, enable, `conf t`), then Tiers 1 and 2 with a Kali box on inside and a throwaway Apache container |
-| Battle buddy | Middle of the year | 2 students (one trio) | 12 | Tiers 3 to 6: website, DNS, mail, directory |
-| Team | Final months, to the last week of April | 4 or 5 students | 5 | Tiers 7 to 10: specialty, producing, NOC, SOC |
-| Projects | May | Any | Any | Special projects and city research |
+| Phase | When | Unit | Firewalls (17 students / 25 students) | Proxmox | Tiers |
+|---|---|---|---|---|---|
+| Individual | Start of the year | 1 student | 17 / 25 | One per pair, shared | Basics (SSH, ASDM, enable, `conf t`), then Tiers 1 and 2. The Kali box and the throwaway Apache container are a pair group assignment |
+| Battle buddy | Middle of the year | 2 students (one trio) | 8 / 12 | One per pair | Tiers 3 to 6: website, DNS, mail, directory |
+| Team | Final months, to the last week of April | 4 or 5 students (two pairs) | 4 / 5 or 6 | The kept company's | Tiers 7 to 10: specialty, producing, NOC, SOC |
+| Red v Blue | Last week of April | Teams | Same | Same | Closes the ladder |
+| Projects | May | Any | Any | Any | Special projects and city research |
 
-- **Individual to pairs:** half the firewalls come off the desks, are powered down and leave the network.
-- **Pairs to teams:** the old companies stay up. The team picks which of its 2 or 3 companies becomes its final
-  build. The others stay on the game network, unscored, as old assets where red can hide and hop.
+- **Networks, not desks.** Everything is organized by outside network (`{seat}` in these pages is the network
+  number: 105 means 192.168.105.0/24). Some networks have a team router in front of the firewall from day 1
+  (in the Dire Wolf room: 101, 103, 105, 107, 201, 203 and 205).
+- **Company networks.** Before the year starts, the teacher picks one network per future pair as its company
+  network and cables the pair's Proxmox to that firewall. Pick them so that every final team will include at least
+  one company on a router network.
+- **Individual phase:** each student builds Tiers 1 and 2 on their own firewall. The Kali box and the Apache
+  container are built together by the future pair on its shared Proxmox (on the company network), as practice for
+  working in pairs. A student whose firewall has no Proxmox checks it with a laptop on its inside port.
+- **Individual to pairs:** the company stays on the company network. The partner's firewall (half of them) is
+  powered down and leaves the network. With an odd class the last pair is a trio.
+- **Pairs to teams:** two pairs make a team. The old companies stay up. The team keeps the company that sits behind
+  a team router (if both do, the team picks), so nothing is recabled. The others stay on the game network,
+  unscored, as old assets where red can hide and hop.
 - **Red v Blue** closes the ladder in the last week of April.
+
+## The team router
+
+Each router network has a Cisco 2811 between the edge and the firewall: the company's own ISP router. It is cabled and
+working from day 1, but it belongs to the teacher, and students can't log in. At the Tier 7 regroup the team gets it:
+its network owner gets a login, and the router joins the build in Tiers 9 and 10. Two rules after the handover: leave
+the teacher's account and management line alone, and run no routing protocol toward the edge. The build and unlock
+steps are in the range repo (`network/devices/team-router/`).
 
 ## The tiers
 

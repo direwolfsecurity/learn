@@ -15,11 +15,15 @@
 
 ## Regroup (before the build)
 
-- The team picks which of its 2 or 3 companies becomes the final build. Its name, domain and seat carry forward.
+- The team keeps the company that sits behind a team router (if both do, the team picks). Its name, domain and
+  network carry forward, and nothing is recabled.
 - The other companies **stay up**, unscored, on the game network. They are old assets: red cell may use them to hide
   and hop. The team may harden them or leave them; it may not turn them off.
 - The team picks its specialty from the menu (first come, first served, one team per resource) and tells the teacher.
 - New roles: the team assigns a network owner, a server owner, a specialty owner and (with 5) a security lead.
+- **The router handover.** The teacher gives the network owner a login on the team router (`RT-{seat}`) at the
+  console. The team reads its config, draws it into the network diagram and changes nothing yet. Rules: leave the
+  teacher's account and management line alone, and no routing protocol toward the edge.
 
 ## What the team can show at the end
 
@@ -127,3 +131,6 @@ server controls something people can see on the table.
   addresses; forgetting the app's built-in admin account.
 - **Memory:** 1 to 4 GB, by specialty.
 - **Hand in:** the version and vulnerability notes, and the restore test.
+- **Router handover:** unlock steps in the range repo, `network/devices/team-router/README.md`. Do it at the console,
+  not with rangeplay (rangeplay logs commands, passwords included). Oxidized keeps backing the router up; a failed
+  backup means the team changed the teacher's login.
