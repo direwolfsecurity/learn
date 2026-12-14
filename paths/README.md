@@ -46,6 +46,12 @@ steps show them as "not on this server".
 ```
 
 - `unit` is `team` (a teacher signs steps off per team) or `student` (per student).
+- `services` (optional, per step) lists what a passed step adds to the team's checked list, for the service
+  checker: `{"id": "website", "title": "Company website", "address": "192.168.{seat}.80", "ports": ["tcp/80"],
+  "from": "grey"}`. `from` is `grey` (checked from the range, like a customer) or `inside` (from the team's
+  Proxmox). `ping: false` turns level 1 off (Tier 9). A later step can list the same `id` again to change it; the
+  service still counts from the step that first added it. Needs a ForgeRange that knows `services` (older ones
+  refuse the path).
 - `learn` lists Learn pack ids from this repo; `labs` lists Practice lab ids from the labs repo.
 - A guide's `audience` is `everyone` or `teachers` (teachers only).
 - Docs are Markdown in the path's folder. A section headed "Instructor notes" (or "Teacher notes") is
@@ -53,3 +59,16 @@ steps show them as "not on this server".
   ForgeRange. Plain Markdown only: no HTML.
 - Nothing on a path is locked. A step is passed when a teacher signs it off; Learn packs and labs show their
   own progress.
+
+## What ForgeRange does with a team path
+
+- **The teacher sets each team's company network** (105 means 192.168.105.0/24; ForgeRange suggests it from the
+  team's equipment) and the step it is working on, one team at a time or every team at once.
+- **Each team reads its own numbers.** `{seat}` becomes the network number, `{team}` the team's name, and every
+  placeholder in a guide's own table (the `{web_public}` row says `192.168.{seat}.80`) its value. The table itself stays,
+  so students still see where the number comes from. Range placeholders (`{resolver}`, `{mirror}`) stay as written.
+- **Build tasks are ticked by the team.** A bold line that starts with an id, like `**S1. Make the container.**`,
+  is a task. The team ticks tasks as it goes; the teacher's grid shows how many are done. Signing the step off moves
+  the team to the next step.
+- **Passed steps register services.** The step's `services` join the team's list at
+  `GET /api/paths/{id}/services` (team, address, ports, since), which the service checker reads.
