@@ -81,9 +81,11 @@ Hint: If `apt update` fails, check the container's DNS and that the DMZ rules le
 **S3. Install the site starter.**
 Goal: the company site template in place.
 Tool: `apt`, from the range's own packages on GREY.
-Do: `apt install dw-site-starter`.
-Expect: `curl -s localhost` shows the starter page.
-Hint: Apache's files live in `/var/www/html`.
+Do: `sudo dw-register CODE` with the one-time code from your teacher (once per server), then
+`apt install dw-site-starter`.
+Expect: `curl -s localhost` shows the starter page, and `curl -s localhost | grep "Site code"` shows your team's code.
+Hint: Apache's files live in `/var/www/html`. Keep the "Site code" line in the footer: the range's checker looks for it.
+If you lose it, `sudo dw-site-starter marker` puts it back.
 
 **S4. Make it the company's site.**
 Goal: a front page with the company name, what it does, a staff page and a contact page.
