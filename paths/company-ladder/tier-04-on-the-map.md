@@ -77,8 +77,13 @@ Hint: DNS uses UDP for most questions and TCP for big answers and zone transfers
 
 **N2. Register the domain.**
 Goal: the range's DNS sends questions about `{domain}` to your server (delegation).
-Do: open a registration ticket with the teacher: domain name and `{dns_public}`. The teacher runs the registrar.
-Expect: `dig NS {domain}` from the Kali box shows `ns1.{domain}`.
+Tool: Firefox on the office Kali box, the range registrar at `http://nic.lab/` (type the `http://`).
+Do: search for your name; pick **my own name servers**; name server `ns1.{domain}` with address `{dns_public}`
+(the glue). Write the **management code** in the notebook: it is shown once, and you need it to change or delete
+the domain.
+Expect: within a minute, `dig NS {domain}` from the Kali box shows `ns1.{domain}`.
+Hint: Taken names are first come, first served. If `dig` says NXDOMAIN, wait 5 minutes: the resolver remembers
+"no such name" from before you registered. Kali must use the range DNS that DHCP gave it, or `nic.lab` won't open.
 
 **N3. Fix the view from the office.**
 Goal: office PCs can open `www.{domain}` too.
@@ -116,7 +121,7 @@ the same interface. The `dns` keyword makes the firewall rewrite the answer on i
 
 ## Instructor notes
 
-- **Before the tier:** the registrar ready for team delegations; a list of taken domain names.
+- **Before the tier:** the registrar open (`http://nic.lab/`, admin page `/admin/`, password in `/root/registrar-admin.txt` on root-a); `.lab` among its TLDs. Lost management code: reset it on the admin page. The admin page is plain HTTP, so a sniffed admin password is a fair red-cell find.
 - **Common mistakes:** forgetting the SOA serial; TCP 53 left closed; the office can't open its own site
   (N3); `named` listening only on localhost.
 - **Memory:** about 0.5 GB.
