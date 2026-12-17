@@ -65,33 +65,44 @@ so trying on it is safe.
 ### Server owner
 
 **S1. Use the web box you built in Tier 2.**
-Goal: the company's web box, already on the DMZ at `{web_ip}`, up and ready. You built this container in Tier 2
+
+**Goal:** the company's web box, already on the DMZ at `{web_ip}`, up and ready. You built this container in Tier 2
 (hostname `www`); you do not make a new one and you do not remove it.
-Do: open [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), start the `www` container if it is
+
+**Do:** open [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), start the `www` container if it is
 not running, and open its console. Confirm its settings:
 - **Bridge** `vmbr1`, **VLAN tag** `50`; **IPv4** `{web_ip}/24`, **gateway** `10.9.9.254`; **DNS server** `172.16.11.10`.
 
-Expect: `ping 10.9.9.254` from the container gets replies.
-Hint: If you skipped Tier 2 or the box is gone, make it now with Create CT and those exact settings (Ubuntu 24.04
+**Expect:** `ping 10.9.9.254` from the container gets replies.
+
+**Hint:** If you skipped Tier 2 or the box is gone, make it now with Create CT and those exact settings (Ubuntu 24.04
 template, unprivileged, 1 CPU, 512 MB memory, 8 GB disk, password `chiapet`).
 
 **S2. Install the web server by hand.**
-Goal: Apache installed and running.
-Tool: `apt` from the range's Ubuntu mirror (`mirror.lab`); `systemctl`.
-Do, in the container's console (one line at a time). `curl` is not in a stock Ubuntu container, so install it too:
+
+**Goal:** Apache installed and running.
+
+**Tool:** `apt` from the range's Ubuntu mirror (`mirror.lab`); `systemctl`.
+
+**Do, in the container's console (one line at a time). `curl` is not in a stock Ubuntu container, so install it too:**
 ```
 apt update
 apt install apache2 curl
 systemctl status apache2
 curl -s localhost
 ```
-Expect: `systemctl status apache2` shows `active (running)`; `curl -s localhost` returns Apache's default page.
-Hint: If `apt update` fails, check the container's DNS (`172.16.11.10`) and that the DMZ rules let it reach the mirror.
+
+**Expect:** `systemctl status apache2` shows `active (running)`; `curl -s localhost` returns Apache's default page.
+
+**Hint:** If `apt update` fails, check the container's DNS (`172.16.11.10`) and that the DMZ rules let it reach the mirror.
 
 **S3. Install the site starter.**
-Goal: the company site template in place, from the range's own package server.
-Tool: `apt`. (Containers log in as `root`, so there is no `sudo`.)
-Do, in order:
+
+**Goal:** the company site template in place, from the range's own package server.
+
+**Tool:** `apt`. (Containers log in as `root`, so there is no `sudo`.)
+
+**Do, in order:**
 ```
 curl -fsSO http://mirror.lab/direwolf/setup.sh
 sh setup.sh
@@ -103,49 +114,68 @@ What each line does:
 - `apt install dw-site-starter` — install the starter site. It pulls in `direwolf-register`, which provides the `dw-register` command.
 - `dw-register` — register this box with the range. There is no code to type: the range works out your team from the box's network.
 
-Expect: `curl -s localhost` shows the starter page, and `curl -s localhost | grep "Site code"` shows your team's code.
-Hint: Apache's files live in `/var/www/html`. Keep the "Site code" line in the footer: the range's checker looks for it.
+**Expect:** `curl -s localhost` shows the starter page, and `curl -s localhost | grep "Site code"` shows your team's code.
+
+**Hint:** Apache's files live in `/var/www/html`. Keep the "Site code" line in the footer: the range's checker looks for it.
 If you lose it, `dw-site-starter marker` puts it back.
 
 **S4. Make it the company's site.**
-Goal: a front page with the company name, what it does, a staff page and a contact page.
-Do: edit the pages in `/var/www/html`. Use made-up staff names (never real people).
-Expect: `curl -s localhost | grep "{team}"` finds the company name.
-Hint: Whatever you publish, red cell can read too. Staff names on a public page help an attacker guess logins (you
+
+**Goal:** a front page with the company name, what it does, a staff page and a contact page.
+
+**Do:** edit the pages in `/var/www/html`. Use made-up staff names (never real people).
+
+**Expect:** `curl -s localhost | grep "{team}"` finds the company name.
+
+**Hint:** Whatever you publish, red cell can read too. Staff names on a public page help an attacker guess logins (you
 will see why when the company gets real user accounts).
 
 **S5. Lock the server down.**
-Goal: only the web port is open to the world; admin login only from the office.
-Tool: `ufw`, `sshd_config`.
-Do: allow 80/tcp from anywhere; allow 22/tcp only from `{inside_net}`; turn off SSH password login.
-Expect: `ufw status` lists exactly those two rules.
-Hint: If you lock yourself out, the Proxmox console still works.
+
+**Goal:** only the web port is open to the world; admin login only from the office.
+
+**Tool:** `ufw`, `sshd_config`.
+
+**Do:** allow 80/tcp from anywhere; allow 22/tcp only from `{inside_net}`; turn off SSH password login.
+
+**Expect:** `ufw status` lists exactly those two rules.
+
+**Hint:** If you lock yourself out, the Proxmox console still works.
 
 ### Network owner
 
 **N1. Give the site a public address.**
-Goal: customers reach `{web_public}`; the firewall sends them to `{web_ip}`.
-Do:
+
+**Goal:** customers reach `{web_public}`; the firewall sends them to `{web_ip}`.
+
+**Do:**
 ```
 object network DMZ-WWW
  host 10.9.9.80
  nat (DMZ,outside) static 192.168.{seat}.80
 ```
-Expect: `show nat` lists the static rule; `show xlate` shows it once traffic arrives. The firewall answers ARP
+
+**Expect:** `show nat` lists the static rule; `show xlate` shows it once traffic arrives. The firewall answers ARP
 for `.80` on the outside, so the edge router can find it.
 
 **N2. Let customers in, to port 80 only.**
-Do:
+
+**Do:**
 ```
 access-list OUTSIDE_IN extended permit tcp any object DMZ-WWW eq www
 ```
-Expect: `show access-list OUTSIDE_IN` shows hit counts going up when someone opens the site.
-Hint: Since ASA 8.3 the rule names the **real** (DMZ) address, not the public one. This is the most common mistake.
-Hint: Interface names are case-sensitive. Ours is `DMZ`, so `nat (dmz,outside)` fails.
+
+**Expect:** `show access-list OUTSIDE_IN` shows hit counts going up when someone opens the site.
+
+**Hint:** Since ASA 8.3 the rule names the **real** (DMZ) address, not the public one. This is the most common mistake.
+
+**Hint:** Interface names are case-sensitive. Ours is `DMZ`, so `nat (dmz,outside)` fails.
 
 **N3. Check the DMZ walls still hold.**
-Goal: the web server cannot start a connection to `{inside_net}`, but can reach the mirror.
-Expect: from the container, `curl` to an office address times out; `apt update` works.
+
+**Goal:** the web server cannot start a connection to `{inside_net}`, but can reach the mirror.
+
+**Expect:** from the container, `curl` to an office address times out; `apt update` works.
 
 **N4. Save.** `write memory`
 

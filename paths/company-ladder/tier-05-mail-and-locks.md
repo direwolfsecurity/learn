@@ -46,33 +46,49 @@
 ### Server owner
 
 **S1. Make the container.**
-Goal: a Linux container for mail, on the DMZ network.
-Do: in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), **Create CT**:
+
+**Goal:** a Linux container for mail, on the DMZ network.
+
+**Do:** in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), **Create CT**:
 - **Hostname** `mail`, **password** `chiapet`, **template** Ubuntu 24.04, **unprivileged**.
 - **CPU** 1 core, **memory** 1 GB, **disk** 8 GB.
 - **Bridge** `vmbr1`, **VLAN tag** `50`; **IPv4** static `{mail_ip}/24` (type the `/24`), **gateway** `10.9.9.254`.
 - **DNS** tab (last screen): **DNS server** `172.16.11.10`.
 
 **S2. Install mail by hand.**
-Goal: Postfix receives and sends mail for `{domain}`; Dovecot lets staff read it.
-Do: `apt install postfix dovecot-imapd` (Postfix type: Internet Site, mail name `{domain}`). Make mailboxes for
-`boss` and two staff from the website.
-Expect: `swaks --to boss@{domain} --server localhost` delivers; the message is in the mailbox.
+
+**Goal:** Postfix receives and sends mail for `{domain}`; Dovecot lets staff read it.
+
+**Do:**
+```
+apt install postfix dovecot-imapd
+```
+Choose Postfix type **Internet Site** and mail name `{domain}`. Then make mailboxes for `boss` and two staff from the website.
+
+**Expect:** `swaks --to boss@{domain} --server localhost` delivers; the message is in the mailbox.
 
 **S3. Get certificates.**
-Goal: certificates for `www.{domain}` and `mail.{domain}` from the range CA.
-Tool: `certbot` with the range's ACME server (`https://ca.lab/acme/acme/directory`).
-Expect: `openssl s_client -connect localhost:443` shows a chain that ends at the range root.
-Hint: Install the range root on your Kali box first (http://ca.lab/), or your own browser won't trust your own site.
+
+**Goal:** certificates for `www.{domain}` and `mail.{domain}` from the range CA.
+
+**Tool:** `certbot` with the range's ACME server (`https://ca.lab/acme/acme/directory`).
+
+**Expect:** `openssl s_client -connect localhost:443` shows a chain that ends at the range root.
+
+**Hint:** Install the range root on your Kali box first (http://ca.lab/), or your own browser won't trust your own site.
 
 **S4. HTTPS on the website.**
-Do: on the web container, `a2enmod ssl`, a 443 site with the certificate, and HTTP redirecting to HTTPS.
-Expect: `curl -I http://www.{domain}` shows a 301 to `https://`.
+
+**Do:** on the web container, `a2enmod ssl`, a 443 site with the certificate, and HTTP redirecting to HTTPS.
+
+**Expect:** `curl -I http://www.{domain}` shows a 301 to `https://`.
 
 **S5. TLS for mail, and no plain-text logins.**
-Do: STARTTLS in Postfix with the mail certificate; Dovecot with `ssl = required` and `disable_plaintext_auth = yes`;
+
+**Do:** STARTTLS in Postfix with the mail certificate; Dovecot with `ssl = required` and `disable_plaintext_auth = yes`;
 submission on 587 needs a login.
-Expect: an IMAP login on 143 without TLS is refused; IMAPS on 993 works.
+
+**Expect:** an IMAP login on 143 without TLS is refused; IMAPS on 993 works.
 
 ### Network owner
 

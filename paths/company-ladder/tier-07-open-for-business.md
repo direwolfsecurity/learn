@@ -65,11 +65,13 @@ container for the specialty:
   **gateway** `10.9.9.254`; **DNS** `172.16.11.10` (on a container, the DNS tab).
 
 **P2. Install it without Docker**, from the vendor's packages or the range's own `dw-` package for that specialty.
-Expect: the app's login or status page answers on `{spec_ip}`.
+
+**Expect:** the app's login or status page answers on `{spec_ip}`.
 
 **P3. Load the city's data.** `apt install dw-seed-<specialty>` loads the sample data and the team's integrity
 record (see service-checks.md).
-Expect: the seeded record shows in the app.
+
+**Expect:** the seeded record shows in the app.
 
 **P4. Change every default password**, and remove sample admin accounts the app ships with.
 

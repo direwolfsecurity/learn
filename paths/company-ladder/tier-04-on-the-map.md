@@ -45,34 +45,46 @@
 ### Server owner
 
 **S1. Make the container.**
-Goal: a Linux container for DNS, on the DMZ network.
-Do: in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), **Create CT**:
+
+**Goal:** a Linux container for DNS, on the DMZ network.
+
+**Do:** in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), **Create CT**:
 - **Hostname** `ns1`, **password** `chiapet`, **template** Ubuntu 24.04, **unprivileged**.
 - **CPU** 1 core, **memory** 512 MB, **disk** 8 GB.
 - **Bridge** `vmbr1`, **VLAN tag** `50`; **IPv4** static `{dns_ip}/24` (type the `/24`), **gateway** `10.9.9.254`.
 - **DNS** tab (last screen): **DNS server** `172.16.11.10`.
 
-Expect: the container starts and `ping 10.9.9.254` gets replies.
+**Expect:** the container starts and `ping 10.9.9.254` gets replies.
 
 **S2. Install BIND by hand.**
-Do, in the container's console: `apt update`, then `apt install bind9 bind9-dnsutils`.
-Expect: `systemctl status named` is running.
+
+**Do, in the container's console:** `apt update`, then `apt install bind9 bind9-dnsutils`.
+
+**Expect:** `systemctl status named` is running.
 
 **S3. Write the zone.**
-Goal: an authoritative zone for `{domain}`.
-Do: a zone file with the SOA, `ns1` (→ `{dns_public}`) and `www` (→ 192.168.{seat}.80).
-Expect: `named-checkzone {domain} <file>` says OK; `dig @localhost www.{domain}` answers.
-Hint: Every time you change the zone, raise the serial number in the SOA. Forget it, and other servers keep the old answers.
+
+**Goal:** an authoritative zone for `{domain}`.
+
+**Do:** a zone file with the SOA, `ns1` (→ `{dns_public}`) and `www` (→ 192.168.{seat}.80).
+
+**Expect:** `named-checkzone {domain} <file>` says OK; `dig @localhost www.{domain}` answers.
+
+**Hint:** Every time you change the zone, raise the serial number in the SOA. Forget it, and other servers keep the old answers.
 
 **S4. Answer only for our names.**
-Goal: no recursion for anyone, no zone transfers for anyone.
-Do: in `named.conf.options`: `recursion no;` and `allow-transfer { none; };`.
-Expect: `dig @localhost google.com` gets REFUSED; `dig @localhost {domain} AXFR` fails.
+
+**Goal:** no recursion for anyone, no zone transfers for anyone.
+
+**Do:** in `named.conf.options`: `recursion no;` and `allow-transfer { none; };`.
+
+**Expect:** `dig @localhost google.com` gets REFUSED; `dig @localhost {domain} AXFR` fails.
 
 ### Network owner
 
 **N1. Give DNS a public address.**
-Do:
+
+**Do:**
 ```
 object network DMZ-DNS
  host 10.9.9.53
@@ -80,24 +92,35 @@ object network DMZ-DNS
 access-list OUTSIDE_IN extended permit udp any object DMZ-DNS eq domain
 access-list OUTSIDE_IN extended permit tcp any object DMZ-DNS eq domain
 ```
-Hint: DNS uses UDP for most questions and TCP for big answers and zone transfers. Leave TCP out, and big answers break.
+
+**Hint:** DNS uses UDP for most questions and TCP for big answers and zone transfers. Leave TCP out, and big answers break.
 
 **N2. Register the domain.**
-Goal: the range's DNS sends questions about `{domain}` to your server (delegation).
-Tool: Firefox on the office Kali box, the range registrar at `http://nic.lab/` (type the `http://`).
-Do: search for your name; pick **my own name servers**; name server `ns1.{domain}` with address `{dns_public}`
+
+**Goal:** the range's DNS sends questions about `{domain}` to your server (delegation).
+
+**Tool:** Firefox on the office Kali box, the range registrar at `http://nic.lab/` (type the `http://`).
+
+**Do:** search for your name; pick **my own name servers**; name server `ns1.{domain}` with address `{dns_public}`
 (the glue). Write the **management code** in the notebook: it is shown once, and you need it to change or delete
 the domain.
-Expect: within a minute, `dig NS {domain}` from the Kali box shows `ns1.{domain}`.
-Hint: Taken names are first come, first served. If `dig` says NXDOMAIN, wait 5 minutes: the resolver remembers
+
+**Expect:** within a minute, `dig NS {domain}` from the Kali box shows `ns1.{domain}`.
+
+**Hint:** Taken names are first come, first served. If `dig` says NXDOMAIN, wait 5 minutes: the resolver remembers
 "no such name" from before you registered. Kali must use the range DNS that DHCP gave it, or `nic.lab` won't open.
 
 **N3. Fix the view from the office.**
-Goal: office PCs can open `www.{domain}` too.
-Tool: DNS doctoring on the static NAT.
-Do: add `dns` to the website's NAT line: `nat (DMZ,outside) static 192.168.{seat}.80 dns`.
-Expect: from the office Kali, `dig www.{domain}` returns 10.9.9.80 and the site opens.
-Hint: Without this, the office gets the public address, and the firewall won't send traffic out and back in on
+
+**Goal:** office PCs can open `www.{domain}` too.
+
+**Tool:** DNS doctoring on the static NAT.
+
+**Do:** add `dns` to the website's NAT line: `nat (DMZ,outside) static 192.168.{seat}.80 dns`.
+
+**Expect:** from the office Kali, `dig www.{domain}` returns 10.9.9.80 and the site opens.
+
+**Hint:** Without this, the office gets the public address, and the firewall won't send traffic out and back in on
 the same interface. The `dns` keyword makes the firewall rewrite the answer on its way in.
 
 **N4. Save.** `write memory`

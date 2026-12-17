@@ -49,12 +49,14 @@
 
 Install Wazuh (manager, indexer and dashboard) from its official packages, no Docker. Agents on every server;
 the Firepower sends syslog to it as well as to the range.
-Expect: a failed SSH login on any server shows in the dashboard within a minute.
+
+**Expect:** a failed SSH login on any server shows in the dashboard within a minute.
 
 **S2. The IDS.** A small **inside** VM for Suricata (`vmbr1`, tag 10, static `10.10.10.31/24`, gateway
 `10.10.10.254`, DNS `10.10.10.10`, 2 cores, 2 GB, 20 GB, password `chiapet`) that receives a copy of the outside
 traffic, with its alerts sent to Wazuh.
-Expect: an nmap scan of the public addresses from the Kali box (through the outside) raises alerts.
+
+**Expect:** an nmap scan of the public addresses from the Kali box (through the outside) raises alerts.
 
 ### Network owner
 
@@ -62,14 +64,18 @@ Expect: an nmap scan of the public addresses from the Kali box (through the outs
 
 **N2. The decoy.** A fake Telnet server (Cowrie) on a DMZ container (`vmbr1`, tag 50, static `10.9.9.23/24`,
 gateway `10.9.9.254`, DNS `172.16.11.10`, 1 core, 512 MB, 8 GB, password `chiapet`), published as `.23` with TCP 23 open.
-Expect: anything that touches it raises an alert. Nothing real ever talks to it.
-Hint: A decoy has no business use, so every connection to it is suspicious. That makes its alerts the easiest ones to trust.
+
+**Expect:** anything that touches it raises an alert. Nothing real ever talks to it.
+
+**Hint:** A decoy has no business use, so every connection to it is suspicious. That makes its alerts the easiest ones to trust.
 
 **N3. Stop spoofed traffic at the router.** An inbound access list on the team router's uplink (Fa0/0) that
 drops packets from outside claiming to come from the company's own addresses: 192.168.{seat}.0/24, 10.10.10.0/24
 and 10.9.9.0/24. Log the drops.
-Expect: normal traffic still flows (the scored checks stay green); the drops show in the router's log.
-Hint: Only block what can never arrive from outside. The range's "internet" uses 172.16, 192.168 and 10.250
+
+**Expect:** normal traffic still flows (the scored checks stay green); the drops show in the router's log.
+
+**Hint:** Only block what can never arrive from outside. The range's "internet" uses 172.16, 192.168 and 10.250
 addresses too, so a blanket "block private addresses" rule would cut the company off.
 
 **N4. Save.** `write memory` on the firewall and on the router.

@@ -43,8 +43,10 @@
 ### Network owner
 
 **N1. Let the DMZ out (PAT).**
-Goal: servers in the DMZ can reach the mirror for updates.
-Do:
+
+**Goal:** servers in the DMZ can reach the mirror for updates.
+
+**Do:**
 ```
 object network DMZ-NET
  subnet 10.9.9.0 255.255.255.0
@@ -52,8 +54,10 @@ object network DMZ-NET
 ```
 
 **N2. Keep the DMZ out of the office.**
-Goal: the DMZ can reach the internet (mirror, resolver), but never start a connection to inside.
-Do: an access list on the DMZ interface: allow ping to the office (the test tool stays until Tier 9),
+
+**Goal:** the DMZ can reach the internet (mirror, resolver), but never start a connection to inside.
+
+**Do:** an access list on the DMZ interface: allow ping to the office (the test tool stays until Tier 9),
 deny everything else to the office, then permit what the servers need out.
 ```
 access-list DMZ_IN extended permit icmp object DMZ-NET object INSIDE-NET
@@ -61,30 +65,45 @@ access-list DMZ_IN extended deny ip object DMZ-NET object INSIDE-NET
 access-list DMZ_IN extended permit ip object DMZ-NET any
 access-group DMZ_IN in interface DMZ
 ```
-Hint: Rules are checked top to bottom; the first match wins. The deny must come before the final permit.
+
+**Hint:** Rules are checked top to bottom; the first match wins. The deny must come before the final permit.
 
 **N3. Shut the front door (but keep ping).**
-Goal: from outside, nothing but ping can start a connection in. (Tier 3 opens exactly one door.)
-Tool: the `OUTSIDE_IN` access list, open since Tier 0.
-Do: add `access-list OUTSIDE_IN extended permit icmp any any`, then `no access-list OUTSIDE_IN extended permit ip any any`.
-Expect: the GREY scan in the check finds no services; ping still works everywhere.
-Hint: Add the ping rule **before** you remove the open one, or you lose your test tool for a moment.
+
+**Goal:** from outside, nothing but ping can start a connection in. (Tier 3 opens exactly one door.)
+
+**Tool:** the `OUTSIDE_IN` access list, open since Tier 0.
+
+**Do:** add `access-list OUTSIDE_IN extended permit icmp any any`, then `no access-list OUTSIDE_IN extended permit ip any any`.
+
+**Expect:** the GREY scan in the check finds no services; ping still works everywhere.
+
+**Hint:** Add the ping rule **before** you remove the open one, or you lose your test tool for a moment.
 Then explain in one sentence why nothing else gets in now.
 
 **N4. Manage it the safe way.**
-Goal: the firewall is managed only from inside, only over secure protocols.
-Do: `ssh 10.10.10.0 255.255.255.0 inside`, `http 10.10.10.0 255.255.255.0 inside`. No `telnet` lines. No `ssh` or `http` on outside.
-Expect: SSH from the office PC works; from outside it doesn't (1005: secure vs. insecure, local vs. remote access).
+
+**Goal:** the firewall is managed only from inside, only over secure protocols.
+
+**Do:**
+```
+ssh 10.10.10.0 255.255.255.0 inside
+http 10.10.10.0 255.255.255.0 inside
+```
+No `telnet` lines, and no `ssh` or `http` on the outside interface.
+
+**Expect:** SSH from the office PC works; from outside it doesn't (1005: secure vs. insecure, local vs. remote access).
 
 **N5. Save.** `write memory`
 
 ### Server owner
 
 **S1. Build the company web box in the DMZ.**
-Goal: an Ubuntu container running Apache, on the DMZ network. This is the company's **real** web box: in Tier 3
+
+**Goal:** an Ubuntu container running Apache, on the DMZ network. This is the company's **real** web box: in Tier 3
 it becomes the public website, so build it properly now. You do not throw it away.
 
-Do: open [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`) and choose **Create CT**. Fill the
+**Do:** open [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`) and choose **Create CT**. Fill the
 wizard, screen by screen:
 - **Hostname:** `www`
 - **Password:** `chiapet` (the class default; you change it in Tier 3 when the box goes public)
@@ -103,28 +122,35 @@ Apache (you use `curl` to test):
 apt update
 apt install apache2 curl
 ```
-Expect: `apt update` reaches the mirror (`mirror.lab`); `curl -s localhost` shows Apache's default page.
-Hint: If `apt update` cannot reach the mirror, check the container's DNS (`172.16.11.10`, on the DNS tab) and
+
+**Expect:** `apt update` reaches the mirror (`mirror.lab`); `curl -s localhost` shows Apache's default page.
+
+**Hint:** If `apt update` cannot reach the mirror, check the container's DNS (`172.16.11.10`, on the DNS tab) and
 that your DMZ rules (N1) let it out.
 
 **S2. Test the walls.**
-Goal: prove each rule from both sides.
-Do, from the DMZ web box:
+
+**Goal:** prove each rule from both sides.
+
+**Do, from the DMZ web box:**
 - `ping` the office PC — works (ping is allowed on purpose).
 - `curl` or `ssh` to the office PC — fails (the DMZ cannot start a connection to the office).
 - `apt update` — works (the DMZ can reach the mirror).
 
-Hint: You can't ping the firewall's **inside** address from the DMZ, whatever the rules say: a Firepower only
+**Hint:** You can't ping the firewall's **inside** address from the DMZ, whatever the rules say: a Firepower only
 answers ping on the interface the ping arrives on.
 
-Do, from the office PC:
+**Do, from the office PC:**
 - `curl http://10.9.9.80` — works.
 - `ssh 10.10.10.254` to the firewall — works.
 
 **S3. Scan yourself.**
-Goal: see your company the way an attacker does.
-Tool: nmap from the Kali office PC, against the DMZ box and the firewall's inside address.
-Expect: you can explain every open port you find (902).
+
+**Goal:** see your company the way an attacker does.
+
+**Tool:** nmap from the Kali office PC, against the DMZ box and the firewall's inside address.
+
+**Expect:** you can explain every open port you find (902).
 
 ### Both
 

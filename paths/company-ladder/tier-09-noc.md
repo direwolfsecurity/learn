@@ -41,18 +41,21 @@
 ### Server owner
 
 **S1. The monitoring server.**
-Do: in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), make an **inside** VM for Zabbix:
+
+**Do:** in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), make an **inside** VM for Zabbix:
 - **Name** `noc`, **ISO** Ubuntu 24.04 Server, **password** `chiapet`.
 - **CPU** 2 cores, **memory** 2 GB, **disk** 30 GB (Zabbix's database grows).
 - **Bridge** `vmbr1`, **VLAN tag** `10` (inside); **IPv4** static `10.10.10.20/24`, **gateway** `10.10.10.254`,
   **DNS** `10.10.10.10` (the domain controller, from Tier 6).
 
 Then install Zabbix from its official packages (no Docker).
-Expect: the Zabbix web page opens from the office PC.
+
+**Expect:** the Zabbix web page opens from the office PC.
 
 **S2. Watch everything.** Zabbix agents on every server; a host for each service with a check that matches the
 scored checks (ping, port, health).
-Expect: every host is up on the dashboard; stopping a service raises a problem within 2 minutes.
+
+**Expect:** every host is up on the dashboard; stopping a service raises a problem within 2 minutes.
 
 **S3. Alerts.** Send problems by email to the team's `noc@{domain}` mailbox.
 
@@ -61,23 +64,31 @@ Expect: every host is up on the dashboard; stopping a service raises a problem w
 ### Network owner
 
 **N1. SNMPv3 on the Firepower.** A v3 user with auth and privacy for Zabbix only (no v1/v2c community).
-Expect: Zabbix reads the interface counters; an SNMPv2 query is ignored.
+
+**Expect:** Zabbix reads the interface counters; an SNMPv2 query is ignored.
 
 **N2. The VPN for remote staff.**
-Goal: staff connect from outside with their domain login and land on inside.
-Do: OpenVPN on a DMZ container (`vmbr1`, tag 50, static `10.9.9.194/24`, gateway `10.9.9.254`, DNS `172.16.11.10`,
+
+**Goal:** staff connect from outside with their domain login and land on inside.
+
+**Do:** OpenVPN on a DMZ container (`vmbr1`, tag 50, static `10.9.9.194/24`, gateway `10.9.9.254`, DNS `172.16.11.10`,
 password `chiapet`), published as `.194` with UDP 1194, logins checked against the DC, and a VPN pool that does
 not overlap the office.
-Hint: The Firepower can be a VPN server too, but a VPN on its own server keeps the firewall config simple and the logins in the directory.
+
+**Hint:** The Firepower can be a VPN server too, but a VPN on its own server keeps the firewall config simple and the logins in the directory.
 
 **N3. Stop answering ping from the internet.**
-Do: remove `permit icmp any any` from `OUTSIDE_IN` and `icmp permit any outside`. Remove the DMZ-to-office ping rule.
-Expect: ping from GREY to 192.168.{seat}.1 and the public servers gets no reply; monitoring still sees everything.
-Hint: Monitoring now does ping's job. This is the last step of the lockdown plan.
+
+**Do:** remove `permit icmp any any` from `OUTSIDE_IN` and `icmp permit any outside`. Remove the DMZ-to-office ping rule.
+
+**Expect:** ping from GREY to 192.168.{seat}.1 and the public servers gets no reply; monitoring still sees everything.
+
+**Hint:** Monitoring now does ping's job. This is the last step of the lockdown plan.
 
 **N4. Watch the router too.** An SNMPv3 user on the team router for Zabbix, and the router's log sent to the
 team's monitoring as well as to the range.
-Expect: Zabbix shows the router's two interfaces; unplugging the firewall's cable raises a problem.
+
+**Expect:** Zabbix shows the router's two interfaces; unplugging the firewall's cable raises a problem.
 
 **N5. Save.** `write memory` on the firewall and on the router.
 

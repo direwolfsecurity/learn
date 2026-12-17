@@ -55,59 +55,76 @@ Written against a seat's real Firepower config (FPR-1010, ASA 9.20).
 > Your prompt changes to `hostname(config)#`. That is how you know you are in configuration mode.
 
 **N1. Know your firewall.**
-Goal: list the three networks, their addresses and security levels.
-Tool: `show nameif`, `show interface ip brief`, `show switch vlan` (these are *show* commands; you can run them
+
+**Goal:** list the three networks, their addresses and security levels.
+
+**Tool:** `show nameif`, `show interface ip brief`, `show switch vlan` (these are *show* commands; you can run them
 from `enable`, you do not need configuration mode).
-Expect: inside 100, DMZ 50, outside 0, with the addresses in the seat table.
+
+**Expect:** inside 100, DMZ 50, outside 0, with the addresses in the seat table.
 
 **N2. Point at the ISP.**
-Goal: a default route to the edge router.
-Do, in configuration mode:
+
+**Goal:** a default route to the edge router.
+
+**Do, in configuration mode:**
 ```
 route outside 0.0.0.0 0.0.0.0 192.168.{seat}.254
 ```
-Expect: `ping 192.168.{seat}.254` from the firewall gets replies; `show route` shows `S*`.
+
+**Expect:** `ping 192.168.{seat}.254` from the firewall gets replies; `show route` shows `S*`.
 
 **N3. Find names.**
-Goal: the firewall can look up names.
-Do:
+
+**Goal:** the firewall can look up names.
+
+**Do:**
 ```
 dns domain-lookup outside
 dns server-group DefaultDNS
  name-server 172.16.11.10
 exit
 ```
-Expect: `ping check.lab` from the firewall works.
+
+**Expect:** `ping check.lab` from the firewall works.
 
 **N4. Share one public address (PAT).**
-Goal: every office PC reaches the internet through 192.168.{seat}.1.
-Do:
+
+**Goal:** every office PC reaches the internet through 192.168.{seat}.1.
+
+**Do:**
 ```
 object network INSIDE-NET
  subnet 10.10.10.0 255.255.255.0
  nat (inside,outside) dynamic interface
 exit
 ```
-Expect: `show xlate` lists translations once a PC browses.
+
+**Expect:** `show xlate` lists translations once a PC browses.
 
 **N5. Hand out addresses (DHCP).**
-Goal: office PCs get an address, gateway and DNS server without typing anything.
-Do:
+
+**Goal:** office PCs get an address, gateway and DNS server without typing anything.
+
+**Do:**
 ```
 dhcpd address 10.10.10.50-10.10.10.79 inside
 dhcpd dns 172.16.11.10 interface inside
 dhcpd domain pod.lab interface inside
 dhcpd enable inside
 ```
-Expect: `show dhcpd binding` lists the office PC.
+
+**Expect:** `show dhcpd binding` lists the office PC.
 
 **N6. Leave configuration mode and save.**
-Do:
+
+**Do:**
 ```
 end
 write memory
 ```
-Expect: `write memory` prints `[OK]`. The config is now saved and will survive a reboot.
+
+**Expect:** `write memory` prints `[OK]`. The config is now saved and will survive a reboot.
 
 ### Server owner
 
@@ -119,24 +136,40 @@ Open your team's Proxmox at [your team's Proxmox]({proxmox_url}) (`https://<your
 the Kali VM there.
 
 **S1. Check the trunk.**
-Goal: Proxmox can put a machine on any of the three networks.
-Tool: Proxmox, the `vmbr1` bridge.
-Expect: the bridge is VLAN-aware; you can say which tag is inside, DMZ and outside.
+
+**Goal:** Proxmox can put a machine on any of the three networks.
+
+**Tool:** Proxmox, the `vmbr1` bridge.
+
+**Expect:** the bridge is VLAN-aware; you can say which tag is inside, DMZ and outside.
 
 **S2. Build the first office PC.**
-Goal: a Kali box on the inside network that gets its address by DHCP.
-Do: in Proxmox, clone a VM from the class Kali template. Settings:
+
+**Goal:** a Kali box on the inside network that gets its address by DHCP.
+
+**Do:** in Proxmox, clone a VM from the class Kali template. Settings:
 - **Template:** the class Kali template (it sets its own CPU, memory and disk).
 - **Bridge:** `vmbr1`, **VLAN tag** 10 (the inside network).
 - **Network:** leave it on DHCP (Kali's default); the firewall hands out the address.
 
-Expect: `ip a` shows an address in .50 to .79; `ip route` shows .254 as the default gateway.
-Hint: Kali has a desktop, gets its address by DHCP out of the box, and is lighter than a Windows desktop.
+**Expect:** `ip a` shows an address in .50 to .79; `ip route` shows .254 as the default gateway.
+
+**Hint:** Kali has a desktop, gets its address by DHCP out of the box, and is lighter than a Windows desktop.
 
 **S3. Prove it's online.**
-Do: `ping 10.10.10.254`, `ping 192.168.{seat}.254`, `ping check.lab`, `traceroute check.lab`, `curl http://check.lab`.
-Expect: all work; the traceroute's first hop is .254.
-Hint: When one fails, the first one that fails tells you where to look (904).
+
+**Do**, from the office PC:
+```
+ping 10.10.10.254
+ping 192.168.{seat}.254
+ping check.lab
+traceroute check.lab
+curl http://check.lab
+```
+
+**Expect:** all work; the traceroute's first hop is .254.
+
+**Hint:** When one fails, the first one that fails tells you where to look (904).
 
 ### Both
 

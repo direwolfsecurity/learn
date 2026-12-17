@@ -46,36 +46,45 @@
 ### Specialty owner
 
 **P1. Install the miner.**
-Do: on the specialty server (`curl` is not in a stock Ubuntu box, so install it first):
+
+**Do:** on the specialty server (`curl` is not in a stock Ubuntu box, so install it first):
 ```
 apt install curl
 curl -O http://{resource_server}:8080/install.sh
 less install.sh
 ```
 Read the script, then run it with the rig id and key from the teacher. Rig class: `dedicated`.
-Expect: `systemctl status classcoin-miner` is running; the status line shows shares accepted.
-Hint: Read a script before you run it as root. Every time.
+
+**Expect:** `systemctl status classcoin-miner` is running; the status line shows shares accepted.
+
+**Hint:** Read a script before you run it as root. Every time.
 
 **P2. Make sure the business comes first.**
-Expect: the miner runs at the lowest priority (`Nice=19`, idle scheduling). The specialty's health check stays fast while mining.
+
+**Expect:** the miner runs at the lowest priority (`Nice=19`, idle scheduling). The specialty's health check stays fast while mining.
 
 ### Everyone
 
 **E1. Your player page.** Log in to the resource server's player page, link your wallet, and copy your flag token.
 
 **E2. Plant your flag.** Put a file named after your alias, holding your token, in `/opt/classcoin/flags/` on the rig.
-Expect: within a minute, the rig's page lists you as a flag holder.
+
+**Expect:** within a minute, the rig's page lists you as a flag holder.
 
 **E3. Collect.** After a few blocks, collect into your own wallet.
 
 ### Network owner
 
 **N1. Narrow the DMZ's way out (egress filtering).**
-Goal: replace the Tier 2 `permit ip DMZ-NET any` with only what the company needs.
-Do: permit, from the right servers only: web and updates to `mirror.lab`, DNS to `172.16.11.10`, mail out from .25,
+
+**Goal:** replace the Tier 2 `permit ip DMZ-NET any` with only what the company needs.
+
+**Do:** permit, from the right servers only: web and updates to `mirror.lab`, DNS to `172.16.11.10`, mail out from .25,
 the miner (TCP 3333) from .50 to `{resource_server}`, LDAPS to the DC. Then remove the broad permit.
-Expect: every service check still passes; `apt update` still works; a random outbound connection from the DMZ fails.
-Hint: Add the narrow rules first, test, then remove the broad one, the same way you closed the front door in Tier 2.
+
+**Expect:** every service check still passes; `apt update` still works; a random outbound connection from the DMZ fails.
+
+**Hint:** Add the narrow rules first, test, then remove the broad one, the same way you closed the front door in Tier 2.
 
 **N2. Save.** `write memory`
 
