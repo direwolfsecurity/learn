@@ -45,12 +45,20 @@
 ### Server owner
 
 **S1. Make the domain controller.**
-Do: Ubuntu 24.04 VM (not a container), 2 GB, tag 10, static `{dc_ip}`, gateway 10.10.10.254.
-Hint: A domain controller is the most trusted machine in the company. It lives on inside, never in the DMZ.
+Goal: an Ubuntu VM (not a container) on the inside network, to run the domain.
+Do: in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), **Create VM**:
+- **Name** `dc`, **ISO** Ubuntu 24.04 Server, **type** Linux.
+- **CPU** 2 cores, **memory** 2 GB, **disk** 20 GB.
+- **Bridge** `vmbr1`, **VLAN tag** `10` (the inside network).
+
+During the Ubuntu install, set a static address `{dc_ip}/24`, gateway `10.10.10.254`, and (for now) DNS
+`172.16.11.10`; set the login password to `chiapet`. S2 turns this box into the office's own DNS server.
+Hint: A domain controller is the most trusted machine in the company. It lives on inside, never in the DMZ. It is
+a VM, not a container, because Samba's directory needs its own kernel.
 
 **S2. Make the domain.**
 Do: `apt install samba krb5-user winbind smbclient`, then `samba-tool domain provision --use-rfc2307 --realm={realm} --domain={netbios} --server-role=dc --dns-backend=SAMBA_INTERNAL`.
-Set the DNS forwarder to `{resolver}`.
+Set the DNS forwarder to `172.16.11.10`.
 Expect: `samba-tool domain level show` works; `host -t SRV _ldap._tcp.{realm}` answers.
 
 **S3. People and groups.**

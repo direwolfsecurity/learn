@@ -57,7 +57,12 @@
 
 ### Specialty owner
 
-**P1. Make the server.** A VM or container sized for the specialty (table below), tag 50, static `{spec_ip}`.
+**P1. Make the server.** In [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), make a VM or
+container for the specialty:
+- **Size** (CPU, memory) from the specialty table below; **disk** at least 20 GB (more for a database-heavy app).
+- **Template/ISO** Ubuntu 24.04, **password** `chiapet`.
+- **Bridge** `vmbr1`, **VLAN tag** `50` (the DMZ); **IPv4** static `{spec_ip}/24` (type the `/24`),
+  **gateway** `10.9.9.254`; **DNS** `172.16.11.10` (on a container, the DNS tab).
 
 **P2. Install it without Docker**, from the vendor's packages or the range's own `dw-` package for that specialty.
 Expect: the app's login or status page answers on `{spec_ip}`.

@@ -41,7 +41,13 @@
 ### Server owner
 
 **S1. The monitoring server.**
-Do: Zabbix from its official packages (no Docker) on an inside VM, 2 GB, static 10.10.10.20.
+Do: in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), make an **inside** VM for Zabbix:
+- **Name** `noc`, **ISO** Ubuntu 24.04 Server, **password** `chiapet`.
+- **CPU** 2 cores, **memory** 2 GB, **disk** 30 GB (Zabbix's database grows).
+- **Bridge** `vmbr1`, **VLAN tag** `10` (inside); **IPv4** static `10.10.10.20/24`, **gateway** `10.10.10.254`,
+  **DNS** `10.10.10.10` (the domain controller, from Tier 6).
+
+Then install Zabbix from its official packages (no Docker).
 Expect: the Zabbix web page opens from the office PC.
 
 **S2. Watch everything.** Zabbix agents on every server; a host for each service with a check that matches the
@@ -59,7 +65,9 @@ Expect: Zabbix reads the interface counters; an SNMPv2 query is ignored.
 
 **N2. The VPN for remote staff.**
 Goal: staff connect from outside with their domain login and land on inside.
-Do: OpenVPN on a DMZ server at 10.9.9.194 (public .194, UDP 1194), logins checked against the DC, and a VPN pool that does not overlap the office.
+Do: OpenVPN on a DMZ container (`vmbr1`, tag 50, static `10.9.9.194/24`, gateway `10.9.9.254`, DNS `172.16.11.10`,
+password `chiapet`), published as `.194` with UDP 1194, logins checked against the DC, and a VPN pool that does
+not overlap the office.
 Hint: The Firepower can be a VPN server too, but a VPN on its own server keeps the firewall config simple and the logins in the directory.
 
 **N3. Stop answering ping from the internet.**

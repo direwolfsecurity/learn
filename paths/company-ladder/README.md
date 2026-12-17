@@ -38,8 +38,12 @@ the last octet is the service's port number, a memory aid for ports (CIP 502).
 | .80 | Company website | 3 |
 | .194 | VPN for remote staff (OpenVPN's port is 1194) | 9 |
 
-The team's Proxmox box gets all three VLANs on one trunk (`vmbr{seat}`, tags 10, 50 and 100).
-Range servers appear as placeholders (`{resolver}`, `{mirror}`, `{range_syslog}`): their addresses stay out of this repo.
+The team's Proxmox box gets all three VLANs on one trunk (`vmbr1`, tags 10, 50 and 100). Every team's
+Proxmox uses the bridge named `vmbr1`. On your own Paths page, `{proxmox_url}` is a working link to your
+team's Proxmox (`https://<your Proxmox>:8006`), filled in from your team's equipment.
+
+Range servers are named by their range address or name: the range resolver (the range's DNS) is **172.16.11.10**,
+the package mirror is **mirror.lab**. Only the teacher's syslog host stays a `{range_syslog}` placeholder.
 
 ## How the class grows
 
@@ -47,7 +51,7 @@ The class follows a training cycle: individual, then battle buddy, then team.
 
 | Phase | When | Unit | Firewalls (17 students / 25 students) | Proxmox | Tiers |
 |---|---|---|---|---|---|
-| Individual | Start of the year | 1 student | 17 / 25 | One per pair, shared | Basics (SSH, ASDM, enable, `conf t`), then Tiers 1 and 2. The Kali box and the throwaway Apache container are a pair group assignment |
+| Individual | Start of the year | 1 student | 17 / 25 | One per pair, shared | Basics (SSH, ASDM, enable, `conf t`), then Tiers 1 and 2. The Kali box and the company web box (Apache) are a pair group assignment |
 | Battle buddy | Middle of the year | 2 students (one trio) | 8 / 12 | One per pair | Tiers 3 to 6: website, DNS, mail, directory |
 | Team | Final months, to the last week of April | 4 or 5 students (two pairs) | 4 / 5 or 6 | The kept company's | Tiers 7 to 10: specialty, producing, NOC, SOC |
 | Red v Blue | Last week of April | Teams | Same | Same | Closes the ladder |
@@ -59,9 +63,10 @@ The class follows a training cycle: individual, then battle buddy, then team.
 - **Company networks.** Before the year starts, the teacher picks one network per future pair as its company
   network and cables the pair's Proxmox to that firewall. Pick them so that every final team will include at least
   one company on a router network.
-- **Individual phase:** each student builds Tiers 1 and 2 on their own firewall. The Kali box and the Apache
-  container are built together by the future pair on its shared Proxmox (on the company network), as practice for
-  working in pairs. A student whose firewall has no Proxmox checks it with a laptop on its inside port.
+- **Individual phase:** each student builds Tiers 1 and 2 on their own firewall. The Kali box and the company web
+  box are built together by the future pair on its shared Proxmox (on the company network), as practice for
+  working in pairs. The web box the pair builds in Tier 2 is the same box the website runs on from Tier 3 on; it
+  is not thrown away. A student whose firewall has no Proxmox checks it with a laptop on its inside port.
 - **Individual to pairs:** the company stays on the company network. The partner's firewall (half of them) is
   powered down and leaves the network. With an odd class the last pair is a trio.
 - **Pairs to teams:** two pairs make a team. The old companies stay up. The team keeps the company that sits behind
