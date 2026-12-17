@@ -3,7 +3,7 @@
   "id": "company-ladder",
   "title": "The company ladder",
   "summary": "Each team builds and defends its own company over ten tiers: online, a front door, a website, DNS, mail, a directory, a specialty server, production for the city, a NOC and a SOC.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "released": "2026-12-17",
   "unit": "team",
   "intro": "README.md",
@@ -13,6 +13,11 @@
   "publisher": "Dire Wolf Security",
   "license": "CC-BY-SA-4.0",
   "changes": [
+    {
+      "version": "1.2.2",
+      "date": "2026-12-17",
+      "notes": "SSH to the Firepower: the Basics (Tier 0) gives the old-crypto ssh options and a ~/.ssh/config block for Kali; Tier 1 and Tier 2 point back to it."
+    },
     {
       "version": "1.2.1",
       "date": "2026-12-17",
