@@ -30,6 +30,33 @@ from netmap import sample as map_sample  # noqa: E402
 from packets import sample as packets_sample  # noqa: E402
 from pcap import sample  # noqa: E402
 
+import json  # noqa: E402
+
+from paths_reader import check_path  # noqa: E402
+
+
+def check_paths(root: Path) -> list[str]:
+    """Check every path in paths/ with ForgeRange's own path rules (a copy of
+    its reader lives in tools/paths_reader.py), so a path that passes here loads
+    in ForgeRange. Catches things like a changelog note over 300 characters
+    before they reach a teacher's ForgeRange. Returns a flat list of problems."""
+    base = root / "paths"
+    if not base.is_dir():
+        return []
+    problems: list[str] = []
+    for folder in sorted(p for p in base.iterdir() if p.is_dir()):
+        manifest = folder / "path.json"
+        if not manifest.is_file():
+            continue  # a folder of notes, not a path
+        files = {item.name: item.read_bytes() for item in folder.iterdir() if item.is_file()}
+        try:
+            meta = json.loads(manifest.read_text(encoding="utf-8"))
+        except ValueError as error:
+            problems.append(f"paths/{folder.name}/path.json: not readable JSON ({error})")
+            continue
+        problems.extend(check_path(meta, folder.name, files).errors)
+    return problems
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -66,6 +93,7 @@ def main() -> int:
         return 1 if text.startswith("ERROR") else 0
 
     catalog, errors = check_all(args.root)
+    errors = list(errors) + check_paths(args.root)
     for error in errors:
         print(f"ERROR {error}")
     if errors:
