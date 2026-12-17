@@ -43,19 +43,40 @@ Written against a seat's real Firepower config (FPR-1010, ASA 9.20).
 
 ### Network owner
 
+> **How you type firewall commands.** You are on the firewall over SSH from the management side. The commands
+> below are configuration commands, so you enter configuration mode **once** at the start, do N1 to N5 in that
+> mode, and save at the end (N6). To enter it:
+>
+> ```
+> enable
+> configure terminal
+> ```
+>
+> Your prompt changes to `hostname(config)#`. That is how you know you are in configuration mode.
+
 **N1. Know your firewall.**
 Goal: list the three networks, their addresses and security levels.
-Tool: `show nameif`, `show interface ip brief`, `show switch vlan`.
+Tool: `show nameif`, `show interface ip brief`, `show switch vlan` (these are *show* commands; you can run them
+from `enable`, you do not need configuration mode).
 Expect: inside 100, DMZ 50, outside 0, with the addresses in the seat table.
 
 **N2. Point at the ISP.**
 Goal: a default route to the edge router.
-Do: `route outside 0.0.0.0 0.0.0.0 192.168.{seat}.254`
+Do, in configuration mode:
+```
+route outside 0.0.0.0 0.0.0.0 192.168.{seat}.254
+```
 Expect: `ping 192.168.{seat}.254` from the firewall gets replies; `show route` shows `S*`.
 
 **N3. Find names.**
 Goal: the firewall can look up names.
-Do: `dns domain-lookup outside`, then a `dns server-group DefaultDNS` with `name-server {resolver}`.
+Do:
+```
+dns domain-lookup outside
+dns server-group DefaultDNS
+ name-server 172.16.11.10
+exit
+```
 Expect: `ping check.lab` from the firewall works.
 
 **N4. Share one public address (PAT).**
@@ -65,6 +86,7 @@ Do:
 object network INSIDE-NET
  subnet 10.10.10.0 255.255.255.0
  nat (inside,outside) dynamic interface
+exit
 ```
 Expect: `show xlate` lists translations once a PC browses.
 
@@ -73,14 +95,19 @@ Goal: office PCs get an address, gateway and DNS server without typing anything.
 Do:
 ```
 dhcpd address 10.10.10.50-10.10.10.79 inside
-dhcpd dns {resolver} interface inside
+dhcpd dns 172.16.11.10 interface inside
 dhcpd domain pod.lab interface inside
 dhcpd enable inside
 ```
 Expect: `show dhcpd binding` lists the office PC.
-Hint: In Tier 6 the domain controller (.10) becomes the office's DNS server, and later its DHCP server too.
 
-**N6. Save.** `write memory`
+**N6. Leave configuration mode and save.**
+Do:
+```
+end
+write memory
+```
+Expect: `write memory` prints `[OK]`. The config is now saved and will survive a reboot.
 
 ### Server owner
 
@@ -88,17 +115,23 @@ Group assignment: in the individual phase, the two students who will become a pa
 shared Proxmox, which is cabled to the firewall on their company network. The student whose firewall has no
 Proxmox checks it with a laptop on its inside port (it should get a DHCP address and pass S3's pings).
 
+Open your team's Proxmox at [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`) and log in. Make
+the Kali VM there.
+
 **S1. Check the trunk.**
 Goal: Proxmox can put a machine on any of the three networks.
-Tool: Proxmox, the `vmbr{seat}` bridge.
+Tool: Proxmox, the `vmbr1` bridge.
 Expect: the bridge is VLAN-aware; you can say which tag is inside, DMZ and outside.
 
 **S2. Build the first office PC.**
 Goal: a Kali box on the inside network that gets its address by DHCP.
-Do: a Kali VM from the class template, bridge `vmbr{seat}`, VLAN tag 10, network set to DHCP (Kali's default).
+Do: in Proxmox, clone a VM from the class Kali template. Settings:
+- **Template:** the class Kali template (it sets its own CPU, memory and disk).
+- **Bridge:** `vmbr1`, **VLAN tag** 10 (the inside network).
+- **Network:** leave it on DHCP (Kali's default); the firewall hands out the address.
+
 Expect: `ip a` shows an address in .50 to .79; `ip route` shows .254 as the default gateway.
 Hint: Kali has a desktop, gets its address by DHCP out of the box, and is lighter than a Windows desktop.
-It is also the team's scanner from Tier 3 on.
 
 **S3. Prove it's online.**
 Do: `ping 10.10.10.254`, `ping 192.168.{seat}.254`, `ping check.lab`, `traceroute check.lab`, `curl http://check.lab`.

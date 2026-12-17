@@ -80,18 +80,46 @@ Expect: SSH from the office PC works; from outside it doesn't (1005: secure vs. 
 
 ### Server owner
 
-**S1. A throwaway web box in the DMZ.**
-Goal: a small Ubuntu container running Apache, to test the DMZ rules. Tier 3's real website replaces it.
-Do: Ubuntu 24.04 container, 512 MB, bridge `vmbr{seat}`, VLAN tag 50, static 10.9.9.99, gateway 10.9.9.254,
-DNS `{resolver}`. Then `apt update` and `apt install apache2`.
-Expect: `apt update` works through the mirror; `curl -s localhost` shows Apache's default page.
+**S1. Build the company web box in the DMZ.**
+Goal: an Ubuntu container running Apache, on the DMZ network. This is the company's **real** web box: in Tier 3
+it becomes the public website, so build it properly now. You do not throw it away.
+
+Do: open [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`) and choose **Create CT**. Fill the
+wizard, screen by screen:
+- **Hostname:** `www`
+- **Password:** `chiapet` (the class default; you change it in Tier 3 when the box goes public)
+- **Template:** Ubuntu 24.04
+- **Type:** unprivileged
+- **CPU:** 1 core
+- **Memory:** 512 MB
+- **Disk:** 8 GB
+- **Network / bridge:** `vmbr1`, **VLAN tag** `50` (the DMZ)
+- **IPv4:** static `10.9.9.80/24` — you must type the `/24`, Proxmox needs it — **gateway** `10.9.9.254`
+- **DNS** (the *DNS* tab, the last screen of the wizard): **DNS server** `172.16.11.10`
+
+Start the container and open its console. `curl` is not in a stock Ubuntu container, so install it alongside
+Apache (you use `curl` to test):
+```
+apt update
+apt install apache2 curl
+```
+Expect: `apt update` reaches the mirror (`mirror.lab`); `curl -s localhost` shows Apache's default page.
+Hint: If `apt update` cannot reach the mirror, check the container's DNS (`172.16.11.10`, on the DNS tab) and
+that your DMZ rules (N1) let it out.
 
 **S2. Test the walls.**
 Goal: prove each rule from both sides.
-Do, from the DMZ box: `ping` the office PC (works: ping is allowed on purpose), `curl` or `ssh` to the office PC (fails), `apt update` (works).
+Do, from the DMZ web box:
+- `ping` the office PC — works (ping is allowed on purpose).
+- `curl` or `ssh` to the office PC — fails (the DMZ cannot start a connection to the office).
+- `apt update` — works (the DMZ can reach the mirror).
+
 Hint: You can't ping the firewall's **inside** address from the DMZ, whatever the rules say: a Firepower only
 answers ping on the interface the ping arrives on.
-Do, from the office PC: `curl http://10.9.9.99` (works), `ssh 10.10.10.254` to the firewall (works).
+
+Do, from the office PC:
+- `curl http://10.9.9.80` — works.
+- `ssh 10.10.10.254` to the firewall — works.
 
 **S3. Scan yourself.**
 Goal: see your company the way an attacker does.
@@ -108,9 +136,9 @@ This becomes the team's firewall policy (802, 1103).
 | # | Check | How |
 |---|---|---|
 | C1 | Nothing answers from outside but ping | TCP scan of 192.168.{seat}.1 from GREY: no SSH, Telnet, HTTP, HTTPS or ASDM; ping still answers |
-| C2 | The DMZ can get updates | From the DMZ box: `apt update` against `{mirror}` works |
+| C2 | The DMZ can get updates | From the DMZ box: `apt update` against `mirror.lab` works |
 | C3 | The DMZ can't reach the office | From the DMZ box: TCP connections to 10.10.10.0/24 fail (ping still works) |
-| C4 | The office can reach the DMZ | From the office PC: `curl http://10.9.9.99` works |
+| C4 | The office can reach the DMZ | From the office PC: `curl http://10.9.9.80` works |
 | C5 | The open rule is gone | Oxidized's copy of the config has no `permit ip any any` on any interface |
 
 C5 is a different kind of check: it reads the saved config, not the network. Oxidized already has it.
@@ -128,6 +156,6 @@ C5 is a different kind of check: it reads the saved config, not the network. Oxi
 
 - **Source:** based on the teacher-account planning draft (labs branch `fervent-babbage-v60hqk`).
 - **Common mistakes:** removing the open rule before adding the ping rule; the DMZ deny placed after the final
-  permit; the test container left on VLAN 10.
-- **Memory:** about 0.5 GB (the throwaway container).
+  permit; the web container left on VLAN 10 instead of the DMZ (tag 50).
+- **Memory:** about 0.5 GB (the web container).
 - **Hand in:** the rule sheet and `show access-list` output.

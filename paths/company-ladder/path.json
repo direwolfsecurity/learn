@@ -3,8 +3,8 @@
   "id": "company-ladder",
   "title": "The company ladder",
   "summary": "Each team builds and defends its own company over ten tiers: online, a front door, a website, DNS, mail, a directory, a specialty server, production for the city, a NOC and a SOC.",
-  "version": "1.1.0",
-  "released": "2026-12-14",
+  "version": "1.2.0",
+  "released": "2026-12-17",
   "unit": "team",
   "intro": "README.md",
   "authors": [
@@ -13,6 +13,11 @@
   "publisher": "Dire Wolf Security",
   "license": "CC-BY-SA-4.0",
   "changes": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-17",
+      "notes": "Class-review fixes: every box uses bridge vmbr1; the range resolver (172.16.11.10) and mirror (mirror.lab) are named directly; every container/VM build spells out CPU, memory, disk, bridge, VLAN tag, static IP with /24, gateway, the DNS tab, and the chiapet default password; a {proxmox_url} link to the team's Proxmox; Tier 1 shows the full firewall command process; the Tier 2 web box (hostname www, .80) is the real website box that Tier 3 keeps (no throwaway box, no remove step); Tier 3 installs the range repo then dw-site-starter then plain dw-register (no code), as root; curl is installed where it is used."
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-14",

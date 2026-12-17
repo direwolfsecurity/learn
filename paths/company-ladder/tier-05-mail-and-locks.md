@@ -46,7 +46,12 @@
 ### Server owner
 
 **S1. Make the container.**
-Do: Ubuntu 24.04, 1 GB, tag 50, static `{mail_ip}`.
+Goal: a Linux container for mail, on the DMZ network.
+Do: in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), **Create CT**:
+- **Hostname** `mail`, **password** `chiapet`, **template** Ubuntu 24.04, **unprivileged**.
+- **CPU** 1 core, **memory** 1 GB, **disk** 8 GB.
+- **Bridge** `vmbr1`, **VLAN tag** `50`; **IPv4** static `{mail_ip}/24` (type the `/24`), **gateway** `10.9.9.254`.
+- **DNS** tab (last screen): **DNS server** `172.16.11.10`.
 
 **S2. Install mail by hand.**
 Goal: Postfix receives and sends mail for `{domain}`; Dovecot lets staff read it.

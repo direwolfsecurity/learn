@@ -45,10 +45,17 @@
 ### Server owner
 
 **S1. Make the container.**
-Do: Ubuntu 24.04, 512 MB, tag 50, static `{dns_ip}`, gateway 10.9.9.254.
+Goal: a Linux container for DNS, on the DMZ network.
+Do: in [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), **Create CT**:
+- **Hostname** `ns1`, **password** `chiapet`, **template** Ubuntu 24.04, **unprivileged**.
+- **CPU** 1 core, **memory** 512 MB, **disk** 8 GB.
+- **Bridge** `vmbr1`, **VLAN tag** `50`; **IPv4** static `{dns_ip}/24` (type the `/24`), **gateway** `10.9.9.254`.
+- **DNS** tab (last screen): **DNS server** `172.16.11.10`.
+
+Expect: the container starts and `ping 10.9.9.254` gets replies.
 
 **S2. Install BIND by hand.**
-Do: `apt install bind9 bind9-dnsutils`.
+Do, in the container's console: `apt update`, then `apt install bind9 bind9-dnsutils`.
 Expect: `systemctl status named` is running.
 
 **S3. Write the zone.**

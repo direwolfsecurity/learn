@@ -40,18 +40,28 @@
 
 ### Server owner
 
-**S1. Central logs and alerts.** Wazuh (manager, indexer and dashboard from its official packages, no Docker) on an inside VM, 4 to 8 GB.
-Agents on every server; the Firepower sends syslog to it as well as to the range.
+**S1. Central logs and alerts.** In [your team's Proxmox]({proxmox_url}) (`https://<your Proxmox>:8006`), make an
+**inside** VM for Wazuh:
+- **Name** `soc`, **ISO** Ubuntu 24.04 Server, **password** `chiapet`.
+- **CPU** 4 cores, **memory** 8 GB, **disk** 60 GB (the indexer needs room).
+- **Bridge** `vmbr1`, **VLAN tag** `10` (inside); **IPv4** static `10.10.10.30/24`, **gateway** `10.10.10.254`,
+  **DNS** `10.10.10.10` (the domain controller).
+
+Install Wazuh (manager, indexer and dashboard) from its official packages, no Docker. Agents on every server;
+the Firepower sends syslog to it as well as to the range.
 Expect: a failed SSH login on any server shows in the dashboard within a minute.
 
-**S2. The IDS.** Suricata on a small VM that receives a copy of the outside traffic, with its alerts sent to Wazuh.
+**S2. The IDS.** A small **inside** VM for Suricata (`vmbr1`, tag 10, static `10.10.10.31/24`, gateway
+`10.10.10.254`, DNS `10.10.10.10`, 2 cores, 2 GB, 20 GB, password `chiapet`) that receives a copy of the outside
+traffic, with its alerts sent to Wazuh.
 Expect: an nmap scan of the public addresses from the Kali box (through the outside) raises alerts.
 
 ### Network owner
 
 **N1. Copy the traffic.** Mirror the outside switch port on the Firepower to the IDS's port (`switchport monitor`).
 
-**N2. The decoy.** A fake Telnet server (Cowrie) on a DMZ container at 10.9.9.23, published as .23 with TCP 23 open.
+**N2. The decoy.** A fake Telnet server (Cowrie) on a DMZ container (`vmbr1`, tag 50, static `10.9.9.23/24`,
+gateway `10.9.9.254`, DNS `172.16.11.10`, 1 core, 512 MB, 8 GB, password `chiapet`), published as `.23` with TCP 23 open.
 Expect: anything that touches it raises an alert. Nothing real ever talks to it.
 Hint: A decoy has no business use, so every connection to it is suspicious. That makes its alerts the easiest ones to trust.
 
