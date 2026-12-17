@@ -16,7 +16,7 @@
     {
       "version": "1.2.0",
       "date": "2026-12-17",
-      "notes": "Class-review fixes: every box uses bridge vmbr1; the range resolver (172.16.11.10) and mirror (mirror.lab) are named directly; every container/VM build spells out CPU, memory, disk, bridge, VLAN tag, static IP with /24, gateway, the DNS tab, and the chiapet default password; a {proxmox_url} link to the team's Proxmox; Tier 1 shows the full firewall command process; the Tier 2 web box (hostname www, .80) is the real website box that Tier 3 keeps (no throwaway box, no remove step); Tier 3 installs the range repo then dw-site-starter then plain dw-register (no code), as root; curl is installed where it is used."
+      "notes": "Class-review fixes: bridge vmbr1 everywhere; resolver 172.16.11.10 and mirror.lab named directly; every build lists CPU, memory, disk, VLAN, IP with /24, gateway, DNS and the chiapet password, with a {proxmox_url} link; Tier 2 web box is the real site Tier 3 keeps; Tier 3 dw-register order fixed."
     },
     {
       "version": "1.1.0",
