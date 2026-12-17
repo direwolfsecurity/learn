@@ -43,8 +43,8 @@ Each tier keeps everything above it. "Seen from GREY" is what a customer on the 
 
 | Tier | New on the firewall | New machines | Seen from GREY |
 |---|---|---|---|
-| 0 Reset | VLANs, ports, addresses, security levels, management, logging. `OUTSIDE_IN permit ip any any`; ping everywhere. No route, DNS, NAT or DHCP | none | The firewall's outside address answers ping |
-| 1 Online | Default route to `.254`; DNS via `172.16.11.10`; PAT for inside (`INSIDE-NET`); DHCP `10.10.10.50-.79`, DNS `172.16.11.10` | Kali VM: `vmbr1` tag 10, DHCP | Office traffic arrives from `192.168.101.1` |
+| 0 Reset | VLANs, ports, addresses, security levels, management, logging. `OUTSIDE_IN permit ip any any`; ping everywhere. No route, DNS, NAT or DHCP | none | **Nothing answers.** A ping from GREY reaches `192.168.101.1`, but the reply has no route home until Tier 1. Your router (`.254`, same network) can ping it |
+| 1 Online | Default route to `.254`; DNS via `172.16.11.10`; PAT for inside (`INSIDE-NET`); DHCP `10.10.10.50-.79`, DNS `172.16.11.10` | Kali VM: `vmbr1` tag 10, DHCP | The outside address answers ping. Office traffic arrives from `192.168.101.1` |
 | 2 Front door | PAT for the DMZ (`DMZ-NET`); `DMZ_IN` (permit ICMP to inside, deny IP to inside, permit to any); `OUTSIDE_IN` becomes `permit icmp any any`; management from inside only | `www` container: Ubuntu 24.04, `vmbr1` tag 50, `10.9.9.80/24`, gateway `.254`, DNS `172.16.11.10`, Apache | **Only ping.** No static NAT, no web rule yet |
 | 3 Front page | Static NAT `10.9.9.80` ↔ `192.168.101.80`; `OUTSIDE_IN` allows TCP 80 to it | The company site on `www` | Website at `.80` |
 | 4 On the map | Static NAT `.53`, DNS open | DNS container `10.9.9.53` | DNS at `.53` |
