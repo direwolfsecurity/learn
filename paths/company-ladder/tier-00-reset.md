@@ -41,6 +41,30 @@ The firewall starts wide open and gets tighter as the company grows. Each step i
 
 Each student, on their own Firepower, before Tier 1:
 
+**SSH to the firewall.** The Firepower only offers older SSH crypto, and a modern SSH client (Kali, Windows,
+macOS) refuses it with an error like `no matching key exchange method`, `no matching host key type` or
+`no matching cipher`. Turn the old crypto back on for the firewall only:
+
+```
+ssh -o KexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group1-sha1 \
+    -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+    -o Ciphers=+aes128-cbc,aes256-cbc <your login>@<firewall address>
+```
+
+To type it once instead of every time, put this in `~/.ssh/config` on your Kali box (change `Host` to your
+firewall's address), then `ssh <your login>@<firewall address>` just works:
+
+```
+Host 10.10.10.254
+    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    Ciphers +aes128-cbc,aes256-cbc
+```
+
+The `+` adds the old choices to the list without removing the modern ones. Use these settings for the
+range's Cisco gear only, never for an ordinary server.
+
 - Log in over SSH from the management side; reach `enable` and `configure terminal`.
 - Open ASDM and find the same settings there.
 - Read the config: `show running-config`, `show nameif`, `show interface ip brief`, `show switch vlan`.

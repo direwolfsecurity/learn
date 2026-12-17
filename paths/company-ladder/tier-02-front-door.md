@@ -92,7 +92,7 @@ http 10.10.10.0 255.255.255.0 inside
 ```
 No `telnet` lines, and no `ssh` or `http` on the outside interface.
 
-**Expect:** SSH from the office PC works; from outside it doesn't (1005: secure vs. insecure, local vs. remote access).
+**Expect:** SSH from the office PC works (with the old-crypto options from the Basics); from outside it doesn't (1005: secure vs. insecure, local vs. remote access).
 
 **N5. Save.** `write memory`
 
@@ -142,7 +142,8 @@ answers ping on the interface the ping arrives on.
 
 **Do, from the office PC:**
 - `curl http://10.9.9.80` — works.
-- `ssh 10.10.10.254` to the firewall — works.
+- `ssh <your login>@10.10.10.254` to the firewall — works. (If SSH refuses with `no matching ...`, use the
+  old-crypto options or the `~/.ssh/config` lines from the Basics, Tier 0.)
 
 **S3. Scan yourself.**
 

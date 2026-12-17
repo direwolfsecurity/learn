@@ -53,6 +53,9 @@ Written against a seat's real Firepower config (FPR-1010, ASA 9.20).
 > ```
 >
 > Your prompt changes to `hostname(config)#`. That is how you know you are in configuration mode.
+>
+> If SSH refuses to connect (`no matching key exchange method` and the like), use the old-crypto
+> SSH options from the Basics (Tier 0, "SSH to the firewall").
 
 **N1. Know your firewall.**
 
