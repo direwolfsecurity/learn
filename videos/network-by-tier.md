@@ -15,7 +15,7 @@ The same at every tier.
 | Team router | Cisco 2811, the team's ISP router (the teacher's until Tier 7) | `192.168.101.254/24` toward the firewall · `172.31.101.2/30` up to the edge · one default route |
 | Edge router | Cisco 2811, the range's ISP for this side of the room | `172.31.101.1/30` toward the team router |
 | Core | Catalyst 3750, the range core | gateway of GREY |
-| GREY | The range's pretend internet | resolver `172.16.11.10` · check.lab `172.16.11.30` · mirror.lab `172.16.11.40` |
+| GREY | The range's pretend internet | resolver `172.16.11.10` · check.lab `172.16.11.30` · mirror.lab `172.16.11.40` · whois.lab `172.16.11.43` |
 | Team Proxmox | The team's own server | `vmbr1` on its 2nd network card (`nic1`), cabled straight to firewall Eth1/2, VLAN-aware, no IP on the bridge |
 
 Every team's Proxmox uses `vmbr1` for the firewall trunk:
