@@ -3,7 +3,7 @@
   "id": "company-ladder",
   "title": "The company ladder",
   "summary": "Each team builds and defends its own company over ten tiers: online, a front door, a website, DNS, mail, a directory, a specialty server, production for the city, a NOC and a SOC.",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "released": "2026-12-18",
   "unit": "team",
   "intro": "README.md",
@@ -13,6 +13,11 @@
   "publisher": "Dire Wolf Security",
   "license": "CC-BY-SA-4.0",
   "changes": [
+    {
+      "version": "1.2.4",
+      "date": "2026-12-18",
+      "notes": "Tier 4 S2 to S4 spelled out: install BIND, the three files it uses, named.conf.local and a full zone file line by line, checks and reload, changing the zone later, and a complete named.conf.options with recursion and transfers off."
+    },
     {
       "version": "1.2.3",
       "date": "2026-12-18",
