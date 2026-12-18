@@ -56,29 +56,144 @@
 
 **Expect:** the container starts and `ping 10.9.9.254` gets replies.
 
-**S2. Install BIND by hand.**
+**S2. Install BIND.**
 
-**Do, in the container's console:** `apt update`, then `apt install bind9 bind9-dnsutils`.
+**Goal:** the DNS server program (BIND, its service is called `named`) running on `ns1`.
 
-**Expect:** `systemctl status named` is running.
+**Do, in the container's console (Proxmox: click `ns1`, then **Console**, log in as `root` / `chiapet`):**
+```
+apt update
+apt install bind9 bind9-dnsutils
+systemctl status named
+```
+Answer `Y` if `apt` asks. Press `q` to leave the status screen.
+
+**Expect:** the status screen says `active (running)` in green.
+
+**Hint:** BIND keeps everything in `/etc/bind/`. You only touch three files in this tier:
+
+| File | What it holds |
+|---|---|
+| `/etc/bind/named.conf.options` | how the server behaves (S4) |
+| `/etc/bind/named.conf.local` | which zones (domains) this server owns (S3) |
+| `/etc/bind/db.{domain}` | the zone file: the records of your domain (S3) |
 
 **S3. Write the zone.**
 
-**Goal:** an authoritative zone for `{domain}`.
+**Goal:** your server is the boss (authoritative) for your domain: it answers for `ns1`, `www` and the domain itself.
 
-**Do:** a zone file with the SOA, `ns1` (→ `{dns_public}`) and `www` (→ 192.168.{seat}.80).
+**First, pick the domain with your network owner.** It is the name you register in N2, like `acme.lab`: lower case,
+letters and numbers, ending in `.lab`. Write it in the notebook. **Everywhere this guide shows `{domain}`, type your
+domain instead** (so `db.{domain}` becomes `db.acme.lab`).
 
-**Expect:** `named-checkzone {domain} <file>` says OK; `dig @localhost www.{domain}` answers.
+**Do, part 1: tell BIND it owns the domain.**
+```
+nano /etc/bind/named.conf.local
+```
+Add these lines at the bottom of the file, then save (Ctrl+O, Enter) and leave (Ctrl+X):
+```
+zone "{domain}" {
+    type primary;
+    file "/etc/bind/db.{domain}";
+};
+```
+Every `{`, `}`, `;` and `"` matters. A missing `;` is the most common mistake.
 
-**Hint:** Every time you change the zone, raise the serial number in the SOA. Forget it, and other servers keep the old answers.
+**Do, part 2: write the zone file.**
+```
+nano /etc/bind/db.{domain}
+```
+Type this in, save and leave. Change the serial to **today's date plus `01`** (for example `2026121801`):
+```
+$TTL 300
+@       IN  SOA  ns1.{domain}. admin.{domain}. (
+                 2026121801  ; serial: raise it on EVERY change
+                 3600        ; refresh
+                 600         ; retry
+                 604800      ; expire
+                 300 )       ; how long others remember "no such name"
+
+@       IN  NS   ns1.{domain}.
+@       IN  A    192.168.{seat}.80
+ns1     IN  A    {dns_public}
+www     IN  A    192.168.{seat}.80
+```
+What the lines mean:
+- `$TTL 300`: other servers may remember these answers for 300 seconds (5 minutes).
+- `SOA`: the "start of authority". Who is in charge (`ns1.{domain}.`), a contact (`admin.{domain}.` means
+  admin@{domain}), and the timers.
+- `NS`: the name server for this domain is `ns1`.
+- `A`: a name and its address. `@` means the domain itself, so `{domain}` and `www.{domain}` both go to the website.
+- Use the **public** addresses (192.168.{seat}.x). This server answers people outside your company.
+
+**Hint:** Watch the dots. A name that ends in a dot (`ns1.{domain}.`) is complete. A name without one (`www`) gets
+the domain added to it. Leave the dot off `ns1.{domain}` and BIND reads it as `ns1.{domain}.{domain}`.
+
+**Do, part 3: check both files, then load them.**
+```
+named-checkconf
+named-checkzone {domain} /etc/bind/db.{domain}
+systemctl reload named
+dig @localhost www.{domain}
+```
+
+**Expect:**
+- `named-checkconf` prints nothing (nothing means no mistakes).
+- `named-checkzone` prints `loaded serial 2026121801` (your serial) and then `OK`.
+- In the `dig` answer: `status: NOERROR`, the flags include `aa` (authoritative answer), and the ANSWER SECTION
+  shows `www.{domain}. 300 IN A 192.168.{seat}.80`.
+- `dig @localhost {domain}` and `dig @localhost ns1.{domain}` answer too.
+
+**If it doesn't work:** `journalctl -u named -n 20` shows BIND's last messages. The error names the file and line
+number. Fix that line, run the checks again, and `systemctl reload named`.
+
+**Changing the zone later** (adding a record, fixing an address):
+1. `nano /etc/bind/db.{domain}` and make the change.
+2. **Raise the serial** by one (`2026121801` becomes `2026121802`).
+3. `named-checkzone {domain} /etc/bind/db.{domain}`, then `systemctl reload named`.
+
+Forget the serial, and other servers keep the old answers.
 
 **S4. Answer only for our names.**
 
-**Goal:** no recursion for anyone, no zone transfers for anyone.
+**Goal:** the server answers questions about your domain only. It won't look up other names for strangers (no
+recursion), and it won't hand anyone the whole list of your records (no zone transfers).
 
-**Do:** in `named.conf.options`: `recursion no;` and `allow-transfer { none; };`.
+**Do:** replace the options file. Open it:
+```
+nano /etc/bind/named.conf.options
+```
+Delete everything in it (hold Ctrl+K until the file is empty), type this in, then save and leave:
+```
+options {
+    directory "/var/cache/bind";
 
-**Expect:** `dig @localhost google.com` gets REFUSED; `dig @localhost {domain} AXFR` fails.
+    // Answer only for the zones this server owns.
+    recursion no;
+
+    // Never hand out the whole zone.
+    allow-transfer { none; };
+
+    listen-on { any; };
+    listen-on-v6 { any; };
+};
+```
+Then check it and restart BIND:
+```
+named-checkconf
+systemctl restart named
+systemctl status named
+```
+
+**Expect:**
+- `named-checkconf` prints nothing, and the status says `active (running)`.
+- `dig @localhost google.com` shows `status: REFUSED` (and a warning that recursion is not available).
+- `dig @localhost {domain} AXFR` prints `; Transfer failed.`
+- `dig @localhost www.{domain}` still answers with 192.168.{seat}.80.
+
+**Hint:** Your server doesn't need the internet's root servers (the "root hints"). Root hints are only used to look
+up names a server doesn't own, and recursion is off. The container's own lookups (like `apt`) go to the range
+resolver, `172.16.11.10`, which you set on the DNS tab in S1.
 
 ### Network owner
 
@@ -152,7 +267,10 @@ the same interface. The `dns` keyword makes the firewall rewrite the answer on i
 ## Instructor notes
 
 - **Before the tier:** the registrar open (`http://nic.lab/`, admin page `/admin/`, password in `/root/registrar-admin.txt` on root-a); `.lab` among its TLDs. Lost management code: reset it on the admin page. The admin page is plain HTTP, so a sniffed admin password is a fair red-cell find.
-- **Common mistakes:** forgetting the SOA serial; TCP 53 left closed; the office can't open its own site
-  (N3); `named` listening only on localhost.
+- **Common mistakes:** a missing `;` in `named.conf.local`; a missing trailing dot on `ns1.{domain}.`; private
+  10.9.9.x addresses in the zone instead of the public ones; forgetting the SOA serial; TCP 53 left closed; the
+  office can't open its own site (N3).
+- **No root hints package needed:** the team server is authoritative only (recursion off), so it never uses root
+  hints. Recursive DNS for the office comes in Tier 6, through a forwarder to `172.16.11.10`.
 - **Memory:** about 0.5 GB.
 - **Hand in:** the DNS map and the zone file.
