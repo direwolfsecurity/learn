@@ -78,8 +78,14 @@ access-group DMZ_IN in interface DMZ
 
 **Expect:** the GREY scan in the check finds no services; ping still works everywhere.
 
-**Hint:** Add the ping rule **before** you remove the open one, or you lose your test tool for a moment.
+**Hint:** Add the ping rule **before** you remove the open one. If the list is ever left with no lines, the
+firewall deletes it, and its `access-group` line with it, so you would have to put it back on the interface.
 Then explain in one sentence why nothing else gets in now.
+
+**Two kinds of door.** `OUTSIDE_IN` only decides traffic that passes *through* the firewall to a host behind it.
+It does not decide traffic *to* the firewall itself: ping to `192.168.{seat}.1` is answered by the firewall's own
+ICMP setting (on by default), and SSH and ASDM are decided by the `ssh` and `http` lines (N4). Nothing is published
+yet, so today this list changes little; in Tier 3, when the web box goes public, only what it permits gets through.
 
 **N4. Manage it the safe way.**
 
