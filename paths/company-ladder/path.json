@@ -3,7 +3,7 @@
   "id": "company-ladder",
   "title": "The company ladder",
   "summary": "Each team builds and defends its own company over ten tiers: online, a front door, a website, DNS, mail, a directory, a specialty server, production for the city, a NOC and a SOC.",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "released": "2026-12-18",
   "unit": "team",
   "intro": "README.md",
@@ -13,6 +13,11 @@
   "publisher": "Dire Wolf Security",
   "license": "CC-BY-SA-4.0",
   "changes": [
+    {
+      "version": "1.2.5",
+      "date": "2026-12-18",
+      "notes": "Tier 3 S5: log in over SSH as a non-root admin user (adduser + sudo) with the key, since the containers block root SSH; the lockdown now also sets PermitRootLogin no."
+    },
     {
       "version": "1.2.4",
       "date": "2026-12-18",
