@@ -3,8 +3,8 @@
   "id": "company-ladder",
   "title": "The company ladder",
   "summary": "Each team builds and defends its own company over ten tiers: online, a front door, a website, DNS, mail, a directory, a specialty server, production for the city, a NOC and a SOC.",
-  "version": "1.2.2",
-  "released": "2026-12-17",
+  "version": "1.2.5",
+  "released": "2026-12-18",
   "unit": "team",
   "intro": "README.md",
   "authors": [
@@ -13,6 +13,21 @@
   "publisher": "Dire Wolf Security",
   "license": "CC-BY-SA-4.0",
   "changes": [
+    {
+      "version": "1.2.5",
+      "date": "2026-12-18",
+      "notes": "Tier 3 S5: log in over SSH as a non-root admin user (adduser + sudo) with the key, since the containers block root SSH; the lockdown now also sets PermitRootLogin no."
+    },
+    {
+      "version": "1.2.4",
+      "date": "2026-12-18",
+      "notes": "Tier 4 S2 to S4 spelled out: install BIND, the three files it uses, named.conf.local and a full zone file line by line, checks and reload, changing the zone later, and a complete named.conf.options with recursion and transfers off."
+    },
+    {
+      "version": "1.2.3",
+      "date": "2026-12-18",
+      "notes": "Tier 3 S5 spelled out: make an SSH key on Kali and put it on www, install ufw, the two rules in a safe order, turn off SSH passwords, what ufw status shows, and a table for listing, adding, deleting and changing rules."
+    },
     {
       "version": "1.2.2",
       "date": "2026-12-17",

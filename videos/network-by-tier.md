@@ -2,7 +2,7 @@
 
 What a team's seat looks like at the end of each tier of the [company ladder](../paths/company-ladder/README.md).
 Videos and diagrams draw from this page. The commands themselves are in the tier guides.
-Examples use outside network 101; for another team, change `101`.
+Examples use outside network 101; for another team, change `101`. Matches company ladder **1.2.5** (2026-12-18).
 
 ## The seat
 
@@ -43,17 +43,17 @@ Each tier keeps everything above it. "Seen from GREY" is what a customer on the 
 
 | Tier | New on the firewall | New machines | Seen from GREY |
 |---|---|---|---|
-| 0 Reset | VLANs, ports, addresses, security levels, management, logging. `OUTSIDE_IN permit ip any any`; ping everywhere. No route, DNS, NAT or DHCP | none | **Nothing answers.** A ping from GREY reaches `192.168.101.1`, but the reply has no route home until Tier 1. Your router (`.254`, same network) can ping it |
+| 0 Reset | VLANs, ports, addresses, security levels, management, logging. `OUTSIDE_IN permit ip any any`; ping everywhere. No route, DNS, NAT or DHCP. SSH to the firewall needs the old-crypto options (Basics) | none | **Nothing answers.** A ping from GREY reaches `192.168.101.1`, but the reply has no route home until Tier 1. Your router (`.254`, same network) can ping it |
 | 1 Online | Default route to `.254`; DNS via `172.16.11.10`; PAT for inside (`INSIDE-NET`); DHCP `10.10.10.50-.79`, DNS `172.16.11.10` | Kali VM: `vmbr1` tag 10, DHCP | The outside address answers ping. Office traffic arrives from `192.168.101.1` |
 | 2 Front door | PAT for the DMZ (`DMZ-NET`); `DMZ_IN` (permit ICMP to inside, deny IP to inside, permit to any); `OUTSIDE_IN` becomes `permit icmp any any`; management from inside only | `www` container: Ubuntu 24.04, `vmbr1` tag 50, `10.9.9.80/24`, gateway `.254`, DNS `172.16.11.10`, Apache | **Only ping.** No static NAT, no web rule yet |
-| 3 Front page | Static NAT `10.9.9.80` ↔ `192.168.101.80`; `OUTSIDE_IN` allows TCP 80 to it | The company site on `www` | Website at `.80` |
-| 4 On the map | Static NAT `.53`, DNS open | DNS container `10.9.9.53` | DNS at `.53` |
+| 3 Front page | Static NAT `10.9.9.80` ↔ `192.168.101.80`; `OUTSIDE_IN` allows TCP 80 to it | The company site on `www`. On `www`: `ufw` (deny incoming; 80 from anywhere; 22 from `10.10.10.0/24` only); SSH as a normal admin user with a key; no passwords, no root login | Website at `.80`; SSH not reachable |
+| 4 On the map | Static NAT `.53`, TCP and UDP 53 open; `dns` added to the website's NAT line (DNS doctoring) | DNS container `10.9.9.53` (BIND): zone for the team's domain, `www` and `@` → `192.168.101.80`; recursion off, zone transfers off | DNS at `.53` answers only for the team's names |
 | 5 Mail and locks | Static NAT `.25`; mail ports; 443 to `.80` | Mail container `10.9.9.25`; HTTPS on the website | Mail, HTTPS |
 | 6 Directory | DHCP hands out DNS `10.10.10.10`; one hole, TCP 636 from `.25` to the DC | Domain controller, inside `10.10.10.10` | Nothing new |
 | 7 Open for business | Static NAT `.50`, only the specialty's ports | Specialty server `10.9.9.50` | The specialty app |
 | 8 Producing | The DMZ's way out narrowed | Miner on the specialty server | Nothing new |
-| 9 NOC | SNMPv3; VPN to `.194`; ping from outside off | Monitoring, backups, VPN | VPN; no more ping |
-| 10 SOC | Port mirror to the IDS; decoy at `.23` | Log server, IDS `10.10.10.31`, decoy `10.9.9.23` | The decoy |
+| 9 NOC | SNMPv3; VPN to `.194`; ping from outside off | Monitoring (Zabbix) inside `10.10.10.20`, backups, VPN container `10.9.9.194` | VPN; no more ping |
+| 10 SOC | Port mirror to the IDS; decoy at `.23` | Log server (Wazuh) `10.10.10.30`, IDS (Suricata) `10.10.10.31`, decoy (Cowrie) `10.9.9.23` | The decoy |
 
 `.50` is the specialty server (Tier 7). Older seats built on an earlier ladder have their web box at `10.9.9.50`:
 never draw the website at `.50`.
@@ -96,3 +96,6 @@ shows in `show conn` but never in `show xlate`: inside to DMZ is not translated.
 access-list OUTSIDE_IN line 2 extended permit tcp any object DMZ-WWW eq www
 ```
 and in `show xlate`: `NAT from DMZ:10.9.9.80 to outside:192.168.101.80`, flag `s` (static).
+
+**Tier 4** changes the website's NAT line to `nat (DMZ,outside) static 192.168.101.80 dns`, and adds a static
+NAT for `10.9.9.53` ↔ `192.168.101.53` with TCP and UDP 53 allowed in `OUTSIDE_IN`.
