@@ -132,10 +132,11 @@ will see why when the company gets real user accounts).
 
 **S5. Lock the server down.**
 
-**Goal:** only the web port is open to the world; admin login (SSH) only from the office (`{inside_net}`), with a
-key instead of a password.
+**Goal:** only the web port is open to the world; admin login (SSH) only from the office (`{inside_net}`), as a
+normal user with a key instead of a password. Root cannot log in over SSH at all.
 
-**Tool:** `ufw` (Ubuntu's host firewall, installed from `mirror.lab`); `ssh-keygen` on the Kali box; `sshd`.
+**Tool:** `ufw` (Ubuntu's host firewall, installed from `mirror.lab`); `ssh-keygen` on the Kali box; `adduser`
+and `sudo`; `sshd`.
 
 Do the steps in this order. If you turn the firewall on before the SSH rule is in, or turn passwords off before
 your key works, you lock yourself out. The Proxmox console always still works.
@@ -147,18 +148,30 @@ cat ~/.ssh/id_ed25519.pub
 ```
 Press Enter three times at the questions. Copy the one line that `cat` prints (it starts with `ssh-ed25519`).
 
-**Do, part 2: in the `www` container's console, put the key in place.**
+**Do, part 2: in the `www` container's console, make an admin user and put the key on it.**
+
+Root cannot log in over SSH (a good default, and these containers keep it off), so make a normal admin user
+and give it `sudo`:
 ```
 apt install openssh-server
-mkdir -p /root/.ssh
-chmod 700 /root/.ssh
-nano /root/.ssh/authorized_keys
-chmod 600 /root/.ssh/authorized_keys
+adduser webadmin
+usermod -aG sudo webadmin
 ```
-In `nano`, paste the line, then save with Ctrl+O, Enter, and leave with Ctrl+X.
+`adduser` asks for a password (pick one you will remember; `sudo` asks for it later) and then some name
+questions you can skip by pressing Enter. You can use any name in place of `webadmin`, as long as you use the
+same name everywhere below.
 
-**Check from Kali:** `ssh root@{web_ip}` logs in **without asking for a password**. Type `exit` to come back.
-Do not go on until this works.
+Now put the public key on that user:
+```
+install -d -o webadmin -g webadmin -m 700 /home/webadmin/.ssh
+nano /home/webadmin/.ssh/authorized_keys
+chown webadmin:webadmin /home/webadmin/.ssh/authorized_keys
+chmod 600 /home/webadmin/.ssh/authorized_keys
+```
+In `nano`, paste the line from part 1, then save with Ctrl+O, Enter, and leave with Ctrl+X.
+
+**Check from Kali:** `ssh webadmin@{web_ip}` logs in **without asking for a password**. Then `sudo whoami`
+prints `root` after you type the user's password. Type `exit` to come back. Do not go on until this works.
 
 **Do, part 3: in the container's console, install the firewall and add the two rules, then turn it on.**
 ```
@@ -172,14 +185,15 @@ ufw status verbose
 ```
 `ufw enable` asks "Proceed with operation (y|n)?": type `y`.
 
-**Do, part 4: turn off SSH password login.**
+**Do, part 4: turn off SSH password login and keep root out.**
 ```
-nano /etc/ssh/sshd_config.d/10-no-passwords.conf
+nano /etc/ssh/sshd_config.d/10-lockdown.conf
 ```
-Put these two lines in the file, then save and leave:
+Put these three lines in the file, then save and leave:
 ```
 PasswordAuthentication no
 KbdInteractiveAuthentication no
+PermitRootLogin no
 ```
 Then check the setting and restart SSH:
 ```
@@ -191,8 +205,9 @@ systemctl restart ssh
 **Expect:**
 - `ufw status verbose` shows `Status: active`, `Default: deny (incoming), allow (outgoing)`, and these rules:
   `80/tcp ALLOW IN Anywhere`, `22/tcp ALLOW IN {inside_net}`, and `80/tcp (v6) ALLOW IN Anywhere (v6)`.
-- From Kali, `ssh root@{web_ip}` still logs in with the key.
-- From Kali, `ssh -o PubkeyAuthentication=no root@{web_ip}` is refused with `Permission denied (publickey)`.
+- From Kali, `ssh webadmin@{web_ip}` still logs in with the key, and `sudo whoami` prints `root`.
+- From Kali, `ssh root@{web_ip}` is refused, and so is `ssh -o PubkeyAuthentication=no webadmin@{web_ip}`
+  (`Permission denied (publickey)`).
 - The range check of your website still passes (ufw lets ping through, so all four levels can still pass).
 
 **Changing the rules later.** Every change is one command in the container's console:
