@@ -132,15 +132,84 @@ will see why when the company gets real user accounts).
 
 **S5. Lock the server down.**
 
-**Goal:** only the web port is open to the world; admin login only from the office.
+**Goal:** only the web port is open to the world; admin login (SSH) only from the office (`{inside_net}`), with a
+key instead of a password.
 
-**Tool:** `ufw`, `sshd_config`.
+**Tool:** `ufw` (Ubuntu's host firewall, installed from `mirror.lab`); `ssh-keygen` on the Kali box; `sshd`.
 
-**Do:** allow 80/tcp from anywhere; allow 22/tcp only from `{inside_net}`; turn off SSH password login.
+Do the steps in this order. If you turn the firewall on before the SSH rule is in, or turn passwords off before
+your key works, you lock yourself out. The Proxmox console always still works.
 
-**Expect:** `ufw status` lists exactly those two rules.
+**Do, part 1: make a key on the Kali box (inside the office) and copy the public half.**
+```
+ssh-keygen -t ed25519
+cat ~/.ssh/id_ed25519.pub
+```
+Press Enter three times at the questions. Copy the one line that `cat` prints (it starts with `ssh-ed25519`).
 
-**Hint:** If you lock yourself out, the Proxmox console still works.
+**Do, part 2: in the `www` container's console, put the key in place.**
+```
+apt install openssh-server
+mkdir -p /root/.ssh
+chmod 700 /root/.ssh
+nano /root/.ssh/authorized_keys
+chmod 600 /root/.ssh/authorized_keys
+```
+In `nano`, paste the line, then save with Ctrl+O, Enter, and leave with Ctrl+X.
+
+**Check from Kali:** `ssh root@{web_ip}` logs in **without asking for a password**. Type `exit` to come back.
+Do not go on until this works.
+
+**Do, part 3: in the container's console, install the firewall and add the two rules, then turn it on.**
+```
+apt install ufw
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow 80/tcp
+ufw allow from {inside_net} to any port 22 proto tcp
+ufw enable
+ufw status verbose
+```
+`ufw enable` asks "Proceed with operation (y|n)?": type `y`.
+
+**Do, part 4: turn off SSH password login.**
+```
+nano /etc/ssh/sshd_config.d/10-no-passwords.conf
+```
+Put these two lines in the file, then save and leave:
+```
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+```
+Then check the setting and restart SSH:
+```
+sshd -t
+systemctl restart ssh
+```
+`sshd -t` prints nothing when the file is right.
+
+**Expect:**
+- `ufw status verbose` shows `Status: active`, `Default: deny (incoming), allow (outgoing)`, and these rules:
+  `80/tcp ALLOW IN Anywhere`, `22/tcp ALLOW IN {inside_net}`, and `80/tcp (v6) ALLOW IN Anywhere (v6)`.
+- From Kali, `ssh root@{web_ip}` still logs in with the key.
+- From Kali, `ssh -o PubkeyAuthentication=no root@{web_ip}` is refused with `Permission denied (publickey)`.
+- The range check of your website still passes (ufw lets ping through, so all four levels can still pass).
+
+**Changing the rules later.** Every change is one command in the container's console:
+
+| To | Type |
+|---|---|
+| See the rules with numbers | `ufw status numbered` |
+| Add a rule | `ufw allow 443/tcp` (or `ufw allow from 10.10.10.0/24 to any port 22 proto tcp`) |
+| Delete a rule | `ufw status numbered`, then `ufw delete 3` (the number from the list) and `y` |
+| Change a rule | delete it, then add the new one |
+| Block an address | `ufw insert 1 deny from 192.168.120.5` (rule 1 is checked first) |
+| See what it blocks | `ufw logging on`, then `tail -f /var/log/ufw.log` |
+| Turn it off (for a test) | `ufw disable`; on again with `ufw enable` |
+| Start over | `ufw reset` (removes every rule and turns it off) |
+
+**Hint:** After a `ufw delete`, the numbers of the rules below it move up, so list them again before the next delete.
+If `ufw enable` fails inside the container, tell your teacher: some container setups don't allow a host firewall.
 
 ### Network owner
 
